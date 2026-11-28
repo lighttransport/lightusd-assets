@@ -1,0 +1,3384 @@
+{
+  "usd_wg_revision": "091bb5c6f8eb665ad4cf9d6c10025cecc07eda88",
+  "blender": "5.3.0",
+  "description": "Import and basic Cycles setup probe; not a visual fidelity assessment.",
+  "scenes": {
+    "full_assets/CarbonFrameBike/CarbonFrameBike.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/CarbonFrameBike/CarbonFrameBike.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 331,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord.usdc": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord.usdc",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord_thumbnail.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord_thumbnail.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/McUsd/McUsd.usda": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "full_assets/McUsd/McUsd.usdz": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "full_assets/McUsd/McUsd_10cm.usda": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "full_assets/McUsd/McUsd_10cm.usdz": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "full_assets/OpenChessSet/assets/Bishop/Bishop.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Bishop/Bishop.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Bishop/Bishop_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Bishop/Bishop_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Bishop/Bishop_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/Bishop/Bishop_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Bishop/Bishop_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Chessboard/Chessboard.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Chessboard/Chessboard.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Chessboard/Chessboard_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Chessboard/Chessboard_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Chessboard/Chessboard_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/Chessboard/Chessboard_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Chessboard/Chessboard_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/King/King.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/King/King.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/King/King_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/King/King_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/King/King_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/King/King_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/King/King_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Knight/Knight.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Knight/Knight.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Knight/Knight_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Knight/Knight_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Knight/Knight_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/Knight/Knight_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Knight/Knight_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Pawn/Pawn.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Pawn/Pawn.usd",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Pawn/Pawn_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Pawn/Pawn_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Pawn/Pawn_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/Pawn/Pawn_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Pawn/Pawn_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Queen/Queen.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Queen/Queen.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Queen/Queen_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Queen/Queen_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Queen/Queen_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/Queen/Queen_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Queen/Queen_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Rook/Rook.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Rook/Rook.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Rook/Rook_geom.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Rook/Rook_geom.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/assets/Rook/Rook_look.usd": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/OpenChessSet/assets/Rook/Rook_payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/assets/Rook/Rook_payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/OpenChessSet/chess_set.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/OpenChessSet/chess_set.usda",
+        "blender": "5.3.0",
+        "mesh_count": 21,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/StandardShaderBall/layers/camera.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/StandardShaderBall/layers/environment.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/StandardShaderBall/layers/environment.usda",
+        "blender": "5.3.0",
+        "mesh_count": 8,
+        "imported_camera_count": 0,
+        "imported_light_count": 5,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "full_assets/StandardShaderBall/layers/example_materials.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/StandardShaderBall/layers/shaderball.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/StandardShaderBall/layers/shaderball.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/StandardShaderBall/material_surface_geo/subdiv.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/StandardShaderBall/material_surface_geo/triangulated.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/StandardShaderBall/standard_shader_ball_scene.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/StandardShaderBall/standard_shader_ball_scene.usda",
+        "blender": "5.3.0",
+        "mesh_count": 12,
+        "imported_camera_count": 1,
+        "imported_light_count": 5,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ"
+        ]
+      }
+    },
+    "full_assets/SubdivisionSurfaces/Creases_SpinningPyramids.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/SubdivisionSurfaces/Creases_SpinningPyramids.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/SubdivisionSurfaces/Pyramid/Pyramid.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/SubdivisionSurfaces/Pyramid/Pyramid.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/SubdivisionSurfaces/Pyramid/geo.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/SubdivisionSurfaces/Pyramid/geo.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/SubdivisionSurfaces/Pyramid/mtl.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/SubdivisionSurfaces/Pyramid/payload.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/SubdivisionSurfaces/Pyramid/payload.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/DrawModes.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/DrawModes.usd",
+        "blender": "5.3.0",
+        "mesh_count": 35,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/Teapot.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/Teapot.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/Teapot_Geometry.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/Teapot_Geometry.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/Teapot_Materials.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/Teapot_Materials.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/Teapot_Payload.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/Teapot_Payload.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/geo/FancyTeapot.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/geo/FancyTeapot.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Teapot/geo/UtahTeapot.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Teapot/geo/UtahTeapot.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/UsdCookie/UsdCookie.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/UsdCookie/UsdCookie.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/UsdCookie/UsdCookie_thumbnail.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/UsdCookie/UsdCookie_thumbnail.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/asset/4wdBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/asset/4wdBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/asset/4wdFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/asset/4wdFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/geo/4wdGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/geo/4wdGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/asset/ambulanceBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/asset/ambulanceBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/asset/ambulanceFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/asset/ambulanceFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/geo/ambulanceGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/geo/ambulanceGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/asset/formulaBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/asset/formulaBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/asset/formulaFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/asset/formulaFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/geo/formulaGeo.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/geo/formulaGeo.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/asset/sedanBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/asset/sedanBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/asset/sedanFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/asset/sedanFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/geo/sedanGeo.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/geo/sedanGeo.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/asset/tractorBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/asset/tractorBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/asset/tractorFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/asset/tractorFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 6,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/geo/tractorGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/geo/tractorGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/asset/truckFlatBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/asset/truckFlatBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/asset/truckFlatFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/asset/truckFlatFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/geo/flatTruckGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/geo/flatTruckGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/asset/vanBodyAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/asset/vanBodyAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/asset/vanFullAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/asset/vanFullAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/geo/vanGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/geo/vanGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/vehicleVariants.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/vehicleVariants.usda",
+        "blender": "5.3.0",
+        "mesh_count": 6,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelBlack/asset/wheelBlackAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelBlack/asset/wheelBlackAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelBlack/geo/wheelBlackGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelBlack/geo/wheelBlackGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelLargeRim/asset/wheelLargeRimAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelLargeRim/asset/wheelLargeRimAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelLargeRim/geo/wheelLargeRimGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelLargeRim/geo/wheelLargeRimGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelNormal/asset/wheelNormalAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelNormal/asset/wheelNormalAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelNormal/geo/wheelNormalGeo.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelNormal/geo/wheelNormalGeo.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelRed/asset/wheelRedAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelRed/asset/wheelRedAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelRed/geo/wheelRedGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelRed/geo/wheelRedGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVariants.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVariants.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVintage/asset/wheelVintageAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVintage/asset/wheelVintageAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVintage/geo/wheelVintageGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVintage/geo/wheelVintageGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelWide/asset/wheelWideAsset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelWide/asset/wheelWideAsset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelWide/geo/wheelWideGeo.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelWide/geo/wheelWideGeo.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/backLight.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/blue.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/frontLight.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/green.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/lightGrey.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/mediumGrey.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/red.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/white.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "full_assets/Vehicles/USD_Mini_Car_Kit/materials/window.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "test_assets/AlphaBlendModeTest/AlphaBlendModeTest.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/AlphaBlendModeTest/AlphaBlendModeTest.usd",
+        "blender": "5.3.0",
+        "mesh_count": 9,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/AlphaBlendSortTest/AlphaBlendSortTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/AlphaBlendSortTest/AlphaBlendSortTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/AlphaBlendSortTest/geometries/Geometry_7.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/AlphaBlendSortTest/geometries/Geometry_7.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/AlphaBlendSortTest/geometries/Geometry_8.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/AlphaBlendSortTest/geometries/Geometry_8.usd",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/ColorSpaceTests/MaterialX/mtlx_by_reference.usda": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "test_assets/ColorSpaceTests/MaterialX/orange_squares_8x6_lin_rec709.usda": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "test_assets/ColorSpaceTests/MaterialX/orange_squares_8x6_lin_rec709_csapi.usda": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "test_assets/ColorSpaceTests/UsdPreviewSurface/usduvtexture_color_test.usda": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "test_assets/MaterialXTest/basic.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/MaterialXTest/basic.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/MaterialXTest/basicTextured.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/MaterialXTest/basicTextured.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/MaterialXTest/basicTextured_flatten.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/MaterialXTest/basicTextured_flatten.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/MaterialXTest/basic_flatten.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/MaterialXTest/basic_flatten.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/NormalsTextureBiasAndScale/NormalsTextureBiasAndScale.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/NormalsTextureBiasAndScale/NormalsTextureBiasAndScale.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 1,
+        "imported_light_count": 1,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ"
+        ]
+      }
+    },
+    "test_assets/NormalsTextureBiasAndScale/NormalsTextureBiasAndScale.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/NormalsTextureBiasAndScale/NormalsTextureBiasAndScale.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 1,
+        "imported_light_count": 1,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ"
+        ]
+      }
+    },
+    "test_assets/References/OverridingReferencedInternalReferencesTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/References/OverridingReferencedInternalReferencesTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 8,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/References/OverridingReferencedInternalReferencesTest/ComponentWithInternalReferences.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/References/OverridingReferencedInternalReferencesTest/ComponentWithInternalReferences.usda",
+        "blender": "5.3.0",
+        "mesh_count": 8,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/References/utils/Environment.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/References/utils/Environment.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest/bolt.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest/bolt.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest/washer.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest/washer.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/InternalReferenceTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/InternalReferenceTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 7,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 13,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest/InternalReferenceEncapsulatedPrototypes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest/InternalReferenceEncapsulatedPrototypes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 7,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest/InternalReferenceUnencapsulatedPrototypes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest/InternalReferenceUnencapsulatedPrototypes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 7,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 7,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest/hardware.modeling.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest/hardware.modeling.usda",
+        "blender": "5.3.0",
+        "mesh_count": 6,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest/hardware.shading.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: USD import produced no meshes; this may be a component layer"
+    },
+    "test_assets/RelationshipEncapsulationTests/utils/Environment.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RelationshipEncapsulationTests/utils/Environment.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 3,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera"
+        ]
+      }
+    },
+    "test_assets/RoughnessTest/RoughnessTest.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/RoughnessTest/RoughnessTest.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 6,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureCoordinateTest/TextureCoordinateTest.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureCoordinateTest/TextureCoordinateTest.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureCoordinateTest/TextureCoordinateTestMaterialX.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureCoordinateTest/TextureCoordinateTestMaterialX.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/_scene.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/_scene.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/all_files.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/all_files.usda",
+        "blender": "5.3.0",
+        "mesh_count": 24,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/jpeg_cmyk_8-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/jpeg_cmyk_8-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/jpeg_grayscale_8-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/jpeg_grayscale_8-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/jpeg_rgb_8-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/jpeg_rgb_8-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/png_grayscale_16-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/png_grayscale_16-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/png_grayscale_8-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/png_grayscale_8-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/png_rgb_16-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/png_rgb_16-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/png_rgb_32-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/png_rgb_32-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureFileFormatTests/png_rgb_8-bit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureFileFormatTests/png_rgb_8-bit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/TextureTransformTest/TextureTransformTest.usd": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/TextureTransformTest/TextureTransformTest.usd",
+        "blender": "5.3.0",
+        "mesh_count": 12,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/AnimatedCube/AnimatedCube.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/AnimatedCube/AnimatedCube.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/AnimatedTriangle/AnimatedTriangle.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/AnimatedTriangle/AnimatedTriangle.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/BoxAnimated/BoxAnimated.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/BoxAnimated/BoxAnimated.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/BrainStem/BrainStem.usdz": {
+      "status": "excluded",
+      "detail": "McUsd, unclear permissions, or no-derivatives license"
+    },
+    "test_assets/USDZ/CesiumMan/CesiumMan.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/CesiumMan/CesiumMan.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/DamagedHelmet/DamagedHelmet.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/DamagedHelmet/DamagedHelmet.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/InterpolationTest/InterpolationTest.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/InterpolationTest/InterpolationTest.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 10,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/RiggedFigure/RiggedFigure.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/RiggedFigure/RiggedFigure.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/USDZ/RiggedSimple/RiggedSimple.usdz": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/USDZ/RiggedSimple/RiggedSimple.usdz",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/_common/animated_cube_translation.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/_common/animated_cube_translation.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/_common/axis.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/_common/axis.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/_common/teapot.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/_common/teapot.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/_parent_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/_parent_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/active.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/active.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/class_inherit.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/class_inherit.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/inherit_and_specialize.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/inherit_and_specialize.usda",
+        "blender": "5.3.0",
+        "mesh_count": 6,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/over.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/over.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/payload/_children/_child_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/payload/_children/_child_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/payload/_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/payload/_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/payload/payload_child_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/payload/payload_child_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/payload/payload_invalid.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/payload/payload_invalid.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/payload/payload_parent_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/payload/payload_parent_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/payload/payload_same_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/payload/payload_same_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/purpose.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/purpose.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references/_children/_child_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references/_children/_child_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references/_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references/_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references/reference_child_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references/reference_child_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references/reference_invalid.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references/reference_invalid.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references/reference_parent_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references/reference_parent_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references/reference_same_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references/reference_same_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references_prim/_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references_prim/_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references_prim/reference_prim_in_other_file.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references_prim/reference_prim_in_other_file.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/references_prim/reference_prim_in_same_file.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/references_prim/reference_prim_in_same_file.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/subLayer/_children/_child_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/subLayer/_children/_child_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/subLayer/_stage.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/subLayer/_stage.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/subLayer/sublayer_child_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/subLayer/sublayer_child_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/subLayer/sublayer_invalid.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/subLayer/sublayer_invalid.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/subLayer/sublayer_parent_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/subLayer/sublayer_parent_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_composition/subLayer/sublayer_same_folder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_composition/subLayer/sublayer_same_folder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_-1.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: Error: USD Import: unable to open stage to read <usd-wg/assets>/test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_-1.usda"
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_0.usda": {
+      "status": "failed",
+      "returncode": 1,
+      "detail": "RuntimeError: Error: USD Import: unable to open stage to read <usd-wg/assets>/test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_0.usda"
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_1.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_1.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_100.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_100.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_101.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_101.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_128.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_128.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_24.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_24.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_48.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_48.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/24_24.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/24_24.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/24_48.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/24_48.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/48_24.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/48_24.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/48_48.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/48_48.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/invalid_defaultPrim/invalid_defaultPrim.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/invalid_defaultPrim/invalid_defaultPrim.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_1.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_1.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_10.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_10.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_mix.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_mix.usda",
+        "blender": "5.3.0",
+        "mesh_count": 6,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/multiple_root_prims/multiple_root_prims_no_defaultPrim.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/multiple_root_prims/multiple_root_prims_no_defaultPrim.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/multiple_root_prims/multiple_root_prims_with_defaultPrim.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/multiple_root_prims/multiple_root_prims_with_defaultPrim.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/large_start_end_timeCodes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/large_start_end_timeCodes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/missing_endTimeCode.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/missing_endTimeCode.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/missing_startTimeCode.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/missing_startTimeCode.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/missing_start_end_timeCodes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/missing_start_end_timeCodes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/negative_start_end_timeCodes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/negative_start_end_timeCodes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_subset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_subset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_superset.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_superset.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_swapped.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_swapped.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_-1.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_-1.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_0.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_0.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_1.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_1.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_100.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_100.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_101.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_101.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_128.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_128.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_24.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_24.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_48.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_48.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 1,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/upAxis/upAxis_X.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/upAxis/upAxis_X.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/upAxis/upAxis_Y.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/upAxis/upAxis_Y.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/upAxis/upAxis_Z.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/upAxis/upAxis_Z.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/foundation/stage_configuration/upAxis/upAxis_invalid.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/foundation/stage_configuration/upAxis/upAxis_invalid.usda",
+        "blender": "5.3.0",
+        "mesh_count": 3,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/extent/inverse_extent.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/extent/inverse_extent.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/extent/no_extent.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/extent/no_extent.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/extent/regular_extent.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/extent/regular_extent.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/extent/scaled_extent.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/extent/scaled_extent.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/extent/zero_extent.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/extent/zero_extent.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/5_face/5_face.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/5_face/5_face.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/doubleSided/doubleSided_quad.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/doubleSided/doubleSided_quad.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/empty_mesh/empty.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/empty_mesh/empty.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/mixed_faceVertexCounts/mixed.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/mixed_faceVertexCounts/mixed.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/normals_types/normalsTypes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/normals_types/normalsTypes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 17,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/points_types/pointsTypes.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/points_types/pointsTypes.usda",
+        "blender": "5.3.0",
+        "mesh_count": 16,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/quad_mesh/quads.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/quad_mesh/quads.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/singleSided/singleSided.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/singleSided/singleSided.usda",
+        "blender": "5.3.0",
+        "mesh_count": 2,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/subdiv_bilinear/subdiv_bilinear.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/subdiv_bilinear/subdiv_bilinear.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/subdiv_catmullClark/subdiv_catmullClark.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/subdiv_catmullClark/subdiv_catmullClark.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/subdiv_loop_quads/subdiv_loop_quads.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/subdiv_loop_quads/subdiv_loop_quads.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/subdiv_loop_triangles/subdiv_loop_triangles.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/subdiv_loop_triangles/subdiv_loop_triangles.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/subdiv_none/subdiv_none.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/subdiv_none/subdiv_none.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/meshes/triangled_mesh/triangles.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/meshes/triangled_mesh/triangles.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/primitives/all_primitives.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/primitives/all_primitives.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/primitives/capsule.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/primitives/capsule.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/primitives/cone.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/primitives/cone.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/primitives/cube.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/primitives/cube.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/primitives/cylinder.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/primitives/cylinder.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/primitives/sphere.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/primitives/sphere.usda",
+        "blender": "5.3.0",
+        "mesh_count": 1,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/transforms/complex_transform.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/transforms/complex_transform.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/transforms/matrix_transform.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/transforms/matrix_transform.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/transforms/scopes_and_xforms_nested.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/transforms/scopes_and_xforms_nested.usda",
+        "blender": "5.3.0",
+        "mesh_count": 5,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/transforms/simple_transform.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/transforms/simple_transform.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/transforms/weird_matrix_transform.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/transforms/weird_matrix_transform.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    },
+    "test_assets/schemaTests/usdGeom/transforms/xforms_nested.usda": {
+      "status": "imported",
+      "setup": {
+        "source": "test_assets/schemaTests/usdGeom/transforms/xforms_nested.usda",
+        "blender": "5.3.0",
+        "mesh_count": 4,
+        "imported_camera_count": 0,
+        "imported_light_count": 0,
+        "notes": [
+          "Imported USD Preview Surface; MaterialX and unsupported USD features may differ",
+          "Added an automatically framed camera",
+          "Added a comparison sun"
+        ]
+      }
+    }
+  }
+}

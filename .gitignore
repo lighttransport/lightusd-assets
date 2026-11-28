@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.blend
+/captures/
+/build_ninja/
+/artifacts/

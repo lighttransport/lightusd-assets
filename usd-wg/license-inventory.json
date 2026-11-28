@@ -1,0 +1,2179 @@
+{
+  "scenes": [
+    {
+      "scene": "test_assets/AlphaBlendModeTest/AlphaBlendModeTest.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/AlphaBlendModeTest/Readme.md",
+      "license_evidence": [
+        "test_assets/AlphaBlendModeTest/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/AlphaBlendSortTest/AlphaBlendSortTest.usda",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/AlphaBlendSortTest/Readme.md",
+      "license_evidence": [
+        "test_assets/AlphaBlendSortTest/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/AlphaBlendSortTest/geometries/Geometry_7.usd",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/AlphaBlendSortTest/Readme.md",
+      "license_evidence": [
+        "test_assets/AlphaBlendSortTest/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/AlphaBlendSortTest/geometries/Geometry_8.usd",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/AlphaBlendSortTest/Readme.md",
+      "license_evidence": [
+        "test_assets/AlphaBlendSortTest/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/ColorSpaceTests/MaterialX/mtlx_by_reference.usda",
+      "license": "CC-BY-ND-4.0",
+      "license_source": "test_assets/ColorSpaceTests/MaterialX/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "test_assets/ColorSpaceTests/MaterialX/orange_squares_8x6_lin_rec709.usda",
+      "license": "CC-BY-ND-4.0",
+      "license_source": "test_assets/ColorSpaceTests/MaterialX/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "test_assets/ColorSpaceTests/MaterialX/orange_squares_8x6_lin_rec709_csapi.usda",
+      "license": "CC-BY-ND-4.0",
+      "license_source": "test_assets/ColorSpaceTests/MaterialX/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "test_assets/ColorSpaceTests/UsdPreviewSurface/usduvtexture_color_test.usda",
+      "license": "CC-BY-ND-4.0",
+      "license_source": "test_assets/ColorSpaceTests/UsdPreviewSurface/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "test_assets/MaterialXTest/basic.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/MaterialXTest/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/MaterialXTest/basicTextured.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/MaterialXTest/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/MaterialXTest/basicTextured_flatten.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/MaterialXTest/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/MaterialXTest/basic_flatten.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/MaterialXTest/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/NormalsTextureBiasAndScale/NormalsTextureBiasAndScale.usda",
+      "license": "CC-BY-NC-SA",
+      "license_source": "test_assets/NormalsTextureBiasAndScale/README.md",
+      "license_evidence": [
+        "test_assets/NormalsTextureBiasAndScale/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/NormalsTextureBiasAndScale/NormalsTextureBiasAndScale.usdz",
+      "license": "CC-BY-NC-SA",
+      "license_source": "test_assets/NormalsTextureBiasAndScale/README.md",
+      "license_evidence": [
+        "test_assets/NormalsTextureBiasAndScale/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/References/OverridingReferencedInternalReferencesTest/ComponentWithInternalReferences.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/References/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/References/OverridingReferencedInternalReferencesTest.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/References/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/References/utils/Environment.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/References/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest/bolt.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest/washer.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/ExternalReferenceBadTargetTest.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/InternalReferenceTest.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest/InternalReferenceEncapsulatedPrototypes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest/InternalReferenceUnencapsulatedPrototypes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/ReferencedAssembliesWithInternalReferencesTest.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest/hardware.modeling.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest/hardware.shading.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/SublayeredInternalReferenceTest.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RelationshipEncapsulationTests/utils/Environment.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/RelationshipEncapsulationTests/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/RoughnessTest/RoughnessTest.usdz",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/RoughnessTest/readme.md",
+      "license_evidence": [
+        "test_assets/RoughnessTest/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureCoordinateTest/TextureCoordinateTest.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/TextureCoordinateTest/README.md",
+      "license_evidence": [
+        "test_assets/TextureCoordinateTest/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureCoordinateTest/TextureCoordinateTestMaterialX.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/TextureCoordinateTest/README.md",
+      "license_evidence": [
+        "test_assets/TextureCoordinateTest/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/_scene.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/all_files.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/jpeg_cmyk_8-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/jpeg_grayscale_8-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/jpeg_rgb_8-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/png_grayscale_16-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/png_grayscale_8-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/png_rgb_16-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/png_rgb_32-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureFileFormatTests/png_rgb_8-bit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/TextureFileFormatTests/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/TextureTransformTest/TextureTransformTest.usd",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/TextureTransformTest/Readme.md",
+      "license_evidence": [
+        "test_assets/TextureTransformTest/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/AnimatedCube/AnimatedCube.usdz",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/AnimatedTriangle/AnimatedTriangle.usdz",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/USDZ/AnimatedTriangle/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/BoxAnimated/BoxAnimated.usdz",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/USDZ/BoxAnimated/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/BrainStem/BrainStem.usdz",
+      "license": "unresolved",
+      "license_source": "test_assets/USDZ/BrainStem/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "test_assets/USDZ/CesiumMan/CesiumMan.usdz",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/USDZ/CesiumMan/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/DamagedHelmet/DamagedHelmet.usdz",
+      "license": "CC-BY-NC",
+      "license_source": "test_assets/USDZ/DamagedHelmet/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/InterpolationTest/InterpolationTest.usdz",
+      "license": "CC0-1.0",
+      "license_source": "test_assets/USDZ/InterpolationTest/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/RiggedFigure/RiggedFigure.usdz",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/USDZ/RiggedFigure/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/USDZ/RiggedSimple/RiggedSimple.usdz",
+      "license": "CC-BY-4.0",
+      "license_source": "test_assets/USDZ/RiggedSimple/README.md",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/_common/animated_cube_translation.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/_common/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/_common/axis.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/_common/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/_common/teapot.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/_common/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/_parent_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/active.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/class_inherit.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/inherit_and_specialize.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/over.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/payload/_children/_child_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/payload/_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/payload/payload_child_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/payload/payload_invalid.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/payload/payload_parent_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/payload/payload_same_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/purpose.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references/_children/_child_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references/_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references/reference_child_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references/reference_invalid.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references/reference_parent_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references/reference_same_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references_prim/_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references_prim/reference_prim_in_other_file.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/references_prim/reference_prim_in_same_file.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/subLayer/_children/_child_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/subLayer/_stage.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/subLayer/sublayer_child_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/subLayer/sublayer_invalid.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/subLayer/sublayer_parent_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_composition/subLayer/sublayer_same_folder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_-1.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_0.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_1.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_100.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_101.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_128.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_24.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond/framesPerSecond_48.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/24_24.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/24_48.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/48_24.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/framesPerSecond_timeCodesPerSecond_mixed/48_48.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/invalid_defaultPrim/invalid_defaultPrim.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_1.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_10.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/metersPerUnit/metersPerUnit_mix.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/multiple_root_prims/multiple_root_prims_no_defaultPrim.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/multiple_root_prims/multiple_root_prims_with_defaultPrim.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/large_start_end_timeCodes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/missing_endTimeCode.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/missing_startTimeCode.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/missing_start_end_timeCodes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/negative_start_end_timeCodes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_subset.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_superset.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/start_end_timeCode/start_end_timeCodes_swapped.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_-1.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_0.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_1.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_100.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_101.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_128.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_24.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/timeCodesPerSecond/timeCodesPerSecond_48.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/upAxis/upAxis_X.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/upAxis/upAxis_Y.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/upAxis/upAxis_Z.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/foundation/stage_configuration/upAxis/upAxis_invalid.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "test_assets/foundation/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/extent/inverse_extent.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/extent/no_extent.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/extent/regular_extent.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/extent/scaled_extent.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/extent/zero_extent.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/5_face/5_face.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/doubleSided/doubleSided_quad.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/empty_mesh/empty.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/mixed_faceVertexCounts/mixed.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/normals_types/normalsTypes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/points_types/pointsTypes.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/quad_mesh/quads.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/singleSided/singleSided.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/subdiv_bilinear/subdiv_bilinear.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/subdiv_catmullClark/subdiv_catmullClark.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/subdiv_loop_quads/subdiv_loop_quads.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/subdiv_loop_triangles/subdiv_loop_triangles.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/subdiv_none/subdiv_none.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/meshes/triangled_mesh/triangles.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/primitives/all_primitives.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/primitives/capsule.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/primitives/cone.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/primitives/cube.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/primitives/cylinder.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/primitives/sphere.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/transforms/complex_transform.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/transforms/matrix_transform.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/transforms/scopes_and_xforms_nested.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/transforms/simple_transform.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/transforms/weird_matrix_transform.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "test_assets/schemaTests/usdGeom/transforms/xforms_nested.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/CarbonFrameBike/CarbonFrameBike.usdz",
+      "license": "CC-BY-SA-4.0",
+      "license_source": "full_assets/CarbonFrameBike/Readme.md",
+      "license_evidence": [
+        "full_assets/CarbonFrameBike/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord.usdc",
+      "license": "CC-BY-SA-4.0",
+      "license_source": "full_assets/ElephantWithMonochord/Readme.md",
+      "license_evidence": [
+        "full_assets/ElephantWithMonochord/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord_thumbnail.usda",
+      "license": "CC-BY-SA-4.0",
+      "license_source": "full_assets/ElephantWithMonochord/Readme.md",
+      "license_evidence": [
+        "full_assets/ElephantWithMonochord/Readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/McUsd/McUsd.usda",
+      "license": "excluded",
+      "license_source": "full_assets/McUsd/README.md",
+      "license_evidence": [
+        "full_assets/McUsd/README.md"
+      ],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "full_assets/McUsd/McUsd.usdz",
+      "license": "excluded",
+      "license_source": "full_assets/McUsd/README.md",
+      "license_evidence": [
+        "full_assets/McUsd/README.md"
+      ],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "full_assets/McUsd/McUsd_10cm.usda",
+      "license": "excluded",
+      "license_source": "full_assets/McUsd/README.md",
+      "license_evidence": [
+        "full_assets/McUsd/README.md"
+      ],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "full_assets/McUsd/McUsd_10cm.usdz",
+      "license": "excluded",
+      "license_source": "full_assets/McUsd/README.md",
+      "license_evidence": [
+        "full_assets/McUsd/README.md"
+      ],
+      "blender_reproduction": "excluded"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Bishop/Bishop.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Bishop/Bishop_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Bishop/Bishop_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Bishop/Bishop_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Chessboard/Chessboard.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Chessboard/Chessboard_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Chessboard/Chessboard_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Chessboard/Chessboard_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/King/King.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/King/King_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/King/King_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/King/King_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Knight/Knight.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Knight/Knight_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Knight/Knight_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Knight/Knight_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Pawn/Pawn.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Pawn/Pawn_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Pawn/Pawn_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Pawn/Pawn_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Queen/Queen.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Queen/Queen_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Queen/Queen_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Queen/Queen_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Rook/Rook.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Rook/Rook_geom.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Rook/Rook_look.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/assets/Rook/Rook_payload.usd",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/OpenChessSet/chess_set.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/OpenChessSet/README.md",
+      "license_evidence": [
+        "full_assets/OpenChessSet/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/layers/camera.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/layers/environment.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/layers/example_materials.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/layers/shaderball.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/material_surface_geo/subdiv.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/material_surface_geo/triangulated.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/StandardShaderBall/standard_shader_ball_scene.usda",
+      "license": "CC-BY-4.0",
+      "license_source": "full_assets/StandardShaderBall/README.md",
+      "license_evidence": [
+        "full_assets/StandardShaderBall/LICENCE",
+        "full_assets/StandardShaderBall/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/SubdivisionSurfaces/Creases_SpinningPyramids.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "full_assets/SubdivisionSurfaces/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/SubdivisionSurfaces/Pyramid/Pyramid.usd",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "full_assets/SubdivisionSurfaces/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/SubdivisionSurfaces/Pyramid/geo.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "full_assets/SubdivisionSurfaces/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/SubdivisionSurfaces/Pyramid/mtl.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "full_assets/SubdivisionSurfaces/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/SubdivisionSurfaces/Pyramid/payload.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [
+        "full_assets/SubdivisionSurfaces/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/DrawModes.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/Teapot.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/Teapot_Geometry.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/Teapot_Materials.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/Teapot_Payload.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/geo/FancyTeapot.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Teapot/geo/UtahTeapot.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Teapot/README.md",
+      "license_evidence": [
+        "full_assets/Teapot/README.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/UsdCookie/UsdCookie.usdz",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/UsdCookie/UsdCookie_thumbnail.usda",
+      "license": "Apache-2.0",
+      "license_source": "LICENSE",
+      "license_evidence": [],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/asset/4wdBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/asset/4wdFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/4wd/geo/4wdGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/asset/ambulanceBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/asset/ambulanceFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/ambulance/geo/ambulanceGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/asset/formulaBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/asset/formulaFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/formula/geo/formulaGeo.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/asset/sedanBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/asset/sedanFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/sedan/geo/sedanGeo.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/asset/tractorBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/asset/tractorFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/tractor/geo/tractorGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/asset/truckFlatBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/asset/truckFlatFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/truckFlat/geo/flatTruckGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/asset/vanBodyAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/asset/vanFullAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/van/geo/vanGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/vehicles/vehicleVariants.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelBlack/asset/wheelBlackAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelBlack/geo/wheelBlackGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelLargeRim/asset/wheelLargeRimAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelLargeRim/geo/wheelLargeRimGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelNormal/asset/wheelNormalAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelNormal/geo/wheelNormalGeo.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelRed/asset/wheelRedAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelRed/geo/wheelRedGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVariants.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVintage/asset/wheelVintageAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelVintage/geo/wheelVintageGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelWide/asset/wheelWideAsset.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/assets/wheels/wheelWide/geo/wheelWideGeo.usd",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/backLight.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/blue.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/frontLight.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/green.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/lightGrey.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/mediumGrey.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/red.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/white.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    },
+    {
+      "scene": "full_assets/Vehicles/USD_Mini_Car_Kit/materials/window.usda",
+      "license": "CC0-1.0",
+      "license_source": "full_assets/Vehicles/readme.md",
+      "license_evidence": [
+        "full_assets/Vehicles/readme.md"
+      ],
+      "blender_reproduction": "permitted with license conditions"
+    }
+  ],
+  "usd_wg_revision": "091bb5c6f8eb665ad4cf9d6c10025cecc07eda88"
+}
