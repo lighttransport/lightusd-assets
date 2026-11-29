@@ -9,3 +9,5 @@ Upstream assets retain their own licenses and attribution; consult each asset be
 The [USD-WG license inventory](usd-wg/LICENSES.md) links the upstream terms, and the [Blender coverage report](usd-wg/blender-coverage.json) records import/setup results for this submodule revision. No-derivatives assets, unclear-permission assets, and McUsd are excluded from generated Blender setups. A successful import does not establish visual equivalence.
 
 For a full-assets run, set `OPENUSD_RELEASE_ROOT` and `OPENUSD_DEV_ROOT` to the installed OpenUSD profiles and invoke `tools/render_compare/capture_full_assets.py`. To compare one arbitrary USD-WG scene, use Blender's `--background --python tools/render_compare/repro_usd_wg_cycles.py -- INPUT.usd OUTPUT.blend`. The generated `.blend` and its JSON notes are local outputs. Launch the viewer with `python3 tools/render_compare/serve_viewer.py --assets-root "$USD_ASSETS_ROOT" /path/to/captures`.
+
+LightUSD-authored Gaussian splat references are in [lightusd/gsplat](lightusd/gsplat/README.md).
