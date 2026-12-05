@@ -1,0 +1,39 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+class Xform "Asset" (
+  variants = {
+    string shape = "box"
+  }
+  prepend variantSets = "shape"
+) {
+  variantSet "shape" = {
+    "ball" {
+      def Sphere "Geo" {
+        color3f[] primvars:displayColor = [(0.9, 0.3, 0.3)]
+      }
+    }
+    "box" {
+      def Cube "Geo" {
+        color3f[] primvars:displayColor = [(0.3, 0.3, 0.9)]
+      }
+    }
+  }
+}
+def Xform "RefA" (
+  prepend references = </Asset>
+) {
+  double3 xformOp:translate = (-1.5, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "RefB" (
+  prepend references = </Asset>
+  variants = {
+    string shape = "ball"
+  }
+) {
+  double3 xformOp:translate = (1.5, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}

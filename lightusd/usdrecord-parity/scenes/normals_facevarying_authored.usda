@@ -1,0 +1,13 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Mesh "Bent" {
+  point3f[] points = [(-2, -1, 0), (0, -1, 0.8), (2, -1, 0), (-2, 1, 0), (0, 1, 0.8), (2, 1, 0)]
+  int[] faceVertexCounts = [4, 4]
+  int[] faceVertexIndices = [0, 1, 4, 3, 1, 2, 5, 4]
+  normal3f[] normals = [(-0.37, 0, 0.93), (0, 0, 1), (0, 0, 1), (-0.37, 0, 0.93), (0, 0, 1), (0.37, 0, 0.93), (0.37, 0, 0.93), (0, 0, 1)] (interpolation = "faceVarying")
+  uniform token subdivisionScheme = "none"
+  color3f[] primvars:displayColor = [(0.7, 0.7, 0.75)]
+}

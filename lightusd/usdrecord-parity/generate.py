@@ -596,6 +596,187 @@ def SkelRoot "Rig" {
 }
 """ + quad("Card", "Tex"))
 
+    # --- round 4: shading graph, lights, mesh topology, composition --------
+    s["tex_transform2d"] = stage(
+        material("M", ['color3f inputs:diffuseColor.connect = </M/Tex.outputs:rgb>'],
+                 """    def Shader "Xf" {
+      uniform token info:id = "UsdTransform2d"
+      float2 inputs:in.connect = </M/St.outputs:result>
+      float inputs:rotation = 30
+      float2 inputs:scale = (2, 1.5)
+      float2 inputs:translation = (0.1, 0.2)
+      float2 outputs:result
+    }
+""" + texture("Tex", "M", "./textures/checker.png", [("rgb", "float3")]).replace(
+                     "</M/St.outputs:result>", "</M/Xf.outputs:result>"))
+        + quad("Card", "M"))
+    s["primvar_reader_color"] = stage(
+        material("M", ['color3f inputs:diffuseColor.connect = </M/Pv.outputs:result>'],
+                 """    def Shader "Pv" {
+      uniform token info:id = "UsdPrimvarReader_float3"
+      string inputs:varname = "tint"
+      float3 inputs:fallback = (1, 0, 1)
+      float3 outputs:result
+    }
+""") + quad("Card", "M").replace(
+            "  uniform token subdivisionScheme",
+            '  color3f[] primvars:tint = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0)] (interpolation = "vertex")\n  uniform token subdivisionScheme'))
+    s["normals_facevarying_authored"] = stage("""def Mesh "Bent" {
+  point3f[] points = [(-2, -1, 0), (0, -1, 0.8), (2, -1, 0), (-2, 1, 0), (0, 1, 0.8), (2, 1, 0)]
+  int[] faceVertexCounts = [4, 4]
+  int[] faceVertexIndices = [0, 1, 4, 3, 1, 2, 5, 4]
+  normal3f[] normals = [(-0.37, 0, 0.93), (0, 0, 1), (0, 0, 1), (-0.37, 0, 0.93), (0, 0, 1), (0.37, 0, 0.93), (0.37, 0, 0.93), (0, 0, 1)] (interpolation = "faceVarying")
+  uniform token subdivisionScheme = "none"
+  color3f[] primvars:displayColor = [(0.7, 0.7, 0.75)]
+}
+""")
+    s["orientation_lefthanded"] = stage("""def Mesh "Left" {
+  uniform token orientation = "leftHanded"
+  point3f[] points = [(-2.2, -1, 0), (-0.2, -1, 0), (-0.2, 1, 0), (-2.2, 1, 0)]
+  int[] faceVertexCounts = [4]
+  int[] faceVertexIndices = [0, 3, 2, 1]
+  uniform token subdivisionScheme = "none"
+  color3f[] primvars:displayColor = [(0.9, 0.5, 0.2)]
+}
+def Mesh "Right" {
+  point3f[] points = [(0.2, -1, 0), (2.2, -1, 0), (2.2, 1, 0), (0.2, 1, 0)]
+  int[] faceVertexCounts = [4]
+  int[] faceVertexIndices = [0, 1, 2, 3]
+  uniform token subdivisionScheme = "none"
+  color3f[] primvars:displayColor = [(0.2, 0.5, 0.9)]
+}
+""")
+    s["negative_scale_mirror"] = stage("""def Xform "Mirror" {
+  double3 xformOp:scale = (-1, 1, 1)
+  uniform token[] xformOpOrder = ["xformOp:scale"]
+  def Mesh "Wedge" {
+    point3f[] points = [(0.3, -1, 0), (2, -1, 0), (2, 1, 0.6), (0.3, 1, 0)]
+    int[] faceVertexCounts = [4]
+    int[] faceVertexIndices = [0, 1, 2, 3]
+    uniform token subdivisionScheme = "none"
+    color3f[] primvars:displayColor = [(0.3, 0.8, 0.4)]
+  }
+}
+def Mesh "Original" {
+  point3f[] points = [(0.3, -1, 0), (2, -1, 0), (2, 1, 0.6), (0.3, 1, 0)]
+  int[] faceVertexCounts = [4]
+  int[] faceVertexIndices = [0, 1, 2, 3]
+  uniform token subdivisionScheme = "none"
+  color3f[] primvars:displayColor = [(0.8, 0.3, 0.4)]
+}
+""")
+    s["mesh_holes"] = stage("""def Mesh "Grid" {
+  point3f[] points = [(-1.5, -1.5, 0), (0, -1.5, 0), (1.5, -1.5, 0), (-1.5, 0, 0), (0, 0, 0), (1.5, 0, 0), (-1.5, 1.5, 0), (0, 1.5, 0), (1.5, 1.5, 0)]
+  int[] faceVertexCounts = [4, 4, 4, 4]
+  int[] faceVertexIndices = [0, 1, 4, 3, 1, 2, 5, 4, 3, 4, 7, 6, 4, 5, 8, 7]
+  int[] holeIndices = [1, 2]
+  uniform token subdivisionScheme = "none"
+  color3f[] primvars:displayColor = [(0.6, 0.6, 0.9)]
+}
+""")
+    s["reset_xform_stack"] = stage("""def Xform "Parent" {
+  double3 xformOp:translate = (5, 3, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+  def Sphere "Reset" {
+    double3 xformOp:translate = (-1.2, 0, 0)
+    uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:translate"]
+  }
+}
+def Cube "Anchor" {
+  double3 xformOp:translate = (1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+""")
+    s["composition_refs_variants"] = stage("""def Xform "Asset" (
+  variants = {
+    string shape = "box"
+  }
+  prepend variantSets = "shape"
+) {
+  variantSet "shape" = {
+    "ball" {
+      def Sphere "Geo" {
+        color3f[] primvars:displayColor = [(0.9, 0.3, 0.3)]
+      }
+    }
+    "box" {
+      def Cube "Geo" {
+        color3f[] primvars:displayColor = [(0.3, 0.3, 0.9)]
+      }
+    }
+  }
+}
+def Xform "RefA" (
+  prepend references = </Asset>
+) {
+  double3 xformOp:translate = (-1.5, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "RefB" (
+  prepend references = </Asset>
+  variants = {
+    string shape = "ball"
+  }
+) {
+  double3 xformOp:translate = (1.5, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+""").replace('def Xform "Asset"', 'over Xform "Asset"').replace('over Xform "Asset"', 'class Xform "Asset"')
+    s["light_disk"] = stage(preview_ball + """def DiskLight "Disk" {
+  float inputs:intensity = 15
+  float inputs:radius = 0.5
+  double3 xformOp:translate = (0, 2.5, 1.5)
+  float3 xformOp:rotateXYZ = (-60, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+}
+""")
+    s["light_cylinder"] = stage(preview_ball + """def CylinderLight "Tube" {
+  float inputs:intensity = 10
+  float inputs:length = 2
+  float inputs:radius = 0.1
+  double3 xformOp:translate = (0, 2, 1.5)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+""")
+    s["light_spot_shaping"] = stage(preview_ball + """def SphereLight "Spot" (
+  prepend apiSchemas = ["ShapingAPI"]
+) {
+  float inputs:intensity = 60
+  float inputs:radius = 0.05
+  float inputs:shaping:cone:angle = 20
+  float inputs:shaping:cone:softness = 0.2
+  double3 xformOp:translate = (0, 0, 4)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+""")
+    s["light_temperature_exposure"] = stage(preview_ball + """def SphereLight "Warm" {
+  float inputs:intensity = 4
+  float inputs:exposure = 2
+  bool inputs:enableColorTemperature = 1
+  float inputs:colorTemperature = 3000
+  float inputs:radius = 0.2
+  double3 xformOp:translate = (-2, 1.5, 2)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def SphereLight "Cool" {
+  float inputs:intensity = 15
+  bool inputs:normalize = 1
+  float inputs:radius = 0.3
+  color3f inputs:color = (0.6, 0.8, 1)
+  double3 xformOp:translate = (2, 1.5, 2)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+""")
+    s["preview_ior_specular_color"] = stage(
+        material("A", ["color3f inputs:diffuseColor = (0.1, 0.1, 0.1)",
+                       "float inputs:ior = 2.4", "float inputs:roughness = 0.15"])
+        + material("B", ["color3f inputs:diffuseColor = (0.2, 0.2, 0.2)",
+                         "int inputs:useSpecularWorkflow = 1",
+                         "color3f inputs:specularColor = (0.9, 0.5, 0.1)",
+                         "float inputs:roughness = 0.3"])
+        + sphere("Left", r=0.9, x=-1.1).replace('def Sphere "Left" {', 'def Sphere "Left" (\n  prepend apiSchemas = ["MaterialBindingAPI"]\n) {\n  rel material:binding = </A>')
+        + sphere("Right", r=0.9, x=1.1).replace('def Sphere "Right" {', 'def Sphere "Right" (\n  prepend apiSchemas = ["MaterialBindingAPI"]\n) {\n  rel material:binding = </B>'))
+
     return s
 
 

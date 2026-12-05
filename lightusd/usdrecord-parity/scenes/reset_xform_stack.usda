@@ -1,0 +1,17 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Xform "Parent" {
+  double3 xformOp:translate = (5, 3, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+  def Sphere "Reset" {
+    double3 xformOp:translate = (-1.2, 0, 0)
+    uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:translate"]
+  }
+}
+def Cube "Anchor" {
+  double3 xformOp:translate = (1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
