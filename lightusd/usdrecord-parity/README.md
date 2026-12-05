@@ -13,7 +13,7 @@ Small generated USD scenes that each isolate one usdrecord (UsdAppUtilsFrameReco
 | Animation | `anim_xform_timesamples`, `anim_points_color_timesamples`, `anim_visibility_timesamples`, `anim_skel_bend` (UsdSkel, `main_cam`) |
 | Curves / points | `curves_linear_widths`, `curves_cubic_bspline`, `points_widths` |
 | MaterialX | `mtlx_standard_surface`, `mtlx_standard_surface_texture` |
-| Shading graph | `tex_transform2d`, `primvar_reader_color`, `preview_ior_specular_color` |
+| Shading graph | `tex_transform2d`, `primvar_reader_color`, `primvar_reader_nodegraph`, `preview_ior_specular_color` |
 | Topology / transforms | `normals_facevarying_authored`, `orientation_lefthanded`, `negative_scale_mirror`, `mesh_holes`, `reset_xform_stack` |
 | Composition | `composition_refs_variants` (class + references + variant selection) |
 | More lights | `light_disk`, `light_cylinder`, `light_spot_shaping`, `light_rect_shaping` (ShapingAPI), `light_temperature_exposure` |

@@ -621,6 +621,21 @@ def SkelRoot "Rig" {
 """) + quad("Card", "M").replace(
             "  uniform token subdivisionScheme",
             '  color3f[] primvars:tint = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0)] (interpolation = "vertex")\n  uniform token subdivisionScheme'))
+    # The reader lives in a NodeGraph: diffuseColor -> graph output -> reader.
+    s["primvar_reader_nodegraph"] = stage(
+        material("M", ['color3f inputs:diffuseColor.connect = </M/G.outputs:tint>'],
+                 """    def NodeGraph "G" {
+      color3f outputs:tint.connect = </M/G/Pv.outputs:result>
+      def Shader "Pv" {
+        uniform token info:id = "UsdPrimvarReader_float3"
+        string inputs:varname = "tint"
+        float3 inputs:fallback = (1, 0, 1)
+        float3 outputs:result
+      }
+    }
+""") + quad("Card", "M").replace(
+            "  uniform token subdivisionScheme",
+            '  color3f[] primvars:tint = [(0, 1, 1), (1, 0.5, 0), (0.5, 0, 1), (0, 0.6, 0.2)] (interpolation = "vertex")\n  uniform token subdivisionScheme'))
     s["normals_facevarying_authored"] = stage("""def Mesh "Bent" {
   point3f[] points = [(-2, -1, 0), (0, -1, 0.8), (2, -1, 0), (-2, 1, 0), (0, 1, 0.8), (2, 1, 0)]
   int[] faceVertexCounts = [4, 4]
