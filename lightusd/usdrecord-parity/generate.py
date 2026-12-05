@@ -749,6 +749,19 @@ def Xform "RefB" (
   uniform token[] xformOpOrder = ["xformOp:translate"]
 }
 """)
+    # Storm applies ShapingAPI (cone cutoff, focus exponent) to rect/disk only.
+    s["light_rect_shaping"] = stage(preview_ball.replace('double radius = 1', 'double radius = 1.4') + """def RectLight "Spot" (
+  prepend apiSchemas = ["ShapingAPI"]
+) {
+  float inputs:intensity = 300
+  float inputs:width = 0.5
+  float inputs:height = 0.5
+  float inputs:shaping:cone:angle = 12
+  float inputs:shaping:focus = 4
+  double3 xformOp:translate = (0.4, 0.3, 4)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+""")
     s["light_temperature_exposure"] = stage(preview_ball + """def SphereLight "Warm" {
   float inputs:intensity = 4
   float inputs:exposure = 2

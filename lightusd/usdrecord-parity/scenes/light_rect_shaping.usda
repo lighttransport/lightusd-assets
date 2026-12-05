@@ -1,0 +1,39 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Material "M" {
+    token outputs:surface.connect = </M/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.7, 0.7, 0.7)
+      float inputs:roughness = 0.35
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "Ball" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </M>
+  double radius = 1.4
+  double3 xformOp:translate = (0, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def RectLight "Spot" (
+  prepend apiSchemas = ["ShapingAPI"]
+) {
+  float inputs:intensity = 300
+  float inputs:width = 0.5
+  float inputs:height = 0.5
+  float inputs:shaping:cone:angle = 12
+  float inputs:shaping:focus = 4
+  double3 xformOp:translate = (0.4, 0.3, 4)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
