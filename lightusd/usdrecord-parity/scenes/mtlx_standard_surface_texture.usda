@@ -1,0 +1,33 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Material "Tex" {
+    token outputs:mtlx:surface.connect = </Tex/SS.outputs:out>
+    def Shader "SS" {
+      uniform token info:id = "ND_standard_surface_surfaceshader"
+      color3f inputs:base_color.connect = </Tex/Img.outputs:out>
+      float inputs:specular_roughness = 0.6
+      token outputs:out
+    }
+    def Shader "Img" {
+      uniform token info:id = "ND_image_color3"
+      asset inputs:file = @./textures/checker.png@
+      color3f outputs:out
+    }
+}
+def Mesh "Card" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+  int[] faceVertexCounts = [4]
+  int[] faceVertexIndices = [0, 1, 2, 3]
+  texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (interpolation = "vertex")
+  normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (interpolation = "vertex")
+  float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+  uniform token subdivisionScheme = "none"
+  rel material:binding = </Tex>
+  double3 xformOp:translate = (0.0, 0.0, 0.0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}

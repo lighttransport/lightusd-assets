@@ -64,8 +64,13 @@ def textures(out):
 HEADER = '#usda 1.0\n(\n  upAxis = "{up}"\n  metersPerUnit = 1\n)\n'
 
 
-def stage(body, up="Y"):
-    return HEADER.format(up=up) + body
+def stage(body, up="Y", complexity=None):
+    head = HEADER.format(up=up)
+    if complexity:
+        # usdrecord draws curves as 1-pixel lines and points as pixels at the
+        # default (low) complexity; ask the harness for refined drawing.
+        head = head.replace(")\n", "  customLayerData = {\n    string usdrecordParityComplexity = \"%s\"\n  }\n)\n" % complexity, 1)
+    return head + body
 
 
 QUAD_UV = """def Mesh "{name}" (
@@ -420,6 +425,177 @@ def Mesh "Double" {
   color3f inputs:color = (1, 0.9, 0.8)
 }
 """)
+    # --- time samples / animation (usdrecord renders the earliest time
+    # unless --frames is given; the harness passes the scene's timeCode) ---
+    timed = '(\n  upAxis = "Y"\n  metersPerUnit = 1\n  startTimeCode = 1\n  endTimeCode = 24\n  customLayerData = {\n    double usdrecordParityFrame = 12\n  }\n)\n'
+    s["anim_xform_timesamples"] = HEADER.split("(")[0] + timed + """def Sphere "Ball" {
+  double radius = 0.6
+  double3 xformOp:translate.timeSamples = {1: (-2, 0, 0), 12: (0, 1, 0), 24: (2, 0, 0)}
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Cube "Box" {
+  double size = 1
+  float3 xformOp:rotateXYZ.timeSamples = {1: (0, 0, 0), 24: (0, 90, 45)}
+  double3 xformOp:translate = (0, -1.2, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+}
+def Sphere "Anchor" {
+  double radius = 0.2
+  double3 xformOp:translate = (0, 2.2, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+"""
+    s["anim_points_color_timesamples"] = HEADER.split("(")[0] + timed + """def Mesh "Wave" {
+  int[] faceVertexCounts = [4, 4, 4]
+  int[] faceVertexIndices = [0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6]
+  uniform token subdivisionScheme = "none"
+  point3f[] points.timeSamples = {
+    1: [(-3, -1, 0), (-1, -1, 0), (1, -1, 0), (3, -1, 0), (-3, 1, 0), (-1, 1, 0), (1, 1, 0), (3, 1, 0)],
+    24: [(-3, -1, 0), (-1, -1, 1), (1, -1, -1), (3, -1, 0), (-3, 1, 0), (-1, 1.5, 1), (1, 1.5, -1), (3, 1, 0)]
+  }
+  color3f[] primvars:displayColor.timeSamples = {1: [(0.9, 0.2, 0.2)], 24: [(0.2, 0.4, 0.9)]}
+  uniform bool doubleSided = 1
+}
+"""
+    s["anim_visibility_timesamples"] = HEADER.split("(")[0] + timed + """def Sphere "Blink" {
+  token visibility.timeSamples = {1: "invisible", 10: "inherited"}
+  double3 xformOp:translate = (-1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Cube "Stay" {
+  double3 xformOp:translate = (1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+"""
+    # A 3-ring square column (outward winding): ring 0 -> joint 0,
+    # ring 1 -> 50/50, ring 2 -> joint 1.
+    h = 0.3
+    pts, counts, idx, ji, jw = [], [], [], [], []
+    for r in range(3):
+        for (x, z) in ((-h, h), (h, h), (h, -h), (-h, -h)):
+            pts.append(f"({x}, {r}, {z})")
+            ji += [0, 1] if r < 2 else [1, 0]
+            jw += [1, 0] if r == 0 else ([0.5, 0.5] if r == 1 else [1, 0])
+    for r in range(2):
+        for i0 in range(4):
+            i1 = (i0 + 1) % 4
+            counts.append(4)
+            idx += [r * 4 + i0, r * 4 + i1, (r + 1) * 4 + i1, (r + 1) * 4 + i0]
+    counts += [4, 4]
+    idx += [3, 2, 1, 0, 8, 9, 10, 11]
+    j2 = lambda v: "[" + ", ".join(map(str, v)) + "]"
+    skel_mesh = f"""    def Mesh "Arm" (
+      prepend apiSchemas = ["SkelBindingAPI"]
+    ) {{
+      int[] faceVertexCounts = {j2(counts)}
+      int[] faceVertexIndices = {j2(idx)}
+      point3f[] points = [{", ".join(pts)}]
+      uniform token subdivisionScheme = "none"
+      color3f[] primvars:displayColor = [(0.8, 0.6, 0.4)]
+      int[] primvars:skel:jointIndices = {j2(ji)} (
+        elementSize = 2
+        interpolation = "vertex"
+      )
+      float[] primvars:skel:jointWeights = {j2(jw)} (
+        elementSize = 2
+        interpolation = "vertex"
+      )
+      matrix4d primvars:skel:geomBindTransform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+      rel skel:skeleton = </Rig/Skel>
+    }}
+"""
+    s["anim_skel_bend"] = HEADER.split("(")[0] + timed + """def Camera "main_cam" {
+  float focalLength = 35
+  float horizontalAperture = 36
+  float verticalAperture = 24
+  float2 clippingRange = (0.1, 100)
+  double3 xformOp:translate = (0, 1.2, 7)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def SkelRoot "Rig" {
+  def Skeleton "Skel" (
+    prepend apiSchemas = ["SkelBindingAPI"]
+  ) {
+    uniform token[] joints = ["Root", "Root/Tip"]
+    uniform matrix4d[] bindTransforms = [( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) ), ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 1, 0, 1) )]
+    uniform matrix4d[] restTransforms = [( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) ), ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 1, 0, 1) )]
+    rel skel:animationSource = </Rig/Skel/Anim>
+    def SkelAnimation "Anim" {
+      uniform token[] joints = ["Root", "Root/Tip"]
+      float3[] translations = [(0, 0, 0), (0, 1, 0)]
+      quatf[] rotations.timeSamples = {
+        1: [(1, 0, 0, 0), (1, 0, 0, 0)],
+        24: [(0.9659, 0, 0, 0.2588), (0.7071, 0, 0, 0.7071)]
+      }
+      half3[] scales = [(1, 1, 1), (1, 1, 1)]
+    }
+  }
+""" + skel_mesh + "}\n"
+
+    # --- curves / points --------------------------------------------------
+    s["curves_linear_widths"] = stage("""def BasisCurves "Hair" {
+  uniform token type = "linear"
+  int[] curveVertexCounts = [3, 3, 3]
+  point3f[] points = [(-1.5, -1, 0), (-1.2, 0, 0.2), (-1.5, 1, 0), (0, -1, 0), (0.3, 0, 0.2), (0, 1, 0), (1.5, -1, 0), (1.8, 0, 0.2), (1.5, 1, 0)]
+  float[] widths = [0.15, 0.1, 0.05, 0.15, 0.1, 0.05, 0.15, 0.1, 0.05] (interpolation = "vertex")
+  color3f[] primvars:displayColor = [(0.9, 0.3, 0.2), (0.2, 0.9, 0.3), (0.2, 0.3, 0.9)] (interpolation = "uniform")
+}
+""", complexity="medium")
+    s["curves_cubic_bspline"] = stage("""def BasisCurves "Strand" {
+  uniform token type = "cubic"
+  uniform token basis = "bspline"
+  uniform token wrap = "nonperiodic"
+  int[] curveVertexCounts = [6]
+  point3f[] points = [(-2, -1, 0), (-1.5, 1, 0), (-0.5, -1, 0), (0.5, 1, 0), (1.5, -1, 0), (2, 1, 0)]
+  float[] widths = [0.12] (interpolation = "constant")
+  color3f[] primvars:displayColor = [(0.95, 0.75, 0.2)]
+}
+""", complexity="medium")
+    s["points_widths"] = stage("""def Points "Dots" {
+  point3f[] points = [(-1.5, -1, 0), (0, -1, 0), (1.5, -1, 0), (-1.5, 0.5, 0), (0, 0.5, 0.5), (1.5, 0.5, 0), (0, 1.6, 0)]
+  float[] widths = [0.3, 0.5, 0.7, 0.4, 0.6, 0.8, 0.5] (interpolation = "vertex")
+  color3f[] primvars:displayColor = [(0.9, 0.2, 0.2), (0.2, 0.9, 0.2), (0.2, 0.2, 0.9), (0.9, 0.9, 0.2), (0.2, 0.9, 0.9), (0.9, 0.2, 0.9), (0.9, 0.9, 0.9)] (interpolation = "vertex")
+}
+""", complexity="medium")
+
+    # --- MaterialX ---------------------------------------------------------
+    def mtlx_mat(name, inputs):
+        body = "\n".join("      " + l for l in inputs)
+        return f"""def Material "{name}" {{
+    token outputs:mtlx:surface.connect = </{name}/SS.outputs:out>
+    def Shader "SS" {{
+      uniform token info:id = "ND_standard_surface_surfaceshader"
+{body}
+      token outputs:out
+    }}
+}}
+"""
+    ball = lambda n, m, x: sphere(n, r=0.8, x=x).replace(
+        f'def Sphere "{n}" {{', f'def Sphere "{n}" (\n  prepend apiSchemas = ["MaterialBindingAPI"]\n) {{\n  rel material:binding = </{m}>')
+    s["mtlx_standard_surface"] = stage(
+        mtlx_mat("Diffuse", ["float inputs:base = 1", "color3f inputs:base_color = (0.8, 0.3, 0.2)",
+                             "float inputs:specular = 0"])
+        + mtlx_mat("Metal", ["float inputs:base = 1", "color3f inputs:base_color = (0.9, 0.8, 0.5)",
+                             "float inputs:metalness = 1", "float inputs:specular_roughness = 0.3"])
+        + mtlx_mat("Plastic", ["color3f inputs:base_color = (0.2, 0.4, 0.9)",
+                               "float inputs:specular_roughness = 0.2", "float inputs:coat = 0.5"])
+        + ball("A", "Diffuse", -1.8) + ball("B", "Metal", 0) + ball("C", "Plastic", 1.8))
+    s["mtlx_standard_surface_texture"] = stage("""def Material "Tex" {
+    token outputs:mtlx:surface.connect = </Tex/SS.outputs:out>
+    def Shader "SS" {
+      uniform token info:id = "ND_standard_surface_surfaceshader"
+      color3f inputs:base_color.connect = </Tex/Img.outputs:out>
+      float inputs:specular_roughness = 0.6
+      token outputs:out
+    }
+    def Shader "Img" {
+      uniform token info:id = "ND_image_color3"
+      asset inputs:file = @./textures/checker.png@
+      color3f outputs:out
+    }
+}
+""" + quad("Card", "Tex"))
+
     return s
 
 

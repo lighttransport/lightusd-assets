@@ -1,0 +1,17 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+  customLayerData = {
+    string usdrecordParityComplexity = "medium"
+  }
+)
+def BasisCurves "Strand" {
+  uniform token type = "cubic"
+  uniform token basis = "bspline"
+  uniform token wrap = "nonperiodic"
+  int[] curveVertexCounts = [6]
+  point3f[] points = [(-2, -1, 0), (-1.5, 1, 0), (-0.5, -1, 0), (0.5, 1, 0), (1.5, -1, 0), (2, 1, 0)]
+  float[] widths = [0.12] (interpolation = "constant")
+  color3f[] primvars:displayColor = [(0.95, 0.75, 0.2)]
+}

@@ -10,6 +10,11 @@ Small generated USD scenes that each isolate one usdrecord (UsdAppUtilsFrameReco
 | Geometry | `implicit_prims`, `subdiv_catmullclark`, `xform_hierarchy_scale`, `native_instancing`, `point_instancer`, `geomsubset_materials`, `backface_single_double` |
 | Cameras | `camera_ortho`, `camera_lens_shift` (both `main_cam`) |
 | Lights | `light_sphere`, `light_rect`, `light_distant_strong`, `light_dome_texture_bound` |
+| Animation | `anim_xform_timesamples`, `anim_points_color_timesamples`, `anim_visibility_timesamples`, `anim_skel_bend` (UsdSkel, `main_cam`) |
+| Curves / points | `curves_linear_widths`, `curves_cubic_bspline`, `points_widths` |
+| MaterialX | `mtlx_standard_surface`, `mtlx_standard_surface_texture` |
+
+Animated scenes render at frame 12 (layer `customLayerData` `usdrecordParityFrame`); curve and point scenes ask for `--complexity medium` (`usdrecordParityComplexity`), since usdrecord's default draws them as 1-pixel lines and points.
 
 `scenes/` is generated. After editing `generate.py`, regenerate it with `python3 generate.py`; the output is byte-stable and needs no third-party packages. Textures are tiny procedural PNGs.
 

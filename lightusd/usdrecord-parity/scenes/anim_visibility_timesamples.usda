@@ -1,0 +1,19 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+  startTimeCode = 1
+  endTimeCode = 24
+  customLayerData = {
+    double usdrecordParityFrame = 12
+  }
+)
+def Sphere "Blink" {
+  token visibility.timeSamples = {1: "invisible", 10: "inherited"}
+  double3 xformOp:translate = (-1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Cube "Stay" {
+  double3 xformOp:translate = (1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
