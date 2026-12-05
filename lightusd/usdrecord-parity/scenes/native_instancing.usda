@@ -1,0 +1,25 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+class Xform "Proto" {
+  def Sphere "Ball" {
+    double radius = 0.5
+    color3f[] primvars:displayColor = [(0.3, 0.8, 0.4)]
+  }
+}
+def Xform "I0" (
+  instanceable = true
+  prepend references = </Proto>
+) {
+  double3 xformOp:translate = (-1.5, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "I1" (
+  instanceable = true
+  prepend references = </Proto>
+) {
+  double3 xformOp:translate = (1.5, 0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}

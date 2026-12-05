@@ -1,0 +1,25 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Camera "main_cam" {
+  float focalLength = 28
+  float horizontalAperture = 36
+  float verticalAperture = 24
+  float horizontalApertureOffset = 4
+  float verticalApertureOffset = -2
+  float2 clippingRange = (0.1, 100)
+  double3 xformOp:translate = (0, 0.5, 7)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "A" {
+  double radius = 1
+  double3 xformOp:translate = (-1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "B" {
+  double radius = 0.6
+  double3 xformOp:translate = (1.4, 0.6, -1)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}

@@ -1,0 +1,70 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Material "Back" {
+    token outputs:surface.connect = </Back/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.2, 0.8, 0.3)
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Cut" {
+    token outputs:surface.connect = </Cut/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor.connect = </Cut/Tex.outputs:rgb>
+      float inputs:opacity.connect = </Cut/Tex.outputs:a>
+      float inputs:opacityThreshold = 0.5
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+    def Shader "Tex" {
+      uniform token info:id = "UsdUVTexture"
+      asset inputs:file = @./textures/disc_rgba.png@
+      float2 inputs:st.connect = </Cut/St.outputs:result>
+      float3 outputs:rgb
+      float outputs:a
+    }
+
+}
+def Mesh "Behind" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+  int[] faceVertexCounts = [4]
+  int[] faceVertexIndices = [0, 1, 2, 3]
+  texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (interpolation = "vertex")
+  normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (interpolation = "vertex")
+  float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+  uniform token subdivisionScheme = "none"
+  rel material:binding = </Back>
+  double3 xformOp:translate = (0.0, 0.0, -0.5)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Mesh "Leaf" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+  int[] faceVertexCounts = [4]
+  int[] faceVertexIndices = [0, 1, 2, 3]
+  texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (interpolation = "vertex")
+  normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (interpolation = "vertex")
+  float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+  uniform token subdivisionScheme = "none"
+  rel material:binding = </Cut>
+  double3 xformOp:translate = (0.0, 0.0, 0.3)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}

@@ -1,0 +1,22 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Camera "main_cam" {
+  token projection = "orthographic"
+  float horizontalAperture = 60
+  float verticalAperture = 40
+  float2 clippingRange = (0.1, 50)
+  matrix4d xformOp:transform = ( (0.866, 0, -0.5, 0), (0, 1, 0, 0), (0.5, 0, 0.866, 0), (2.5, 0.5, 4.33, 1) )
+  uniform token[] xformOpOrder = ["xformOp:transform"]
+}
+def Sphere "A" {
+  double radius = 1
+  double3 xformOp:translate = (-1.2, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Cube "B" {
+  double3 xformOp:translate = (1.2, 0, -0.5)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
