@@ -580,6 +580,16 @@ def SkelRoot "Rig" {
         + mtlx_mat("Plastic", ["color3f inputs:base_color = (0.2, 0.4, 0.9)",
                                "float inputs:specular_roughness = 0.2", "float inputs:coat = 0.5"])
         + ball("A", "Diffuse", -1.8) + ball("B", "Metal", 0) + ball("C", "Plastic", 1.8))
+    # Full coat over three bases: standard_surface has no coat darkening
+    # (an OpenPBR input), so the base must stay as bright as uncoated.
+    s["mtlx_standard_surface_coat"] = stage(
+        mtlx_mat("CoatBlue", ["color3f inputs:base_color = (0.2, 0.4, 0.9)",
+                              "float inputs:specular_roughness = 0.2", "float inputs:coat = 1"])
+        + mtlx_mat("CoatRed", ["color3f inputs:base_color = (0.8, 0.25, 0.15)",
+                               "float inputs:coat = 1", "float inputs:coat_roughness = 0.3"])
+        + mtlx_mat("CoatTint", ["color3f inputs:base_color = (0.7, 0.7, 0.7)",
+                                "float inputs:coat = 1", "color3f inputs:coat_color = (0.9, 0.8, 0.5)"])
+        + ball("A", "CoatBlue", -1.8) + ball("B", "CoatRed", 0) + ball("C", "CoatTint", 1.8))
     s["mtlx_standard_surface_texture"] = stage("""def Material "Tex" {
     token outputs:mtlx:surface.connect = </Tex/SS.outputs:out>
     def Shader "SS" {

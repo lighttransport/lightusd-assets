@@ -1,0 +1,59 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Material "CoatBlue" {
+    token outputs:mtlx:surface.connect = </CoatBlue/SS.outputs:out>
+    def Shader "SS" {
+      uniform token info:id = "ND_standard_surface_surfaceshader"
+      color3f inputs:base_color = (0.2, 0.4, 0.9)
+      float inputs:specular_roughness = 0.2
+      float inputs:coat = 1
+      token outputs:out
+    }
+}
+def Material "CoatRed" {
+    token outputs:mtlx:surface.connect = </CoatRed/SS.outputs:out>
+    def Shader "SS" {
+      uniform token info:id = "ND_standard_surface_surfaceshader"
+      color3f inputs:base_color = (0.8, 0.25, 0.15)
+      float inputs:coat = 1
+      float inputs:coat_roughness = 0.3
+      token outputs:out
+    }
+}
+def Material "CoatTint" {
+    token outputs:mtlx:surface.connect = </CoatTint/SS.outputs:out>
+    def Shader "SS" {
+      uniform token info:id = "ND_standard_surface_surfaceshader"
+      color3f inputs:base_color = (0.7, 0.7, 0.7)
+      float inputs:coat = 1
+      color3f inputs:coat_color = (0.9, 0.8, 0.5)
+      token outputs:out
+    }
+}
+def Sphere "A" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </CoatBlue>
+  double radius = 0.8
+  double3 xformOp:translate = (-1.8, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "B" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </CoatRed>
+  double radius = 0.8
+  double3 xformOp:translate = (0, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "C" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </CoatTint>
+  double radius = 0.8
+  double3 xformOp:translate = (1.8, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
