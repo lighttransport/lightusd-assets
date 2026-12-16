@@ -17,6 +17,7 @@ Small generated USD scenes that each isolate one usdrecord (UsdAppUtilsFrameReco
 | Topology / transforms | `normals_facevarying_authored`, `orientation_lefthanded`, `negative_scale_mirror`, `mesh_holes`, `reset_xform_stack` |
 | Composition | `composition_refs_variants` (class + references + variant selection) |
 | More lights | `light_disk`, `light_cylinder`, `light_spot_shaping`, `light_rect_shaping` (ShapingAPI), `light_temperature_exposure` |
+| Combinations | `combo_pbr_textured_lit`, `tex_normal_map_rect_light`, `opacity_texture_blend`, `opacity_cutout_normal_map`, `emissive_with_lights`, `roughness_sweep_key`, `multi_light_rig`, `dome_texture_latlong` (lat-long sky texture), `spot_cone_on_floor`, `tex_wrap_clamp_black` |
 
 Animated scenes render at frame 12 (layer `customLayerData` `usdrecordParityFrame`); curve and point scenes ask for `--complexity medium` (`usdrecordParityComplexity`), since usdrecord's default draws them as 1-pixel lines and points.
 
