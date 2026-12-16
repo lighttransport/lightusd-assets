@@ -1,0 +1,56 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Material "Glow" {
+    token outputs:surface.connect = </Glow/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.1, 0.1, 0.1)
+      color3f inputs:emissiveColor = (1.5, 0.6, 0.2)
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Matte" {
+    token outputs:surface.connect = </Matte/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.6, 0.65, 0.7)
+      float inputs:roughness = 0.8
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "Lamp" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Glow>
+  double radius = 0.6
+  double3 xformOp:translate = (-1.1, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "Rock" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Matte>
+  double radius = 0.9
+  double3 xformOp:translate = (1.0, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def DistantLight "Sun" {
+  float inputs:intensity = 2.5
+  float3 xformOp:rotateXYZ = (-40, -30, 0)
+  uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+}

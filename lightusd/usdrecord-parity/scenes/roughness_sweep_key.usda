@@ -1,0 +1,246 @@
+#usda 1.0
+(
+  upAxis = "Y"
+  metersPerUnit = 1
+)
+def Material "Met0" {
+    token outputs:surface.connect = </Met0/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.95, 0.75, 0.45)
+      float inputs:metallic = 1
+      float inputs:roughness = 0.05
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Die0" {
+    token outputs:surface.connect = </Die0/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.2, 0.35, 0.8)
+      float inputs:roughness = 0.05
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "M0" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Met0>
+  double radius = 0.38
+  double3 xformOp:translate = (-1.8, 0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "D0" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Die0>
+  double radius = 0.38
+  double3 xformOp:translate = (-1.8, -0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Material "Met1" {
+    token outputs:surface.connect = </Met1/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.95, 0.75, 0.45)
+      float inputs:metallic = 1
+      float inputs:roughness = 0.25
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Die1" {
+    token outputs:surface.connect = </Die1/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.2, 0.35, 0.8)
+      float inputs:roughness = 0.25
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "M1" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Met1>
+  double radius = 0.38
+  double3 xformOp:translate = (-0.9, 0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "D1" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Die1>
+  double radius = 0.38
+  double3 xformOp:translate = (-0.9, -0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Material "Met2" {
+    token outputs:surface.connect = </Met2/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.95, 0.75, 0.45)
+      float inputs:metallic = 1
+      float inputs:roughness = 0.5
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Die2" {
+    token outputs:surface.connect = </Die2/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.2, 0.35, 0.8)
+      float inputs:roughness = 0.5
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "M2" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Met2>
+  double radius = 0.38
+  double3 xformOp:translate = (0.0, 0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "D2" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Die2>
+  double radius = 0.38
+  double3 xformOp:translate = (0.0, -0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Material "Met3" {
+    token outputs:surface.connect = </Met3/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.95, 0.75, 0.45)
+      float inputs:metallic = 1
+      float inputs:roughness = 0.75
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Die3" {
+    token outputs:surface.connect = </Die3/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.2, 0.35, 0.8)
+      float inputs:roughness = 0.75
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "M3" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Met3>
+  double radius = 0.38
+  double3 xformOp:translate = (0.9000000000000001, 0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "D3" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Die3>
+  double radius = 0.38
+  double3 xformOp:translate = (0.9000000000000001, -0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Material "Met4" {
+    token outputs:surface.connect = </Met4/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.95, 0.75, 0.45)
+      float inputs:metallic = 1
+      float inputs:roughness = 1.0
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Material "Die4" {
+    token outputs:surface.connect = </Die4/S.outputs:surface>
+    def Shader "S" {
+      uniform token info:id = "UsdPreviewSurface"
+      color3f inputs:diffuseColor = (0.2, 0.35, 0.8)
+      float inputs:roughness = 1.0
+      token outputs:surface
+    }
+    def Shader "St" {
+      uniform token info:id = "UsdPrimvarReader_float2"
+      string inputs:varname = "st"
+      float2 outputs:result
+    }
+
+}
+def Sphere "M4" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Met4>
+  double radius = 0.38
+  double3 xformOp:translate = (1.8, 0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Sphere "D4" (
+  prepend apiSchemas = ["MaterialBindingAPI"]
+) {
+  rel material:binding = </Die4>
+  double radius = 0.38
+  double3 xformOp:translate = (1.8, -0.5, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def SphereLight "Key" {
+  float inputs:intensity = 40
+  float inputs:radius = 0.25
+  double3 xformOp:translate = (2.5, 2.5, 3)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}

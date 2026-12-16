@@ -56,6 +56,15 @@ def textures(out):
         a = 255 if r < 20 else (0 if r > 28 else int(255 * (28 - r) / 8))
         return (250, 200, 60, a)
     write_png(t / "disc_rgba.png", 64, 64, disc, channels=4)
+    # Lat-long sky for a textured dome: warm horizon band, blue zenith, dark ground.
+    def sky(x, y):
+        v = y / 31.0
+        if v < 0.5:
+            k = v / 0.5
+            return (int(60 + 180 * k), int(110 + 110 * k), int(220 - 40 * k))
+        k = (v - 0.5) / 0.5
+        return (int(90 - 60 * k), int(70 - 45 * k), int(50 - 30 * k))
+    write_png(t / "sky_latlong.png", 64, 32, sky)
 
 
 # --------------------------------------------------------------------------
@@ -814,6 +823,170 @@ def SphereLight "Cool" {
                          "float inputs:roughness = 0.3"])
         + sphere("Left", r=0.9, x=-1.1).replace('def Sphere "Left" {', 'def Sphere "Left" (\n  prepend apiSchemas = ["MaterialBindingAPI"]\n) {\n  rel material:binding = </A>')
         + sphere("Right", r=0.9, x=1.1).replace('def Sphere "Right" {', 'def Sphere "Right" (\n  prepend apiSchemas = ["MaterialBindingAPI"]\n) {\n  rel material:binding = </B>'))
+
+    # --- harder combinations ---------------------------------------------
+    def card(name, mat, rx=0, ry=0, x=0, y=0, z=0, sc=1, uv=1):
+        q = quad(name + "Q", mat, s=uv)
+        return (f'def Xform "{name}" {{\n'
+                f'  double3 xformOp:translate = ({x}, {y}, {z})\n'
+                f'  float3 xformOp:rotateXYZ = ({rx}, {ry}, 0)\n'
+                f'  double3 xformOp:scale = ({sc}, {sc}, {sc})\n'
+                f'  uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]\n'
+                + "\n".join("  " + l for l in q.splitlines()) + "\n}\n")
+
+    def ball(name, mat, r=1, x=0, y=0, z=0):
+        return sphere(name, r=r, x=x, y=y, z=z).replace(
+            f'def Sphere "{name}" {{',
+            f'def Sphere "{name}" (\n  prepend apiSchemas = ["MaterialBindingAPI"]\n) {{\n  rel material:binding = </{mat}>')
+
+    key = """def SphereLight "Key" {
+  float inputs:intensity = 40
+  float inputs:radius = 0.25
+  double3 xformOp:translate = (2.5, 2.5, 3)
+  uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+"""
+    # Every UsdPreviewSurface texture input at once on a tilted card, lit by a key.
+    s["combo_pbr_textured_lit"] = stage(
+        material("M", ["color3f inputs:diffuseColor.connect = </M/Col.outputs:rgb>",
+                       "float inputs:roughness.connect = </M/RM.outputs:r>",
+                       "float inputs:metallic.connect = </M/RM.outputs:g>",
+                       "normal3f inputs:normal.connect = </M/Nrm.outputs:rgb>"],
+                 texture("Col", "M", "./textures/checker.png", [("rgb", "float3")])
+                 + texture("RM", "M", "./textures/rough_metal.png", [("r", "float"), ("g", "float")],
+                           ['token inputs:sourceColorSpace = "raw"'])
+                 + texture("Nrm", "M", "./textures/bumps_normal.png", [("rgb", "float3")],
+                           ['token inputs:sourceColorSpace = "raw"',
+                            "float4 inputs:scale = (2, 2, 2, 1)",
+                            "float4 inputs:bias = (-1, -1, -1, 0)"]))
+        + card("Card", "M", rx=-25, ry=20, sc=1.3) + key)
+    # Normal map under an off-axis rect light (the camera light alone hides tilt).
+    s["tex_normal_map_rect_light"] = stage(
+        material("M", ["color3f inputs:diffuseColor = (0.75, 0.75, 0.75)",
+                       "float inputs:roughness = 0.3",
+                       "normal3f inputs:normal.connect = </M/Nrm.outputs:rgb>"],
+                 texture("Nrm", "M", "./textures/bumps_normal.png", [("rgb", "float3")],
+                         ['token inputs:sourceColorSpace = "raw"',
+                          'token inputs:wrapS = "repeat"', 'token inputs:wrapT = "repeat"',
+                          "float4 inputs:scale = (2, 2, 2, 1)",
+                          "float4 inputs:bias = (-1, -1, -1, 0)"]))
+        + card("Card", "M", sc=1.4, uv=2) + """def RectLight "Panel" {
+  float inputs:intensity = 12
+  float inputs:width = 1.2
+  float inputs:height = 0.8
+  double3 xformOp:translate = (-2.5, 1.5, 2)
+  float3 xformOp:rotateXYZ = (-25, -50, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+}
+""")
+    # Texture alpha blended (no threshold) over an opaque textured card.
+    s["opacity_texture_blend"] = stage(
+        material("Back", ["color3f inputs:diffuseColor.connect = </Back/Tex.outputs:rgb>"],
+                 texture("Tex", "Back", "./textures/checker.png", [("rgb", "float3")]))
+        + material("Glass", ['color3f inputs:diffuseColor.connect = </Glass/Tex.outputs:rgb>',
+                             "float inputs:opacity.connect = </Glass/Tex.outputs:a>"],
+                   texture("Tex", "Glass", "./textures/disc_rgba.png",
+                           [("rgb", "float3"), ("a", "float")]))
+        + quad("Behind", "Back", z=-0.5) + quad("Front", "Glass", x=0.3, y=0.2, z=0.4))
+    # Cutout plus normal map on the same surface.
+    s["opacity_cutout_normal_map"] = stage(
+        material("Back", ["color3f inputs:diffuseColor = (0.2, 0.3, 0.8)"])
+        + material("Cut", ['color3f inputs:diffuseColor = (0.9, 0.75, 0.3)',
+                           "float inputs:opacity.connect = </Cut/A.outputs:a>",
+                           "float inputs:opacityThreshold = 0.5",
+                           "float inputs:roughness = 0.35",
+                           "normal3f inputs:normal.connect = </Cut/Nrm.outputs:rgb>"],
+                   texture("A", "Cut", "./textures/disc_rgba.png", [("a", "float")])
+                   + texture("Nrm", "Cut", "./textures/bumps_normal.png", [("rgb", "float3")],
+                             ['token inputs:sourceColorSpace = "raw"',
+                              "float4 inputs:scale = (2, 2, 2, 1)",
+                              "float4 inputs:bias = (-1, -1, -1, 0)"]))
+        + quad("Behind", "Back", z=-0.5) + card("Leaf", "Cut", ry=25, z=0.3) + key)
+    # Emissive next to lit diffuse, with a distant light.
+    s["emissive_with_lights"] = stage(
+        material("Glow", ["color3f inputs:diffuseColor = (0.1, 0.1, 0.1)",
+                          "color3f inputs:emissiveColor = (1.5, 0.6, 0.2)"])
+        + material("Matte", ["color3f inputs:diffuseColor = (0.6, 0.65, 0.7)",
+                             "float inputs:roughness = 0.8"])
+        + ball("Lamp", "Glow", r=0.6, x=-1.1) + ball("Rock", "Matte", r=0.9, x=1.0)
+        + """def DistantLight "Sun" {
+  float inputs:intensity = 2.5
+  float3 xformOp:rotateXYZ = (-40, -30, 0)
+  uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+}
+""")
+    # Roughness sweep on metal and dielectric rows under one small key light.
+    sweep = ""
+    for i, r in enumerate((0.05, 0.25, 0.5, 0.75, 1.0)):
+        sweep += material(f"Met{i}", ["color3f inputs:diffuseColor = (0.95, 0.75, 0.45)",
+                                      "float inputs:metallic = 1", f"float inputs:roughness = {r}"])
+        sweep += material(f"Die{i}", ["color3f inputs:diffuseColor = (0.2, 0.35, 0.8)",
+                                      f"float inputs:roughness = {r}"])
+        sweep += ball(f"M{i}", f"Met{i}", r=0.38, x=-1.8 + 0.9 * i, y=0.5)
+        sweep += ball(f"D{i}", f"Die{i}", r=0.38, x=-1.8 + 0.9 * i, y=-0.5)
+    s["roughness_sweep_key"] = stage(sweep + key)
+    # Mixed light rig: sphere + rect + distant + dome on three materials.
+    s["multi_light_rig"] = stage(
+        material("A", ["color3f inputs:diffuseColor = (0.8, 0.8, 0.8)", "float inputs:roughness = 0.5"])
+        + material("B", ["color3f inputs:diffuseColor = (0.9, 0.6, 0.3)", "float inputs:metallic = 1",
+                         "float inputs:roughness = 0.3"])
+        + material("C", ["color3f inputs:diffuseColor = (0.2, 0.6, 0.3)", "float inputs:clearcoat = 1",
+                         "float inputs:clearcoatRoughness = 0.05", "float inputs:roughness = 0.6"])
+        + ball("A0", "A", r=0.7, x=-1.6) + ball("B0", "B", r=0.7) + ball("C0", "C", r=0.7, x=1.6)
+        + key + """def RectLight "Fill" {
+  float inputs:intensity = 5
+  float inputs:width = 2
+  float inputs:height = 1
+  color3f inputs:color = (0.7, 0.8, 1)
+  double3 xformOp:translate = (-3, 0.5, 2)
+  float3 xformOp:rotateXYZ = (0, -55, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+}
+def DistantLight "Rim" {
+  float inputs:intensity = 1.5
+  color3f inputs:color = (1, 0.9, 0.75)
+  float3 xformOp:rotateXYZ = (-20, 160, 0)
+  uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+}
+def DomeLight "Amb" {
+  float inputs:intensity = 0.25
+}
+""")
+    # Dome with a lat-long texture lighting rough and smooth spheres.
+    s["dome_texture_latlong"] = stage(
+        material("Rough", ["color3f inputs:diffuseColor = (0.8, 0.8, 0.8)", "float inputs:roughness = 0.9"])
+        + material("Shiny", ["color3f inputs:diffuseColor = (0.9, 0.9, 0.9)", "float inputs:metallic = 1",
+                             "float inputs:roughness = 0.15"])
+        + ball("R", "Rough", r=0.9, x=-1.0) + ball("S", "Shiny", r=0.9, x=1.0)
+        + """def DomeLight "Sky" {
+  float inputs:intensity = 1
+  asset inputs:texture:file = @./textures/sky_latlong.png@
+  token inputs:texture:format = "latlong"
+}
+""")
+    # Spot shaping and softness cast on a floor, so the cone edge is visible.
+    s["spot_cone_on_floor"] = stage(
+        material("Floor", ["color3f inputs:diffuseColor = (0.7, 0.7, 0.7)", "float inputs:roughness = 0.7"])
+        + card("Ground", "Floor", rx=-70, y=-0.6, sc=2.5) + """def SphereLight "Spot" (
+  prepend apiSchemas = ["ShapingAPI"]
+) {
+  float inputs:intensity = 60
+  float inputs:radius = 0.05
+  float inputs:shaping:cone:angle = 25
+  float inputs:shaping:cone:softness = 0.3
+  float inputs:shaping:focus = 2
+  double3 xformOp:translate = (0, 2.5, 0.5)
+  float3 xformOp:rotateXYZ = (-80, 0, 0)
+  uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+}
+""")
+    # Clamp and black wrap with UVs outside [0, 1], sRGB checker, on a tilted card.
+    s["tex_wrap_clamp_black"] = stage(
+        material("M", ["color3f inputs:diffuseColor.connect = </M/Tex.outputs:rgb>"],
+                 texture("Tex", "M", "./textures/checker.png", [("rgb", "float3")],
+                         ['token inputs:wrapS = "clamp"', 'token inputs:wrapT = "black"',
+                          "float4 inputs:fallback = (1, 0, 1, 1)"]))
+        + card("Card", "M", rx=-15, ry=15, sc=1.3, uv=2))
 
     return s
 
