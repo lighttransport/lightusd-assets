@@ -1,0 +1,12 @@
+{
+ "grid_nm": [
+  380,
+  780,
+  5
+ ],
+ "channels": [
+  "commercial_polymers_Kapton_n"
+ ],
+ "layout": "one pixel per channel (x), spectral bands 380-780 nm at 5 nm; values are n or k (not normalised)",
+ "resampled": "linear within the measured range; materials not covering 380-780 nm are USD-only"
+}

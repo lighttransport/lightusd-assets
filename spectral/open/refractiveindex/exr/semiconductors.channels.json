@@ -1,0 +1,41 @@
+{
+ "grid_nm": [
+  380,
+  780,
+  5
+ ],
+ "channels": [
+  "Si_n",
+  "Si_k",
+  "Ge_n",
+  "Ge_k",
+  "GaAs_n",
+  "GaAs_k",
+  "GaP_n",
+  "GaP_k",
+  "GaN_n",
+  "GaN_k",
+  "InP_n",
+  "InP_k",
+  "InAs_n",
+  "InAs_k",
+  "SiC_n",
+  "SiC_k",
+  "C_n",
+  "C_k",
+  "Si3N4_n",
+  "Si3N4_k",
+  "AlN_n",
+  "AlN_k",
+  "CdS_n",
+  "CdS_k",
+  "CdTe_n",
+  "CdTe_k",
+  "ZnTe_n",
+  "ZnTe_k",
+  "TiN_n",
+  "TiN_k"
+ ],
+ "layout": "one pixel per channel (x), spectral bands 380-780 nm at 5 nm; values are n or k (not normalised)",
+ "resampled": "linear within the measured range; materials not covering 380-780 nm are USD-only"
+}

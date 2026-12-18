@@ -4,3 +4,4 @@ __pycache__/
 /captures/
 /build_ninja/
 /artifacts/
+/spectral/.cache/

@@ -1,0 +1,11 @@
+<scene version="3.0.0">
+  <default name="spp" value="64"/>
+  <integrator type="path"/>
+  <sensor type="perspective"><float name="fov" value="35"/>
+    <transform name="to_world"><lookat origin="0,0,5" target="0,0,0" up="0,1,0"/></transform>
+    <film type="hdrfilm"><integer name="width" value="256"/><integer name="height" value="256"/><string name="pixel_format" value="rgb"/></film>
+    <sampler type="independent"><integer name="sample_count" value="$spp"/></sampler></sensor>
+  <shape type="sphere"><bsdf type="diffuse"><spectrum name="reflectance" value="400:0.37123, 410:0.36938, 420:0.36830, 430:0.36787, 440:0.36818, 450:0.36296, 460:0.35489, 470:0.34050, 480:0.34339, 490:0.39647, 500:0.47505, 510:0.57456, 520:0.67391, 530:0.74750, 540:0.81021, 550:0.84204, 560:0.87030, 570:0.89168, 580:0.90884, 590:0.92419, 600:0.93494, 610:0.94449, 620:0.95308, 630:0.95818, 640:0.96284, 650:0.96710, 660:0.97061, 670:0.97371, 680:0.97657, 690:0.97908, 700:0.98046"/></bsdf></shape>
+  <shape type="rectangle"><transform name="to_world"><scale value="3"/><translate value="0,4,2"/><rotate x="1" angle="90"/></transform>
+    <emitter type="area"><spectrum name="radiance" value="400:3.44000, 410:3.85000, 420:4.19000, 430:5.06000, 440:11.81000, 450:6.63000, 460:7.19000, 470:7.54000, 480:7.65000, 490:7.62000, 500:7.28000, 510:7.05000, 520:7.16000, 530:8.04000, 540:10.01000, 550:16.64000, 560:16.16000, 570:18.62000, 580:22.79000, 590:18.66000, 600:16.54000, 610:13.80000, 620:10.95000, 630:8.40000, 640:6.31000, 650:4.68000, 660:3.45000, 670:2.55000, 680:1.89000, 690:1.53000, 700:1.10000"/></emitter></shape>
+</scene>
