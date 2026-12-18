@@ -1,0 +1,47 @@
+#usda 1.0
+(
+    doc = "PhysLight spectral data converted for LightUSD (EXT-004 spectral attributes)."
+    unitForWavelength = "nanometers"
+)
+
+def Scope "camera_Canon_5DMarkII" (
+    customData = {
+        string source = "docs/tex/figures_src/data/camera/Canon_5DMarkII.csv"
+        string origin = "wetadigital/physlight (Wētā Digital, now Wētā FX), fork lighttransport/physlight"
+        string upstream = "Data from http://www.cis.rit.edu/jwgu/research/camspec/camspec_database.txt"
+        string license = "Apache-2.0 (upstream camspec data, see PROVENANCE.md)"
+        double normalizationScale = 1.0
+    }
+)
+{
+    def Scope "Red" (
+        doc = "Red"
+    )
+    {
+        float2[] wavelength:sensitivity = [(400, 0.0019), (410, 0.0045), (420, 0.0103), (430, 0.0055), (440, 0.0034), (450, 0.0021), (460, 0.0023), (470, 0.0039), (480, 0.0073), (490, 0.0118), (500, 0.0179), (510, 0.0612), (520, 0.0874), (530, 0.1534), (540, 0.1686), (550, 0.1724), (560, 0.2003), (570, 0.3158), (580, 0.4514), (590, 0.5258), (600, 0.5989), (610, 0.4728), (620, 0.4084), (630, 0.3562), (640, 0.292), (650, 0.226), (660, 0.1704), (670, 0.1372), (680, 0.0428), (690, 0.0087), (700, 0.0017), (710, 0.0007), (720, 0.0005)] (
+            spectralTolerance = 0.01
+            spectralEncoding = "auto"
+            customData = { string chosenForm = "knots"; int knots = 17; double maxAbsError = 0.00877 }
+        )
+    }
+    def Scope "Green" (
+        doc = "Green"
+    )
+    {
+        float2[] wavelength:sensitivity = [(400, 0.0036), (410, 0.0123), (420, 0.0377), (430, 0.0422), (440, 0.0565), (450, 0.0704), (460, 0.097), (470, 0.209), (480, 0.43), (490, 0.6381), (500, 0.692), (510, 1), (520, 0.8735), (530, 0.9058), (540, 0.8326), (550, 0.8057), (560, 0.712), (570, 0.6467), (580, 0.5426), (590, 0.3935), (600, 0.2958), (610, 0.1287), (620, 0.06), (630, 0.0402), (640, 0.0276), (650, 0.0182), (660, 0.0138), (670, 0.0143), (680, 0.0061), (690, 0.0017), (700, 0.0008), (710, 0.0006), (720, 0.0005)] (
+            spectralTolerance = 0.01
+            spectralEncoding = "auto"
+            customData = { string chosenForm = "knots"; int knots = 31; double maxAbsError = 0.0086 }
+        )
+    }
+    def Scope "Blue" (
+        doc = "Blue"
+    )
+    {
+        float2[] wavelength:sensitivity = [(400, 0.0127), (410, 0.0971), (420, 0.3516), (430, 0.4765), (440, 0.56), (450, 0.6476), (460, 0.7745), (470, 0.6759), (480, 0.6858), (490, 0.5932), (500, 0.3971), (510, 0.3559), (520, 0.1617), (530, 0.0883), (540, 0.0551), (550, 0.0424), (560, 0.0269), (570, 0.0205), (580, 0.0159), (590, 0.0122), (600, 0.01), (610, 0.0054), (620, 0.0036), (630, 0.0032), (640, 0.0029), (650, 0.0032), (660, 0.0032), (670, 0.0034), (680, 0.0013), (690, 0.0005), (700, 0.0004), (710, 0.0004), (720, 0.0004)] (
+            spectralTolerance = 0.01
+            spectralEncoding = "auto"
+            customData = { string chosenForm = "knots"; int knots = 22; double maxAbsError = 0.0072 }
+        )
+    }
+}

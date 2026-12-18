@@ -11,3 +11,7 @@ The [USD-WG license inventory](usd-wg/LICENSES.md) links the upstream terms, and
 For a full-assets run, set `OPENUSD_RELEASE_ROOT` and `OPENUSD_DEV_ROOT` to the installed OpenUSD profiles and invoke `tools/render_compare/capture_full_assets.py`. To compare one arbitrary USD-WG scene, use Blender's `--background --python tools/render_compare/repro_usd_wg_cycles.py -- INPUT.usd OUTPUT.blend`. The generated `.blend` and its JSON notes are local outputs. Launch the viewer with `python3 tools/render_compare/serve_viewer.py --assets-root "$USD_ASSETS_ROOT" /path/to/captures`.
 
 LightUSD-authored Gaussian splat references are in [lightusd/gsplat](lightusd/gsplat/README.md).
+
+[`physlight/`](physlight/PROVENANCE.md) holds the spectral data of Wētā Digital's PhysLight (camera
+sensitivities, CIE tables, Roscolux gels) as USD and spectral EXR in LightUSD's spectral encoding, with
+the verbatim sources and provenance. Licences differ per file (Apache-2.0, CC BY-SA 4.0 for the CIE tables).
