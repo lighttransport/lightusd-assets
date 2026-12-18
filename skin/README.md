@@ -28,7 +28,8 @@ dermis, hair, subcutis, lateral heterogeneity.
 | check | command | report |
 |---|---|---|
 | measured skin: NIST reference set (100 subjects, forearm, 8/h) | `scripts/fetch_nist.sh && .venv/bin/python scripts/validate_nist.py` | `reports/validate_nist.md` |
-| optics of Aliaga, Hery, Xia, arXiv:2201.10695 (MC under their scattering, g(lambda), pheomelanin, n) | `cc -O2 -fopenmp -DN_DER=1.40 mc/skin_mc.c -o mc/skin_mc_paper -lm && .venv/bin/python scripts/sweep_paper.py && .venv/bin/python scripts/validate_paper.py` | `reports/validate_paper.md` |
+| the model of Aliaga, Hery, Xia, arXiv:2201.10695, simulated as described (flatland walk, its optics incl. bilirubin and beta-carotene, its ranges) | `cc -O2 -fopenmp mc/skin_mc2d.c -o mc/skin_mc2d -lm && .venv/bin/python scripts/sweep_paper.py --faithful && .venv/bin/python scripts/validate_paper.py` | `reports/validate_paper.md` |
+| the paper's optics in Python against the Lean definitions (`MtlxSpec.SkinAliaga2022`) | `.venv/bin/python scripts/check_lean_paper.py <conformance>/verif/lean` | prints the largest relative difference |
 
 Version 1 (u form, uncalibrated optics, `data/mc_sweep.npz`) failed against the NIST set: median per-subject
 RMS 0.055, 0.07-0.09 too dark at 680-780 nm (`reports/validate_nist.md`; `validate_paper.md` also refers to
@@ -45,3 +46,7 @@ modify and distribute, asks for acknowledgement and a notice on modified works
 380-780 nm.
 
 The MC and fit are generated; `data/mc_sweep.npz` (210 KB) is committed so the fit reruns.
+
+Bilirubin and beta-carotene molar extinction: `data/photochemcad_119-abs.txt` (bilirubin in chloroform) and
+`data/photochemcad_041-abs.txt` (beta-carotene in hexane), PhotochemCAD 2.1a as published by S. Prahl,
+https://omlc.org/spectra/PhotochemCAD/. The tables contain small negative values (noise); they are clamped to 0.

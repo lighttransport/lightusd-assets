@@ -1,46 +1,63 @@
 #!/usr/bin/env python3
-"""Cross-validate the closed-form skin model against a MC run under the optics of arXiv:2201.10695.
-usage: validate_paper.py   (needs data/mc_paper.npz from sweep_paper.py); writes reports/validate_paper.md"""
-import json, pathlib, sys
+"""Compare the shipped skin model (version 2) with the model of Aliaga, Hery, Xia (arXiv:2201.10695),
+simulated as the paper describes it (sweep_paper.py --faithful: flatland walk started inside, its optics with
+bilirubin and beta-carotene, its parameter ranges). Writes reports/validate_paper.md.
+
+A. our closed form and constants, fed the paper's optics
+B. the shipped pipeline (our constants and NIST-calibrated optics) at the same skin parameters
+C. our closed form refitted to the paper's MC (how well the form captures the paper's model)
+D. the paper's model (through C) fitted to the NIST test subjects, against our calibrated model"""
+import csv, json, pathlib, sys
 import numpy as np
 from scipy.optimize import least_squares
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import skin_optics as o
+import skin_model as m, skin_optics as o
 
-d = np.load(o.HERE / "data" / "mc_paper.npz"); p, wl, R = d["params"], d["wl"], d["Rl"]
-x0 = json.loads((o.HERE / "model" / "skin_coeffs.json").read_text())["values"]; x0[3] = 0.0
-
-def rho(x, de, mua_e, mua_d, musp):
-    P, R0, K1, K2, B, _ = x
-    tau = P * de * mua_e; Te = 1 / (1 + tau + tau * tau / 2 + tau ** 3 / 6)
-    u = mua_d / (mua_d + musp); Rd = R0 * (1 - u) / (1 + K1 * u + K2 * u * u); T2 = Te * Te
-    return T2 * Rd + B * (1 - T2) * (1 - u) ** 2
-
-def predict(x, optics):
-    return np.array([rho(x, p[i, 2], *[v for v in (lambda L: (L[0], L[2], L[3]))(optics(wl, p[i, 0], p[i, 1], p[i, 3], p[i, 4]))])
-                     for i in range(len(p))])
-
-inr = ((p[:, 0] >= 0.01) & (p[:, 0] <= 0.40) & (p[:, 2] >= 20e-4) & (p[:, 2] <= 150e-4) &
-       (p[:, 3] >= 0.002) & (p[:, 3] <= 0.08) & (p[:, 4] >= 0.5))
-def st(P, m=slice(None)):
-    e = (P - R)[m]; return np.sqrt((e ** 2).mean()), np.abs(e).mean(), np.abs(e).max()
-
-rows = []
-Pa = predict(x0, o.layers_paper); rows.append(("A. shipped constants, paper optics as inputs", Pa))
-Pb = predict(x0, o.layers);       rows.append(("B. shipped constants and shipped optics (the C code)", Pb))
-fit = least_squares(lambda x: (predict(x, o.layers_paper) - R).ravel(), x0,
-                    bounds=([0.2, 0.3, 0, 0, 0, 0], [20, 1, 50, 200, 0.5, 20]))
-Pc = predict(fit.x, o.layers_paper); rows.append(("C. constants refitted on the paper-optics MC", Pc))
-out = ["# Cross-check against the optics of Aliaga, Hery, Xia (arXiv:2201.10695)\n",
-       f"MC: {len(p)} points, {int(d['photons'])} packets, melanin cubic 0.002-0.43, blood quartic 0.001-0.30, epidermis 10-250 um, "
-       f"oxygenation 0-1, paper scattering law and g(lambda), n 1.40/1.40. {int(inr.sum())} of {len(p)} points lie inside the shipped model's parameter ranges.\n",
-       "| case | all: RMS / mean / max | in range: RMS / mean / max |\n|---|---|---|"]
-for n, P in rows:
-    a, b = st(P), st(P, inr)
-    out.append(f"| {n} | {a[0]:.4f} / {a[1]:.4f} / {a[2]:.4f} | {b[0]:.4f} / {b[1]:.4f} / {b[2]:.4f} |")
-out.append("\nConstants (P R0 K1 K2 B RS): shipped " + ", ".join(f"{v:.4g}" for v in x0) +
-           "; refitted " + ", ".join(f"{v:.4g}" for v in fit.x))
-out.append(f"\nMean MC reflectance per wavelength (paper MC): {np.round(R.mean(0), 3).tolist()}")
-out.append(f"Mean shipped-pipeline prediction (B): {np.round(Pb.mean(0), 3).tolist()}")
-pathlib.Path(o.HERE / "reports" / "validate_paper.md").write_text("\n".join(out) + "\n")
+d = np.load(o.HERE / "data" / "mc_paper2.npz"); p, wl, R = d["params"], d["wl"], d["Rl"]
+x = np.array(json.loads((o.HERE / "model" / "skin_coeffs.json").read_text())["values"])
+cal = json.loads((o.HERE / "model" / "skin_calibration.json").read_text())
+def pred_opt(xc, optics, ids=range(len(p))):
+    return np.array([m.rho_opt(xc, p[i, 2], *(lambda L: (L[0], L[2], L[3]))(optics(wl, p[i, 0], p[i, 1], p[i, 3], p[i, 4]))) for i in ids])
+cal_opt = lambda nm, fm, eu, fb, s: o.layers_cal(nm, fm, eu, fb, s, cal["kb"], cal["ad"])
+inr = ((p[:, 0] >= 0.002) & (p[:, 0] <= 0.40) & (p[:, 2] >= 10e-4) & (p[:, 2] <= 150e-4) & (p[:, 3] >= 0.002) & (p[:, 3] <= 0.08) & (p[:, 4] >= 0.5))
+def st(P, msk=slice(None)):
+    e = (P - R)[msk]; return f"{np.sqrt((e ** 2).mean()):.4f} / {np.abs(e).mean():.4f} / {np.abs(e).max():.4f}"
+idx = np.random.default_rng(0).permutation(len(p)); tr, te = idx[: int(0.75 * len(p))], idx[int(0.75 * len(p)):]
+fit = least_squares(lambda xc: (pred_opt(xc, o.layers_paper2, tr) - R[tr]).ravel(), x, bounds=([0.2, 0.3, 0, 0, 0], [20, 1, 50, 200, 0.5]))
+xc = fit.x
+PA, PB, PC = pred_opt(x, o.layers_paper2), pred_opt(x, cal_opt), pred_opt(xc, o.layers_paper2)
+eC = (PC - R)[te]
+out = ["# The skin model against the model of arXiv:2201.10695\n",
+       f"Reference: flatland MC as described in the paper (Sec. 3.2: 2D walk, 2D Henyey-Greenstein with g(lambda), start inside with a "
+       f"Lambertian direction, n 1.4 in both layers, exit through Fresnel 1.4 -> 1), optics of Sec. 3.1 and Table 2 (eumelanin, "
+       f"pheomelanin, haemoglobin with 2.303, bilirubin and beta-carotene by Eq. 1 as printed), {len(p)} points over the paper's ranges "
+       f"(melanin cubic and blood quartic in [0.001, 1], epidermis 10-250 um, both ratios in [0.001, 1]), {int(d['photons'])} packets, 21 wavelengths. "
+       f"{int(inr.sum())} points lie inside the shipped ranges. Errors are albedo units, RMS / mean abs / max.\n",
+       "| case | all points | inside the shipped ranges |\n|---|---|---|",
+       f"| A. shipped constants, paper optics | {st(PA)} | {st(PA, inr)} |",
+       f"| B. shipped model (constants and NIST-calibrated optics) | {st(PB)} | {st(PB, inr)} |",
+       f"| C. closed form refitted to the paper's MC (held-out quarter) | {np.sqrt((eC ** 2).mean()):.4f} / {np.abs(eC).mean():.4f} / {np.abs(eC).max():.4f} | {st(PC, inr)} |",
+       "\nConstants P R0 K1 K2 B: shipped " + ", ".join(f"{v:.4g}" for v in x) + "; refitted to the paper's model " + ", ".join(f"{v:.4g}" for v in xc),
+       f"\nMean albedo by wavelength (every 4th of 380-780 nm): paper MC {np.round(R.mean(0)[::4], 3).tolist()}, shipped model at the same parameters {np.round(PB.mean(0)[::4], 3).tolist()}"]
+# D: NIST test half, the paper's model (closed form C) against ours
+rows = list(csv.reader(open(o.HERE / "data" / "nist" / "skinrefl_v3.csv", encoding="latin-1")))
+h = next(i for i, r in enumerate(rows) if r and r[0] == "Wavelength (nm)")
+body = np.array([[float(c) for c in r[:401]] for r in rows[h + 1:] if r and r[0].replace(".", "").isdigit()])
+nm = np.arange(380.0, 781.0, 5.0); TE = cal["test"]
+M = np.stack([np.interp(nm, body[:, 0], body[:, 4 + 4 * k]) for k in TE]); F0 = cal["F0"]
+LO = np.array([0.001, 10.0, 0.001, 0.0]); HI = np.array([1.0, 250.0, 1.0, 1.0])
+def paper_meas(q, w=nm):   # the paper's albedo starts inside: the sphere sees F0 + (1 - F0) a
+    me, _, md, sd = o.layers_paper2(w, q[0], 0.9, q[2], q[3]); return F0 + (1 - F0) * m.rho_opt(xc, q[1] * 1e-4, me, md, sd)
+def fitq(y):
+    best = None
+    for s0 in ([0.02, 50, 0.01, 0.8], [0.15, 120, 0.03, 0.6], [0.005, 20, 0.05, 0.95]):
+        r = least_squares(lambda q: paper_meas(q) - y, s0, bounds=(LO, HI), x_scale=[0.05, 50, 0.02, 0.2])
+        if best is None or r.cost < best.cost: best = r
+    return np.sqrt(2 * best.cost / len(nm))
+rp = np.array([fitq(y) for y in M])
+out += ["\n## D. Fit to measured skin (NIST test half, 50 subjects, eumelanin ratio 0.9, oxygenation free in [0, 1])\n",
+        "| model | per-subject RMS median / p90 / max |\n|---|---|",
+        f"| arXiv:2201.10695 model (through the refitted closed form C) | {np.median(rp):.4f} / {np.percentile(rp, 90):.4f} / {rp.max():.4f} |",
+        "| shipped model (from `calibrate_nist.md`) | 0.0250 / 0.0296 / 0.0323 |"]
+(o.HERE / "reports" / "validate_paper.md").write_text("\n".join(out) + "\n")
 print("\n".join(out))

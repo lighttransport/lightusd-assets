@@ -1,14 +1,20 @@
-# Cross-check against the optics of Aliaga, Hery, Xia (arXiv:2201.10695)
+# The skin model against the model of arXiv:2201.10695
 
-MC: 256 points, 20000 packets, melanin cubic 0.002-0.43, blood quartic 0.001-0.30, epidermis 10-250 um, oxygenation 0-1, paper scattering law and g(lambda), n 1.40/1.40. 25 of 256 points lie inside the shipped model's parameter ranges.
+Reference: flatland MC as described in the paper (Sec. 3.2: 2D walk, 2D Henyey-Greenstein with g(lambda), start inside with a Lambertian direction, n 1.4 in both layers, exit through Fresnel 1.4 -> 1), optics of Sec. 3.1 and Table 2 (eumelanin, pheomelanin, haemoglobin with 2.303, bilirubin and beta-carotene by Eq. 1 as printed), 256 points over the paper's ranges (melanin cubic and blood quartic in [0.001, 1], epidermis 10-250 um, both ratios in [0.001, 1]), 20000 packets, 21 wavelengths. 18 points lie inside the shipped ranges. Errors are albedo units, RMS / mean abs / max.
 
-| case | all: RMS / mean / max | in range: RMS / mean / max |
+| case | all points | inside the shipped ranges |
 |---|---|---|
-| A. shipped constants, paper optics as inputs | 0.0287 / 0.0183 / 0.1893 | 0.0161 / 0.0123 / 0.0603 |
-| B. shipped constants and shipped optics (the C code) | 0.0359 / 0.0258 / 0.1896 | 0.0320 / 0.0244 / 0.0837 |
-| C. constants refitted on the paper-optics MC | 0.0286 / 0.0177 / 0.1896 | 0.0149 / 0.0112 / 0.0607 |
+| A. shipped constants, paper optics | 0.0986 / 0.0775 / 0.3257 | 0.1084 / 0.0982 / 0.1788 |
+| B. shipped model (constants and NIST-calibrated optics) | 0.0569 / 0.0397 / 0.3111 | 0.0431 / 0.0338 / 0.1210 |
+| C. closed form refitted to the paper's MC (held-out quarter) | 0.0419 / 0.0271 / 0.2548 | 0.0316 / 0.0241 / 0.1035 |
 
-Constants (P R0 K1 K2 B RS): shipped 2.173, 0.543, 6.299, 0, 0.03013, 1.598; refitted 2.114, 0.5396, 6.461, 1.214e-10, 0.02441, 1.598
+Constants P R0 K1 K2 B: shipped 2.505, 0.8075, 2.669, 1.867e-15, 0.05578; refitted to the paper's model 1.509, 0.7625, 0.4475, 6.218e-27, 0.03298
 
-Mean MC reflectance per wavelength (paper MC): [0.079, 0.074, 0.069, 0.075, 0.104, 0.116, 0.12, 0.119, 0.111, 0.118, 0.121, 0.17, 0.201, 0.221, 0.238, 0.254, 0.27, 0.285, 0.297, 0.3, 0.314]
-Mean shipped-pipeline prediction (B): [0.068, 0.06, 0.052, 0.067, 0.117, 0.136, 0.141, 0.139, 0.126, 0.135, 0.138, 0.198, 0.23, 0.247, 0.261, 0.273, 0.285, 0.295, 0.303, 0.305, 0.315]
+Mean albedo by wavelength (every 4th of 380-780 nm): paper MC [0.104, 0.123, 0.128, 0.216, 0.291, 0.335], shipped model at the same parameters [0.059, 0.1, 0.104, 0.2, 0.261, 0.289]
+
+## D. Fit to measured skin (NIST test half, 50 subjects, eumelanin ratio 0.9, oxygenation free in [0, 1])
+
+| model | per-subject RMS median / p90 / max |
+|---|---|
+| arXiv:2201.10695 model (through the refitted closed form C) | 0.0307 / 0.0408 / 0.0444 |
+| shipped model (from `calibrate_nist.md`) | 0.0250 / 0.0296 / 0.0323 |

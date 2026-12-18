@@ -90,3 +90,32 @@ def layers_cal(nm, fm, eu, fb, sat, kb, ad):
     mua_e = fm * melanin_mua(nm, eu) + (1.0 - fm) * base_mua(nm)
     mua_d = fb * blood_mua(nm, sat) + (1.0 - fb) * kb * base_mua(nm)
     return mua_e, epi_musp(nm) + 0 * nm, mua_d, ad * np.power(nm / 500.0, -DER_B)
+
+
+def _load_pcad(name):
+    a = np.loadtxt(HERE / "data" / name, comments="#")
+    return a[:, 0], a[:, 1]
+
+
+_BIL = _load_pcad("photochemcad_119-abs.txt")   # bilirubin in chloroform, molar extinction cm^-1/M
+_BC = _load_pcad("photochemcad_041-abs.txt")    # beta-carotene in hexane
+
+
+def paper_chrom(nm, p, w, tab):
+    """Eq. 1 of arXiv:2201.10695 for one chromophore at V = 1: p eps / w (no 2.303, as printed)."""
+    eps = np.maximum(np.interp(nm, tab[0], tab[1], left=0.0, right=0.0), 0.0)   # tables carry small negative noise
+    return p * eps / w
+
+
+def layers_paper2(nm, fm, eu, fb, sat):
+    """arXiv:2201.10695 Sec. 3.1.2 exactly, with phi_m = eu (eumelanin share) and phi_h = 1 - sat (deoxy share):
+    mu_ae = Vm (phi_m mu_eu + (1-phi_m) mu_ph) + (1-Vm)(mu_bc,e + mu_base)
+    mu_ad = Vb (phi_h mu_hb + (1-phi_h) mu_hbo2 + mu_bil + mu_bc,d) + (1-Vb) mu_base
+    Haemoglobin with the 2.303 of Table 2; bilirubin and beta-carotene with Eq. 1 as printed."""
+    bc_e = paper_chrom(nm, 2.1e-4, 536.8726, _BC); bc_d = paper_chrom(nm, 7e-5, 536.8726, _BC)
+    bil = paper_chrom(nm, 0.05, 584.66, _BIL)
+    mel = eu * eumel_mua(nm) + (1.0 - eu) * paper_pheo_mua(nm)
+    mua_e = fm * mel + (1.0 - fm) * (bc_e + base_mua(nm))
+    mua_d = fb * (blood_mua(nm, sat) + bil + bc_d) + (1.0 - fb) * base_mua(nm)
+    s = paper_musp(nm)
+    return mua_e, s, mua_d, s
