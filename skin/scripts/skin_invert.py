@@ -26,7 +26,7 @@ class Skin:
         self.F0, self.C = F0, C   # measurement = F0 + C rho (NIST 8/h: F0 0.0278, C 1.035); albedo: 0, 1
     def spectrum(self, q):
         q = np.atleast_2d(q); c = self.cal
-        r = m.rho(self.x, NM[None, :], q[:, :1], c["eumelanin_share"], q[:, 1:2] * 1e-4, q[:, 2:3], q[:, 3:4], c["kb"], c["ad"])
+        r = m.rho(self.x, NM[None, :], q[:, :1], c["eumelanin_share"], q[:, 1:2] * 1e-4, q[:, 2:3], q[:, 3:4], c["kb"], c["ad"], c.get("vd", 0.0))
         return self.F0 + self.C * r
 
 class Camera:

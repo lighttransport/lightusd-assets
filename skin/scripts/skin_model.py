@@ -21,6 +21,6 @@ def rho_opt(x, de, mua_e, mua_d, musp_d):
     return T2 * R0 * (1 - v) / (1 + K1 * v + K2 * v * v) + B * (1 - T2) * (1 - v) ** 2
 
 
-def rho(x, nm, fm, eu, de, fb, s, kb=1.0, ad=o.DER_MUSP500):
-    me, _, md, sd = o.layers_cal(nm, fm, eu, fb, s, kb, ad)
+def rho(x, nm, fm, eu, de, fb, s, kb=1.0, ad=o.DER_MUSP500, vd=0.0):
+    me, _, md, sd = o.layers_cal(nm, fm, eu, fb, s, kb, ad, vd)
     return rho_opt(x, de, me, md, sd)

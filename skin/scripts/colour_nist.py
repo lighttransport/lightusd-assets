@@ -17,7 +17,7 @@ h = next(i for i, r in enumerate(rows) if r and r[0] == "Wavelength (nm)")
 body = np.array([[float(v) for v in r[:401]] for r in rows[h + 1:] if r and r[0].replace(".", "").isdigit()])
 nm = c.NM
 meas = np.stack([np.interp(nm, body[:, 0], body[:, 4 + 4 * int(k)]) for k in ids])
-model = np.stack([cal["F0"] + cal["C"] * m.rho(x, nm, q[0], cal["eumelanin_share"], q[1] * 1e-4, q[2], q[3], cal["kb"], cal["ad"]) for q in P])
+model = np.stack([cal["F0"] + cal["C"] * m.rho(x, nm, q[0], cal["eumelanin_share"], q[1] * 1e-4, q[2], q[3], cal["kb"], cal["ad"], cal.get("vd", 0.0)) for q in P])
 d65 = c.Obs(cmf, ill["D65"]); toRGB = lambda X: c.M_XYZ_TO_RGB @ X; toXYZ = lambda R: np.linalg.solve(c.M_XYZ_TO_RGB, R)
 out = ["# Colour error on the NIST test half (50 subjects)\n",
        "CIEDE2000 against the measured spectrum (5 nm, 380-780 nm, CIE 1931 2 degree, Lab relative to the illuminant's white). "

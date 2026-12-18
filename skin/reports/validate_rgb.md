@@ -4,29 +4,29 @@ Each measured spectrum (8/h, includes the surface reflection F0) gives a white-b
 
 ## CIE observer (linear sRGB)
 
-RGB residual after inversion: median 0.0020, max 0.0138; 4.6 ms per pixel (numpy, unbatched cost). Spectral RMS of the recovered spectrum: median 0.0312, max 0.0540 (full-spectrum fit: 0.025 / 0.032).
+RGB residual after inversion: median 0.0007, max 0.0113; 5.4 ms per pixel (numpy, unbatched cost). Spectral RMS of the recovered spectrum: median 0.0139, max 0.0308 (full-spectrum fit, calibrate_nist.md: 0.012 / 0.023).
 
 | illuminant | skin inversion | skin + smooth residual | generic uplift | RGB product |
 |---|---|---|---|---|
-| D65 | 0.74 / 1.32 / 3.77 | 0.00 / 0.00 / 0.00 | 0.00 / 0.01 / 0.01 | 0.00 / 0.00 / 0.00 |
-| D50 | 0.78 / 1.56 / 3.58 | 0.75 / 1.01 / 1.23 | 1.26 / 1.51 / 1.61 | 0.44 / 0.69 / 0.80 |
-| A | 1.56 / 2.27 / 3.27 | 1.65 / 2.21 / 2.78 | 3.54 / 4.23 / 4.65 | 1.74 / 2.53 / 3.55 |
-| F2 | 1.53 / 2.26 / 3.95 | 1.08 / 1.39 / 1.53 | 1.37 / 1.68 / 2.08 | 5.98 / 6.66 / 7.33 |
-| F11 | 2.24 / 2.98 / 3.87 | 2.05 / 2.58 / 2.82 | 2.62 / 3.32 / 3.73 | 2.31 / 2.86 / 3.93 |
+| D65 | 0.44 / 1.25 / 1.98 | 0.00 / 0.00 / 0.00 | 0.00 / 0.01 / 0.01 | 0.00 / 0.00 / 0.00 |
+| D50 | 0.50 / 1.25 / 2.00 | 0.19 / 0.32 / 0.50 | 1.26 / 1.51 / 1.61 | 0.44 / 0.69 / 0.80 |
+| A | 0.69 / 1.29 / 2.19 | 0.47 / 0.85 / 1.25 | 3.54 / 4.23 / 4.65 | 1.74 / 2.53 / 3.55 |
+| F2 | 0.84 / 1.76 / 2.63 | 0.52 / 0.81 / 0.95 | 1.37 / 1.68 / 2.08 | 5.98 / 6.66 / 7.33 |
+| F11 | 1.42 / 2.54 / 3.65 | 1.15 / 1.67 / 2.07 | 2.62 / 3.32 / 3.73 | 2.31 / 2.86 / 3.93 |
 
-Recovered against full-spectrum fits: melanin r = 0.64 (median 0.0075 vs 0.0083), blood r = 0.60 (median 0.0270 vs 0.0121).
+Recovered against full-spectrum fits: melanin x epidermis thickness r = 0.98 (median 0.941 vs 1.04 um), blood r = 0.85 (median 0.0155 vs 0.0142).
 
 ## Canon 5D Mark II (PhysLight)
 
-RGB residual after inversion: median 0.0023, max 0.0083; 4.7 ms per pixel (numpy, unbatched cost). Spectral RMS of the recovered spectrum: median 0.0290, max 0.0475 (full-spectrum fit: 0.025 / 0.032).
+RGB residual after inversion: median 0.0009, max 0.0085; 5.4 ms per pixel (numpy, unbatched cost). Spectral RMS of the recovered spectrum: median 0.0140, max 0.0289 (full-spectrum fit, calibrate_nist.md: 0.012 / 0.023).
 
 | illuminant | skin inversion | skin + smooth residual | generic uplift | RGB product |
 |---|---|---|---|---|
-| D65 | 1.70 / 2.49 / 4.71 | 0.70 / 1.08 / 1.39 | 0.00 / 0.01 / 0.01 | 0.00 / 0.00 / 0.00 |
-| D50 | 1.19 / 1.82 / 3.69 | 0.65 / 0.78 / 1.02 | 1.26 / 1.51 / 1.61 | 0.44 / 0.69 / 0.80 |
-| A | 0.97 / 1.64 / 2.48 | 1.06 / 1.38 / 1.90 | 3.54 / 4.23 / 4.65 | 1.74 / 2.53 / 3.55 |
-| F2 | 2.12 / 3.32 / 5.42 | 1.50 / 2.21 / 2.64 | 1.37 / 1.68 / 2.08 | 5.98 / 6.66 / 7.33 |
-| F11 | 2.21 / 3.10 / 4.52 | 2.03 / 2.61 / 2.87 | 2.62 / 3.32 / 3.73 | 2.31 / 2.86 / 3.93 |
+| D65 | 0.70 / 1.28 / 2.82 | 0.34 / 0.46 / 0.67 | 0.00 / 0.01 / 0.01 | 0.00 / 0.00 / 0.00 |
+| D50 | 0.68 / 1.43 / 2.42 | 0.35 / 0.46 / 0.56 | 1.26 / 1.51 / 1.61 | 0.44 / 0.69 / 0.80 |
+| A | 0.71 / 1.39 / 1.87 | 0.44 / 0.66 / 0.97 | 3.54 / 4.23 / 4.65 | 1.74 / 2.53 / 3.55 |
+| F2 | 1.01 / 1.73 / 2.80 | 0.72 / 0.98 / 1.19 | 1.37 / 1.68 / 2.08 | 5.98 / 6.66 / 7.33 |
+| F11 | 1.49 / 2.48 / 3.04 | 1.25 / 1.85 / 2.24 | 2.62 / 3.32 / 3.73 | 2.31 / 2.86 / 3.93 |
 
-Recovered against full-spectrum fits: melanin r = 0.69 (median 0.0082 vs 0.0083), blood r = 0.59 (median 0.0203 vs 0.0121).
+Recovered against full-spectrum fits: melanin x epidermis thickness r = 0.97 (median 1.04 vs 1.04 um), blood r = 0.78 (median 0.0152 vs 0.0142).
 

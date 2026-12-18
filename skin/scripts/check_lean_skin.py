@@ -30,6 +30,7 @@ def ref(fm, eu, de, fb, s, nm):
     blood = s * (HBO2[i] * (1 - fr) + HBO2[i + 1] * fr) + (1 - s) * (HB[i] * (1 - fr) + HB[i + 1] * fr)
     base = 7.84e8 * nm ** -3.255; eum = 6.6e11 * nm ** -3.33; pheo = 6.6e11 / 3 * 500 ** -3.33 * (nm / 500) ** -2.5
     mua_e = fm * (eu * eum + (1 - eu) * pheo) + (1 - fm) * base
+    x = blood * C[7]; blood = blood * ((-np.expm1(-x) / x) if x > 0 else 1.0)   # packaging, exact in double
     mua_d = fb * blood + (1 - fb) * C[5] * base; musp = C[6] * (nm / 500) ** -1.3
     tau = C[0] * de * 1e-4 * mua_e; v = (mua_d / (mua_d + musp)) ** 0.5
     te = 1 / (1 + tau + tau * tau / 2 + tau ** 3 / 6); t2 = te * te

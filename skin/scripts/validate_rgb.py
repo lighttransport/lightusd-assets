@@ -50,7 +50,7 @@ for name, S in obs.items():
     rms = np.sqrt(((spec - meas) ** 2).mean(1))
     out += [f"## {name}\n", f"RGB residual after inversion: median {np.median(res):.4f}, max {res.max():.4f}; "
             f"{dt / len(rgb) * 1e3:.1f} ms per pixel (numpy, unbatched cost). Spectral RMS of the recovered spectrum: "
-            f"median {np.median(rms):.4f}, max {rms.max():.4f} (full-spectrum fit: 0.025 / 0.032).\n",
+            f"median {np.median(rms):.4f}, max {rms.max():.4f} (full-spectrum fit, calibrate_nist.md: 0.012 / 0.023).\n",
             "| illuminant | skin inversion | skin + smooth residual | generic uplift | RGB product |", "|---|---|---|---|---|"]
     srgb = (M @ np.stack([d65.xyz(a) for a in meas]).T).T   # observer RGB for the baselines
     up = uplift(srgb)
@@ -63,7 +63,8 @@ for name, S in obs.items():
         e3 = [c.de2000(r, ob.lab(np.linalg.solve(M, x * wr))) for r, x in zip(ref, srgb)]
         f = lambda e: f"{np.mean(e):.2f} / {np.percentile(e, 90):.2f} / {np.max(e):.2f}"
         out.append(f"| {L} | {f(e1)} | {f(e4)} | {f(e2)} | {f(e3)} |")
-    cm = np.corrcoef(q[:, 0], fitp[:, 0])[0, 1]; cb = np.corrcoef(q[:, 2], fitp[:, 2])[0, 1]
-    out.append(f"\nRecovered against full-spectrum fits: melanin r = {cm:.2f} (median {np.median(q[:, 0]):.4f} vs {np.median(fitp[:, 0]):.4f}), "
+    md_ = q[:, 0] * q[:, 1]; mf_ = fitp[:, 0] * fitp[:, 1]   # melanin x thickness: only the product is identifiable
+    cm = np.corrcoef(md_, mf_)[0, 1]; cb = np.corrcoef(q[:, 2], fitp[:, 2])[0, 1]
+    out.append(f"\nRecovered against full-spectrum fits: melanin x epidermis thickness r = {cm:.2f} (median {np.median(md_):.3g} vs {np.median(mf_):.3g} um), "
                f"blood r = {cb:.2f} (median {np.median(q[:, 2]):.4f} vs {np.median(fitp[:, 2]):.4f}).\n")
 (si.HERE / "reports" / "validate_rgb.md").write_text("\n".join(out) + "\n"); print("\n".join(out))

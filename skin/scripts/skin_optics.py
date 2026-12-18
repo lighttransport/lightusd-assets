@@ -85,10 +85,19 @@ def layers_paper(nm, fm, eu, fb, sat):
     return mua_e, s, mua_d, s
 
 
-def layers_cal(nm, fm, eu, fb, sat, kb, ad):
-    """Calibration family: dermal bloodless absorption scaled by kb, dermal mu_s' amplitude ad at 500 nm."""
+def packaging(mua_bl, vd):
+    """Pigment packaging of blood confined in vessels of diameter vd [cm] (Verkruysse et al. 1997, slab form):
+    the effective absorption is mua_bl (1 - exp(-mua_bl vd)) / (mua_bl vd); vd = 0 is homogeneous blood."""
+    if vd <= 0: return mua_bl
+    x = mua_bl * vd
+    return np.where(x > 1e-8, -np.expm1(-x) / np.maximum(x, 1e-300), 1.0) * mua_bl
+
+
+def layers_cal(nm, fm, eu, fb, sat, kb, ad, vd=0.0):
+    """Calibration family: dermal bloodless absorption scaled by kb, dermal mu_s' amplitude ad at 500 nm,
+    blood packaged in vessels of diameter vd [cm] (0 = homogeneous)."""
     mua_e = fm * melanin_mua(nm, eu) + (1.0 - fm) * base_mua(nm)
-    mua_d = fb * blood_mua(nm, sat) + (1.0 - fb) * kb * base_mua(nm)
+    mua_d = fb * packaging(blood_mua(nm, sat), vd) + (1.0 - fb) * kb * base_mua(nm)
     return mua_e, epi_musp(nm) + 0 * nm, mua_d, ad * np.power(nm / 500.0, -DER_B)
 
 

@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as tmp:
            "albedo under the white RGB dome, relit by the light's white (RGB product); dE00 against the spectral reference.\n",
            "| preset | light | rendered (spectral) | expected | max abs diff | RGB-path dE00 vs spectral |", "|---|---|---|---|---|---|"]
     for name, q in PRESETS.items():
-        rho = m.rho(x, c.NM, q[0], cal["eumelanin_share"], q[1] * 1e-4, q[2], q[3], cal["kb"], cal["ad"])
+        rho = m.rho(x, c.NM, q[0], cal["eumelanin_share"], q[1] * 1e-4, q[2], q[3], cal["kb"], cal["ad"], cal.get("vd", 0.0))
         d65 = c.Obs(cmf, ill["D65"]); rgb65 = M @ d65.xyz(rho)
         for light in ("D65", "A", "F11"):
             w = render(tmp, f"white_{light}", white_doc(), light)
