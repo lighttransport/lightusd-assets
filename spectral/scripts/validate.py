@@ -35,7 +35,11 @@ def check_usd(p):
         lo, hi = RANGES.get(kind, (-1e30, 1e30))
         if any(not (lo <= v <= hi) for _, v in pts): err(f"{p}: {kind} value outside plausible [{lo}, {hi}]")
         if not (1e-4 < pts[0][0] and pts[-1][0] < 1e8): err(f"{p}: wavelengths not in nm")
-    if n == 0: err(f"{p}: no wavelength arrays")
+    refs = re.findall(r"asset wavelength:\w+:texture = @([^@]+)@", open(p, encoding="utf-8").read())
+    for r in refs:
+        n += 1
+        if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p), r))): err(f"{p}: referenced texture {r} missing")
+    if n == 0: err(f"{p}: no wavelength arrays or spectral textures")
     return n
 
 
@@ -62,6 +66,11 @@ def main(check_exr):
                 if w * h != len(chans): err(f"{name}: {w*h} pixels but {len(chans)} channels listed")
                 g = json.load(open(ch))["grid_nm"]
                 if nb != (g[1] - g[0]) // g[2] + 1: err(f"{name}: {nb} bands, grid says {(g[1]-g[0])//g[2]+1}")
+    if check_exr:   # every EXR must load; those without a channel list (images) must have a plausible band count
+        for name in sorted(f for f in files if f.endswith(".exr") and not os.path.exists(f[:-4] + ".channels.json")):
+            r = subprocess.run([f"{ROOT}/.cache/exrcheck", name], capture_output=True, text=True); t = r.stdout.split()
+            if r.returncode or len(t) < 6: err(f"{name}: does not load"); continue
+            print(f"  {os.path.relpath(name, ROOT)}: {t[1]}x{t[2]} px, {t[3]} bands {t[4]}-{t[5]} nm, {os.path.getsize(name)/1e6:.2f} MB")
     mf = f"{ROOT}/manifest.jsonl"
     if os.path.exists(mf):
         for line in open(mf):

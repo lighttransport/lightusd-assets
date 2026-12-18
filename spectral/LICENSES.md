@@ -24,7 +24,7 @@ Data licences are separate from code licences and from permission to redistribut
 | Estimated sensitivities for 1,000+ cameras | unknown | unknown | none found | (not committed) |
 | SpecTex hyperspectral texture database | unknown | unknown | none found | (not committed) |
 | Columbia CAVE multispectral images | unknown | unknown | none found | (not committed) |
-| Hyperspectral environmental illumination maps | CC-BY-4.0 | yes (attribution) | https://zenodo.org/records/13384475 | (not committed) |
+| Hyperspectral environmental illumination maps | CC-BY-4.0 | yes (attribution) | https://zenodo.org/records/13384475 | open/hyperspectral-envmaps |
 | hpBRDF hyperspectral polarimetric BRDF | unknown | unknown | https://huggingface.co/datasets/yunseongmoon/Hyperspectral-Polarimetric-BRDF | (not committed) |
 | Bonn spectral BTF datasets | unknown | unknown | none found | (not committed) |
 

@@ -1,8 +1,11 @@
 /* stack2exr: raw float32 spectral cube -> spectral OpenEXR.
- *   stack2exr <raw.f32> <W> <H> <N> <wl0_nm> <step_nm> <out.exr> [fourier]
+ *   stack2exr <raw.f32> <W> <H> <N> <wl0_nm> <step_nm> <out.exr> [fourier [ac_bits [ac_bits_last [jxl_mantissa_bits]]]]
  * raw layout [wavelength][y][x], little-endian float32 (what the convert_*.py scripts write).
  * Plain mode writes the bands as an emissive spectral image (ZIP). `fourier` writes the Fourier-
- * coefficient layout (HTJ2K, Fichet & Peters) which is much smaller for smooth spectra.
+ * coefficient layout (Fichet & Peters) which is much smaller for smooth spectra. ac_bits (1..14, 0 = float) and
+ * ac_bits_last quantise the AC coefficients (lossy). With a build that has JPEG XL (default here) the layout is stored
+ * with EXR_COMPRESSION_JXL; jxl_mantissa_bits >= 1 additionally rounds float channels to that many mantissa bits before
+ * lossless JXL coding (the lossy variant of TinyEXR's nanojpxl). Without JXL it falls back to HTJ2K.
  * Build: scripts/build_encoder.sh (also builds this tool). */
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,9 +27,19 @@ int main(int argc, char **argv) {
         exr_spectral_image src; memset(&src, 0, sizeof src); /* borrowed buffers: do not exr_spectral_image_free */
         src.width = W; src.height = H; src.type = EXR_SPECTRUM_EMISSIVE; src.num_wavelengths = N;
         src.wavelengths = wl; src.stokes[0] = raw;
-        e = exr_spectral_fourier_setup(NULL, &src, NULL, &img);
+        exr_spectral_fourier_params prm; exr_spectral_fourier_default_params(&prm);
+        if (argc > 9) prm.ac_bits = atoi(argv[9]);
+        prm.ac_bits_last = argc > 10 ? atoi(argv[10]) : prm.ac_bits;
+        int mant = argc > 11 ? atoi(argv[11]) : 0;
+        e = exr_spectral_fourier_setup(NULL, &src, &prm, &img);
         if (e != EXR_SUCCESS) { fprintf(stderr, "fourier setup %d\n", (int)e); return 1; }
+#ifdef EXR_ENABLE_JXL_ENCODE
+        if (mant > 0 && img.num_parts > 0) exr_header_set_int_attribute(NULL, &img.parts[0].header, EXR_ATTR_JXL_MANTISSA_BITS, mant);
+        e = exr_save_to_file(argv[7], &img, EXR_COMPRESSION_JXL);
+#else
+        (void)mant;
         e = exr_save_to_file(argv[7], &img, EXR_COMPRESSION_HTJ2K256);
+#endif
     } else {
         e = exr_spectral_setup_emissive(NULL, W, H, N, wl, raw, "W.m^-2.sr^-1.nm^-1 (as in source)", &img);
         if (e != EXR_SUCCESS) { fprintf(stderr, "setup %d\n", (int)e); return 1; }

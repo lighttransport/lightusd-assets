@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    unitForWavelength = "nanometers"
+)
+
+def Scope "outdoor_scene1" (
+    customData = {
+        string kind = "emission"
+        double wavelengthStart = 400.0
+        double wavelengthStep = 10.0
+        int bands = 31
+        string units = "W m^-2 sr^-1 nm^-1"
+        string projection = "latlong (assumed from 2:1 aspect)"
+        int sourceWidth = 2010
+        int sourceHeight = 1005
+        string encoding = "fourier layout, ac_bits 9/8, JXL mantissa 9, box-resized (lossy)"
+    }
+)
+{
+    asset wavelength:emission:texture = @../exr/outdoor_scene1.exr@
+}

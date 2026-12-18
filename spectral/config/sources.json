@@ -330,19 +330,20 @@
    "category": "environment",
    "priority": "P1",
    "url": "https://zenodo.org/records/13384475",
-   "handling": "script",
-   "status": "skipped-budget",
-   "reason": "10 archives of ~130-145 MB each (1.37 GB total)",
+   "handling": "convert",
+   "status": "downloaded",
+   "reason": "2 of 10 scenes (indoor_scene1, outdoor_scene1) converted: box-resized to 768x384 and lossy-compressed to ~5 MB each; remaining 8 scenes via scripts/convert_hdri.py",
    "data_license": "CC-BY-4.0",
    "license_evidence": "https://zenodo.org/records/13384475",
    "commercial_use": "yes (attribution)",
-   "measured_or_inferred": "measured",
+   "measured_or_inferred": "measured (hyperspectral imaging of real scenes; radiance units as stated by the source)",
    "doi": "10.5281/zenodo.13384475",
    "fetch": {
     "type": "zenodo",
     "record": "13384475",
     "dest": "z13384475"
-   }
+   },
+   "bundle": "open"
   },
   {
    "id": "hpbrdf",

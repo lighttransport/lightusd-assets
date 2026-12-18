@@ -8,6 +8,7 @@ files; the EXR files are a common-grid export (no extrapolation). See [CATALOG.m
 | Directory | Content | Licence |
 |---|---|---|
 | `open/refractiveindex/` | n, k of 105 materials (metals, semiconductors, dielectrics, glasses, polymers) | CC0 |
+| `open/hyperspectral-envmaps/` | 2 hyperspectral environment maps (indoor, outdoor), 768x384, 31 bands, lossy JPEG XL EXR, about 5 MB each | CC BY 4.0 |
 | `noncommercial/jiang-camspec/` | 28 camera sensitivities (Jiang et al. 2013) | CC BY-NC-SA 4.0, **noncommercial** |
 | `../physlight/` | PhysLight cameras, CIE tables, Roscolux gels (separate task) | Apache-2.0 / CC BY-SA 4.0 |
 
@@ -34,7 +35,8 @@ python3 examples/export_scenes.py                # Mitsuba 3 / PBRT-v4 scene fil
 Large datasets (after downloading them yourself and reading their terms):
 
 ```sh
-python3 scripts/convert_hdri.py indoor_scene1.mat out/        # hyperspectral env map -> Fourier/HTJ2K spectral EXR (needs scipy)
+# needs numpy+scipy+h5py: uv venv .cache/venv && uv pip install --python .cache/venv/bin/python numpy scipy h5py
+.cache/venv/bin/python scripts/convert_hdri.py indoor_scene1.zip out/ --size 768x384 --ac-bits 10 --ac-bits-last 8 --jxl-mantissa 9   # Fourier layout + JPEG XL EXR
 python3 scripts/convert_texture.py cave <scene_dir> out/      # CAVE per-band PNGs -> spectral EXR
 python3 scripts/convert_brdf.py rgl material_spec.bsdf out/   # RGL BRDF slices via Mitsuba 3 (not run here)
 ```
@@ -42,3 +44,5 @@ python3 scripts/convert_brdf.py rgl material_spec.bsdf out/   # RGL BRDF slices 
 Wavelengths are nm. Relative camera sensitivities are not absolute QE; n and k are not BSDFs; reflectance derived from n,k in the example is
 labelled as derived. The attribute `wavelength:sensitivity` and the `wavelength:ior` / `wavelength:extinction` pair are LightUSD proposals, not
 official USD schemas.
+
+The environment-map EXR files use TinyEXR's `EXR_COMPRESSION_JXL` (plain-C JPEG XL codec, lossy through mantissa rounding and AC quantisation). Reading them needs a TinyEXR built with `EXR_ENABLE_JXL_DECODE` and the Fourier spectral loader; older vendored copies cannot read them.

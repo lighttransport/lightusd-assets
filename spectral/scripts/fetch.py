@@ -41,7 +41,51 @@ def zenodo_files(rec):
     return d, [(f["key"], f["size"], f["links"]["self"], f.get("checksum")) for f in d["files"]]
 
 
-def download(url, dest, expect_md5=None):
+def download_parallel(url, dest, size, streams=4, block=8 << 20):
+    """Ranged parallel download (a few connections: Zenodo throttles single streams to tens of KB/s). Resumable per block."""
+    import concurrent.futures
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    part = dest + ".part"
+    done = part + ".done"
+    have = set(open(done).read().split()) if os.path.exists(done) else set()
+    with open(part, "ab") as f:
+        f.truncate(size)
+    blocks = [(i, i * block, min(size, (i + 1) * block) - 1) for i in range((size + block - 1) // block) if str(i) not in have]
+    import threading
+    lock = threading.Lock()
+
+    def one(b):
+        i, a, z = b
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "lightusd-assets-fetch", "Range": f"bytes={a}-{z}"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = r.read()
+                if len(data) != z - a + 1:
+                    raise IOError("short block")
+                with lock:
+                    with open(part, "r+b") as f:
+                        f.seek(a); f.write(data)
+                    with open(done, "a") as d:
+                        d.write(f"{i}\n")
+                return
+            except Exception:
+                if attempt == 4: raise
+    with concurrent.futures.ThreadPoolExecutor(streams) as ex:
+        list(ex.map(one, blocks))
+    os.replace(part, dest)
+    if os.path.exists(done): os.remove(done)
+
+
+def download(url, dest, expect_md5=None, size=0):
+    if size > (32 << 20):
+        download_parallel(url, dest, size)
+        if expect_md5 and expect_md5.startswith("md5:"):
+            m = hashlib.md5()
+            with open(dest, "rb") as f:
+                for b in iter(lambda: f.read(1 << 20), b""): m.update(b)
+            if m.hexdigest() != expect_md5[4:]: raise SystemExit(f"md5 mismatch for {dest}")
+        return
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     part = dest + ".part"
     have = os.path.getsize(part) if os.path.exists(part) else 0
@@ -93,7 +137,7 @@ def cmd_dry():
     print(f"\nestimated download for convert sources: {total/1e6:.1f} MB (budget 5 GiB)")
 
 
-def cmd_fetch(ids, force_unknown):
+def cmd_fetch(ids, force_unknown, only=None):
     sums = load_sums()
     by = {s["id"]: s for s in CFG["sources"]}
     for i in ids:
@@ -112,13 +156,14 @@ def cmd_fetch(ids, force_unknown):
             print(f"{i}: {rev}" + ("" if rev == f.get("rev") else "  (differs from pinned rev; update sources.json)"))
         elif f["type"] == "zenodo":
             d, files = zenodo_files(f["record"])
-            if sum(x[1] for x in files) > 5 * GIB or any(x[1] > GIB for x in files):
+            if (not only and sum(x[1] for x in files) > 5 * GIB) or any(x[1] > GIB for x in files):
                 print(f"{i}: over the download budget; ask before fetching"); continue
-            rec = {}
+            rec = sums.get(i, {}).get("files", {}) if only else {}
             for key, size, url, md5 in files:
+                if only and key not in only: continue
                 p = os.path.join(dest, key)
                 if not (os.path.exists(p) and os.path.getsize(p) == size):
-                    download(url, p, md5)
+                    download(url, p, md5, size)
                 rec[key] = {"bytes": size, "sha256": sha256(p), "url": url}
             json.dump(d, open(os.path.join(dest, "record.json"), "w"))
             sums[i] = {"zenodo": f["record"], "files": rec}
@@ -141,10 +186,10 @@ def cmd_check():
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("ids", nargs="*"); a.add_argument("--list", action="store_true"); a.add_argument("--dry-run", action="store_true")
-    a.add_argument("--check", action="store_true"); a.add_argument("--force-unknown", action="store_true")
+    a.add_argument("--only", action="append", help="zenodo: fetch only this file name (repeatable)"); a.add_argument("--check", action="store_true"); a.add_argument("--force-unknown", action="store_true")
     o = a.parse_args()
     if o.list: cmd_list()
     elif o.dry_run: cmd_dry()
     elif o.check: cmd_check()
-    elif o.ids: cmd_fetch(o.ids, o.force_unknown)
+    elif o.ids: cmd_fetch(o.ids, o.force_unknown, o.only)
     else: a.print_help()

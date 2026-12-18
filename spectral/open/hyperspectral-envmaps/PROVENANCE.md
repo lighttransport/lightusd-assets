@@ -1,0 +1,14 @@
+# Provenance: Hyperspectral environmental illumination maps
+
+- Source: <https://zenodo.org/records/13384475>  DOI 10.5281/zenodo.13384475
+- Retrieved from: Zenodo record 13384475; files: `indoor_scene1.zip` (sha256 `0fffe4e6286a5c73...`), `outdoor_scene1.zip` (sha256 `98b371693dd11088...`)
+- Retrieval date: 2026-12-18
+- Data licence: **CC-BY-4.0** (evidence: https://zenodo.org/records/13384475); commercial use: yes (attribution)
+- Measured or inferred: measured (hyperspectral imaging of real scenes; radiance units as stated by the source)
+- Converted by: `scripts/convert_hdri.py` (lightusd-assets); images: 2
+- Scenes converted: `indoor_scene1`, `outdoor_scene1` (of 6 outdoor + 4 indoor). Each EXR is **lossy and resized** (see below); the source archives are not committed.
+- Attribution (CC BY 4.0): T. Morimoto, J. M. M. Linhares, S. M. C. Nascimento, H. E. Smithson, "How many surfaces can you distinguish by color? Real environmental lighting increases discriminability of surface colors", Optics Express (in press); data acquisition: T. Morimoto, S. Kishigami, J. M. M. Linhares, S. M. C. Nascimento, H. E. Smithson, "Hyperspectral environmental illumination maps: characterizing directional spectral variation in natural environments", Optics Express 27(22), 32277-32293 (2019), <https://doi.org/10.1364/OE.27.032277>. Dataset DOI 10.5281/zenodo.13384475.
+- Source data: spectral radiance in W m^-2 sr^-1 nm^-1, 400-700 nm at 10 nm, about 2088 x 1044 pixels, variable `radiance` in the `.mat`. Calibration beyond those stated units is not documented; nothing was re-calibrated or exposure-adjusted. Projection is not stated in the record; the 2:1 aspect suggests equirectangular and the USD stub marks it as assumed.
+- Processing (`scripts/convert_hdri.py --size 768x384 ...`; `indoor_scene1`: `--ac-bits 10 --ac-bits-last 8 --jxl-mantissa 9`, `outdoor_scene1`: `--ac-bits 9 --ac-bits-last 8 --jxl-mantissa 9`, each tuned to about 5 MB): area-average resize in linear radiance, Fourier spectral layout (Fichet and Peters; DC mean plus AC coefficients quantised to 10 bits at the first frequency down to 8 at the last), stored with TinyEXR's `EXR_COMPRESSION_JXL` and a 9-bit mantissa rounding of the float channels (the lossy variant of its plain-C JPEG XL codec; true VarDCT JPEG XL needs libjxl and applies to colour channels only, so it is not used). Reading needs a TinyEXR built with `EXR_ENABLE_JXL_DECODE`.
+- Measured loss (decoded EXR vs resized source, spectrum L2 relative error, radiance-weighted mean / 99th percentile): `indoor_scene1` 1.0 % / 1.3 % (total radiance ratio 1.0006), `outdoor_scene1` 0.36 % / 0.53 % (ratio 1.0002). Resizing from 2088 x 1044 discards fine angular detail (small bright sources lose peak radiance).
+- Limitations: a hemispherical-sphere environment, not a calibrated HDR light probe of the whole sphere under all conditions; sun saturation and clipping in the source are not documented.
