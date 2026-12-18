@@ -64,3 +64,22 @@ def layers(nm, fm, eu, fb, sat):
     mua_e = fm * melanin_mua(nm, eu) + (1.0 - fm) * base_mua(nm)
     mua_d = fb * blood_mua(nm, sat) + (1.0 - fb) * base_mua(nm)
     return mua_e, epi_musp(nm) + 0 * nm, mua_d, der_musp(nm)
+
+
+# ---- profile of Aliaga, Hery, Xia, "Estimation of Spectral Biophysical Skin Properties from Captured
+# RGB Albedo" (arXiv:2201.10695, CGF 41(2) 2022), Sec. 3.1 and Table 2 ----
+def paper_pheo_mua(nm): return 2.9e15 * np.power(nm, -4.75)
+def paper_musp(nm, a=36.4, f_ray=0.48, b_mie=0.22):
+    x = nm / 500.0
+    return a * (f_ray * np.power(x, -4.0) + (1.0 - f_ray) * np.power(x, -b_mie))
+def paper_g(nm): return 0.62 + nm * 0.29e-3
+
+
+def layers_paper(nm, fm, eu, fb, sat):
+    """Paper optics: same absorption mixing, its pheomelanin law, one scattering law for both layers,
+    g(lambda). Bilirubin and beta-carotene are omitted (the paper gives concentrations, not spectra)."""
+    mel = eu * eumel_mua(nm) + (1.0 - eu) * paper_pheo_mua(nm)
+    mua_e = fm * mel + (1.0 - fm) * base_mua(nm)
+    mua_d = fb * blood_mua(nm, sat) + (1.0 - fb) * base_mua(nm)
+    s = paper_musp(nm)
+    return mua_e, s, mua_d, s

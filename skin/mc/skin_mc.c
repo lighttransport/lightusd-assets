@@ -1,15 +1,15 @@
 /* Two-layer skin Monte Carlo (epidermis over a semi-infinite dermis).
  *
- * stdin : one case per line: mua_e musp_e mua_d musp_d d_e   (cm^-1, cm^-1, cm^-1, cm^-1, cm)
+ * stdin : one case per line: mua_e musp_e mua_d musp_d d_e g_e g_d   (cm^-1 x4, cm, anisotropies)
  * argv  : photons per case [seed] [threads]
  * stdout: R_normal R_lambert rbar_normal [cm]   (diffuse reflectance incl. specular excluded)
  *
- * Reduced scattering is converted with g = 0.8: mus = musp / (1 - g). Henyey-Greenstein phase,
+ * Reduced scattering is converted per layer: mus = musp / (1 - g). Henyey-Greenstein phase,
  * Fresnel at air/epidermis (n 1.0/1.40) and epidermis/dermis (1.40/1.38), weight absorption,
  * Russian roulette below 1e-4. R excludes the front-surface (specular) reflection: it is the
  * light that entered the tissue and came back out, which is what a Lambert-like subsurface
  * lobe stands for (the specular lobe has its own Fresnel term in LightBSDF).
- * Build: cc -O2 -fopenmp skin_mc.c -o skin_mc -lm
+ * Build: cc [-DN_DER=1.40] -O2 -fopenmp skin_mc.c -o skin_mc -lm
  */
 #include <math.h>
 #include <stdint.h>
@@ -20,7 +20,9 @@
 #define G_HG 0.8
 #define N_AIR 1.0
 #define N_EPI 1.40
+#ifndef N_DER
 #define N_DER 1.38
+#endif
 
 typedef struct { uint64_t s[2]; } Rng;
 static inline uint64_t rotl(uint64_t x, int k) { return (x << k) | (x >> (64 - k)); }
@@ -54,7 +56,7 @@ static double hg_cos(double u, double g) {
     return c > 1.0 ? 1.0 : (c < -1.0 ? -1.0 : c);
 }
 
-typedef struct { double mua[2], mus[2], d; } Tissue;
+typedef struct { double mua[2], mus[2], g[2], d; } Tissue;
 
 /* one packet; ci0 = cos of the incidence angle in air; returns exit weight, radius in *rad */
 static double packet(const Tissue *t, double ci0, Rng *r, double *rad) {
@@ -100,7 +102,7 @@ static double packet(const Tissue *t, double ci0, Rng *r, double *rad) {
         x += ux * s; y += uy * s; z += uz * s;
         double dw = w * t->mua[L] / mut; w -= dw;
         /* scatter */
-        double ca = hg_cos(rnd(r), G_HG), sa = sqrt(fmax(0.0, 1.0 - ca * ca));
+        double ca = hg_cos(rnd(r), t->g[L]), sa = sqrt(fmax(0.0, 1.0 - ca * ca));
         double ph = 6.283185307179586 * rnd(r), cp = cos(ph), sp = sin(ph);
         double nx, ny, nz;
         if (fabs(uz) > 0.99999) { nx = sa * cp; ny = sa * sp; nz = uz > 0 ? ca : -ca; }
@@ -122,10 +124,10 @@ int main(int argc, char **argv) {
     int thr = argc > 3 ? atoi(argv[3]) : omp_get_max_threads() / 2;
     if (thr < 1) thr = 1;
     omp_set_num_threads(thr);
-    Tissue t; double mp[4];
+    Tissue t; double mp[4], gg[2];
     int ci = 0;
-    while (scanf("%lf %lf %lf %lf %lf", &mp[0], &mp[1], &mp[2], &mp[3], &t.d) == 5) {
-        for (int l = 0; l < 2; ++l) { t.mua[l] = mp[2 * l]; t.mus[l] = mp[2 * l + 1] / (1.0 - G_HG); }
+    while (scanf("%lf %lf %lf %lf %lf %lf %lf", &mp[0], &mp[1], &mp[2], &mp[3], &t.d, &gg[0], &gg[1]) == 7) {
+        for (int l = 0; l < 2; ++l) { t.mua[l] = mp[2 * l]; t.g[l] = gg[l]; t.mus[l] = mp[2 * l + 1] / (1.0 - gg[l]); }
         double Rn = 0, Rl = 0, rb = 0;
         #pragma omp parallel reduction(+:Rn,Rl,rb)
         {

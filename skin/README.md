@@ -20,6 +20,25 @@ flatter law (assumption), bloodless tissue `7.84e8 lambda^-3.255`, blood from th
 150 g/l, reduced scattering `a (lambda/500)^-b` (dermis 46 cm^-1, b 1.3; epidermis 55, 1.2: modelling
 assumptions, not measurements), g = 0.8, n = 1.40 / 1.38. Reflectance excludes the front-surface
 specular term. Not modelled: bilirubin, carotene, pigment in the dermis, hair, lateral
-heterogeneity. The NIST skin reflectance set is not used (licence not resolved, see
-`spectral/CATALOG.md`); no measured skin spectrum validates the model yet.
+heterogeneity.
+
+## Validation
+
+| check | command | report |
+|---|---|---|
+| measured skin: NIST reference set (100 subjects, forearm, 8/h) | `scripts/fetch_nist.sh && .venv/bin/python scripts/validate_nist.py` | `reports/validate_nist.md` |
+| optics of Aliaga, Hery, Xia, arXiv:2201.10695 (MC under their scattering, g(lambda), pheomelanin, n) | `cc -O2 -fopenmp -DN_DER=1.40 mc/skin_mc.c -o mc/skin_mc_paper -lm && .venv/bin/python scripts/sweep_paper.py && .venv/bin/python scripts/validate_paper.py` | `reports/validate_paper.md` |
+
+Result: the closed form follows the MC under either optics (in-range RMS 0.016 with the shipped constants on
+the paper's optics), but **the MC structure does not reproduce measured skin**: fitted to the NIST spectra it
+is 0.07-0.09 too dark at 680-780 nm, every subject's fit sits at a parameter bound, and the median per-subject
+RMS is 0.055. The model's red ceiling (about 0.54 for the palest preset) is below the measured median (0.60).
+
+NIST data: P. Y. Barnes, D. Allen, B. K. Tsai, "Reference data set of human skin reflectance", J. Res. NIST
+122, 26 (2017), doi:10.6028/jres.122.026, https://opendata.nist.gov/1832_Data_JResNIST_skinrefl%20v3.txt. Works of
+NIST employees are not subject to copyright in the US (17 U.S.C. 105); NIST grants worldwide rights to copy,
+modify and distribute, asks for acknowledgement and a notice on modified works
+(https://www.nist.gov/open/license). The file is fetched, not committed; the validation resamples it to 5 nm,
+380-780 nm.
+
 The MC and fit are generated; `data/mc_sweep.npz` (210 KB) is committed so the fit reruns.

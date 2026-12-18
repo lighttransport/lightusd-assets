@@ -25,7 +25,7 @@ def main():
     lines = []
     for fm, eu, de, fb, s in p:
         me, se, md, sd = o.layers(o.WL, fm, eu, fb, s)
-        for i in range(len(o.WL)): lines.append(f"{me[i]:.6g} {se[i]:.6g} {md[i]:.6g} {sd[i]:.6g} {de:.6g}")
+        for i in range(len(o.WL)): lines.append(f"{me[i]:.6g} {se[i]:.6g} {md[i]:.6g} {sd[i]:.6g} {de:.6g} 0.8 0.8")
     exe = o.HERE / "mc" / "skin_mc"
     r = subprocess.run([str(exe), str(a.photons), str(a.seed), str(a.threads)], input="\n".join(lines) + "\n",
                        capture_output=True, text=True, check=True)
