@@ -83,3 +83,10 @@ def layers_paper(nm, fm, eu, fb, sat):
     mua_d = fb * blood_mua(nm, sat) + (1.0 - fb) * base_mua(nm)
     s = paper_musp(nm)
     return mua_e, s, mua_d, s
+
+
+def layers_cal(nm, fm, eu, fb, sat, kb, ad):
+    """Calibration family: dermal bloodless absorption scaled by kb, dermal mu_s' amplitude ad at 500 nm."""
+    mua_e = fm * melanin_mua(nm, eu) + (1.0 - fm) * base_mua(nm)
+    mua_d = fb * blood_mua(nm, sat) + (1.0 - fb) * kb * base_mua(nm)
+    return mua_e, epi_musp(nm) + 0 * nm, mua_d, ad * np.power(nm / 500.0, -DER_B)
