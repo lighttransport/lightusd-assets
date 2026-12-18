@@ -1,7 +1,7 @@
 /* Multi-layer skin Monte Carlo (up to 6 layers, the last semi-infinite).
  *
  * stdin : one case per line:  L  then per layer  mua musp g n d   (cm^-1, cm^-1, -, index, cm; last d ignored)
- * argv  : photons per case [seed] [threads]
+ * argv  : photons per case [seed] [threads] [cos of incidence for the first column, default 1]
  * stdout: R_normal R_lambert rbar_normal [cm]   (front specular excluded, as in skin_mc.c)
  * Same physics as skin_mc.c (HG phase, Fresnel at every interface, weight absorption, Russian roulette),
  * generalised to any stack; with two layers and n 1.40/1.38 it reproduces skin_mc.c statistically.
@@ -73,6 +73,7 @@ int main(int argc, char **argv) {
     uint64_t seed = argc > 2 ? strtoull(argv[2], 0, 10) : 1;
     int thr = argc > 3 ? atoi(argv[3]) : omp_get_max_threads() / 2; if (thr < 1) thr = 1;
     omp_set_num_threads(thr);
+    double cin = argc > 4 ? atof(argv[4]) : 1.0;
     Stack t; int ci = 0;
     while (scanf("%d", &t.L) == 1) {
         if (t.L < 1 || t.L > MAXL) { fprintf(stderr, "bad layer count\n"); return 1; }
@@ -90,7 +91,7 @@ int main(int argc, char **argv) {
             Rng r = { { splitmix(&sd), splitmix(&sd) } }; double rad;
             #pragma omp for schedule(static)
             for (long k = 0; k < n; ++k) {
-                double w = packet(&t, 1.0, &r, &rad); Rn += w; rb += w * rad;
+                double w = packet(&t, cin, &r, &rad); Rn += w; rb += w * rad;
                 Rl += packet(&t, sqrt(rnd(&r)), &r, &rad);
             }
         }
