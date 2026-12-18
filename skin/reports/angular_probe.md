@@ -17,16 +17,18 @@ R(theta_i) / R_lambert per preset and wavelength; the albedo model is fitted to 
 ## The shipped lobe
 
 LightBSDF's subsurface lobe (skin on, melanin 0.1, epidermis 60 um, 550 nm; `lbs_eval`, wi along the normal, wo at
-theta, specular ior 1.4 roughness 0.4) is not a flat Lambert lobe: its value relative to theta = 0 is
+theta, specular ior 1.4 roughness 0.4) is not a flat Lambert lobe. Its value relative to theta = 0, against the MC
+mean of the nine rows above (also relative to 0 degrees):
 
-| theta | 0 | 17 | 34 | 51 | 68 | 85 |
-|---|---|---|---|---|---|---|
-| LightBSDF (specular on) | 1.000 | 0.998 | 0.988 | 0.961 | 0.856 | 0.590 |
-| LightBSDF (specular weight 0) | 1.000 | 0.998 | 0.988 | 0.961 | 0.856 | 0.590 |
-| MC, mean of the presets above (interpolated) | 1.00 | 1.00 | 0.99 | 0.97 | 0.87 | about 0.43 |
+| theta | 0 | 30 | 50 | 70 | 85 |
+|---|---|---|---|---|---|
+| LightBSDF (specular on or off: same ratios) | 1.000 | 0.992 | 0.963 | 0.833 | 0.590 |
+| MC mean of the presets | 1.000 | 1.001 | 1.006 | 0.909 | 0.431 |
 
-The two agree within about 0.01 up to 70 degrees; at grazing (85 degrees) the lobe keeps 0.59 against the MC's 0.43,
-i.e. it is too bright by a factor 1.4 on the outermost few degrees of a silhouette. No angular correction is applied:
-the residual is confined to grazing angles and the spectral albedo error (0.025 RMS against NIST) is the larger term.
+The lobe is within 1% of the MC up to 30 degrees, 4% darker at 50, 8% darker at 70 and 37% brighter at 85 degrees.
+No angular correction is applied: the deviations are of the same size as the spread between presets in the MC table
+and the spectral albedo error (0.025 RMS against NIST) is not angle-specific; a correction would also change the lobe
+shared with the RGB LightBSDF and its energy proofs. Recorded as a known limit.
+
 Diffusion radius: a closed form a / (mu_t (v + c)) + b d_e fitted to the MC mean exit radius has median error 17%
 and 90th percentile 67%; the spectral path tracer has no random-walk subsurface, so no radius is shipped.
