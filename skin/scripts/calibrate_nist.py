@@ -14,7 +14,8 @@ h = next(i for i, r in enumerate(rows) if r and r[0] == "Wavelength (nm)")
 body = np.array([[float(c) for c in r[:401]] for r in rows[h + 1:] if r and r[0].replace(".", "").isdigit()])
 nm = np.arange(380.0, 781.0, 5.0)
 M = np.stack([np.interp(nm, body[:, 0], body[:, 4 + 4 * k]) for k in range(100)])
-perm = np.random.default_rng(0).permutation(100); TR, TE = np.sort(perm[:50]), np.sort(perm[50:])
+SEED = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 0
+perm = np.random.default_rng(SEED).permutation(100); TR, TE = np.sort(perm[:50]), np.sort(perm[50:])
 x = np.array(json.loads((o.HERE / "model" / "skin_coeffs.json").read_text())["values"])
 dc = np.load(o.HERE / "data" / "mc_calib.npz"); ok = dc["Rl"] > 0.03
 C = float(np.median(dc["Rn"][ok] / dc["Rl"][ok])); F0 = ((1.4 - 1) / 2.4) ** 2
@@ -42,6 +43,11 @@ def evaluate(ids, kb, ad):
     P = np.array(P); ext = np.array(ext)
     atb = int((np.isclose(P, LO, rtol=1e-3) | np.isclose(P, HI, rtol=1e-3)).any(1).sum())
     return P, np.array(rms), ext, atb
+if SEED != 0:   # cross-validation run: knobs and test score only
+    P, rms, ext, atb = evaluate(TE, kb, ad)
+    print(json.dumps({"seed": SEED, "kb": float(kb), "ad": float(ad), "test_median_rms": float(np.median(rms)),
+                      "test_max_rms": float(rms.max()), "test_red_median": float(np.median(np.sqrt((ext ** 2).mean(1))))}))
+    sys.exit(0)
 res = {"train": evaluate(TR, kb, ad), "test": evaluate(TE, kb, ad), "test, uncalibrated (kb 1, ad 46)": evaluate(TE, 1.0, 46.0)}
 cal = {"kb": float(kb), "ad": float(ad), "eumelanin_share": EU, "F0": F0, "C": C, "train": TR.tolist(), "test": TE.tolist()}
 (o.HERE / "model" / "skin_calibration.json").write_text(json.dumps(cal, indent=1) + "\n")
