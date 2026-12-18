@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""LightRT skin.h against the Lean model and a double-precision reference.
+usage: check_lean_skin.py <lightrt>/examples/mtlxrender <conformance>/verif/lean [n]
+(a) closed form: skin.h's float albedo vs the exact Lean `albedo fittedCoef tau v` at skin.h's own tau, v
+(b) whole pipeline: skin.h (float, powf, sqrtf, table interpolation) vs the same formulas in double
+Prints the largest absolute differences; exits non-zero above 1e-5 (a) or 1e-4 (b)."""
+import pathlib, re, subprocess, sys, tempfile
+from fractions import Fraction as F
+import numpy as np
+mr, lean = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); n = int(sys.argv[3]) if len(sys.argv) > 3 else 2000
+exe = pathlib.Path(tempfile.mkdtemp()) / "skin_dump"
+subprocess.run(["cc", "-O2", "-ffp-contract=off", f"-I{mr}", str(mr / "tests" / "skin_dump.c"), "-o", str(exe), "-lm"], check=True)
+rows = [[float.fromhex(x) for x in l.split()] for l in subprocess.run([str(exe), str(n), "7"], capture_output=True, text=True, check=True).stdout.split("\n") if l]
+inc = (mr / "skin_tables.inc").read_text()
+arr = lambda name: np.array([float(v.rstrip("f")) for v in re.search(name + r"\[\d+\] = \{([^}]*)\}", inc).group(1).split(",")])
+HBO2, HB, C = arr("LBS_SKIN_HBO2"), arr("LBS_SKIN_HB"), arr("LBS_SKIN_COEF")
+
+# (a) Lean, exact
+src = ["import MtlxSpec.Extension.LightBsdfSkin", "open MtlxSpec.LightBsdfSkin",
+       "def toF (q : ℚ) : Float := Float.ofInt q.num / Float.ofNat q.den"]
+L = lambda x: f"(({F(x).numerator}:ℚ)/{F(x).denominator})"
+src += [f"#eval toF (albedo fittedCoef {L(r[6])} {L(r[7])})" for r in rows]
+with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as f: f.write("\n".join(src) + "\n")
+out = subprocess.run(["lake", "env", "lean", f.name], cwd=lean, capture_output=True, text=True, check=True).stdout.split()
+ea = max(abs(float(o) - r[8]) for o, r in zip(out, rows))
+
+# (b) double reference of the whole pipeline
+def ref(fm, eu, de, fb, s, nm):
+    t = min(max((nm - 380) * 0.2, 0), 79.999); i = int(t); fr = t - i
+    blood = s * (HBO2[i] * (1 - fr) + HBO2[i + 1] * fr) + (1 - s) * (HB[i] * (1 - fr) + HB[i + 1] * fr)
+    base = 7.84e8 * nm ** -3.255; eum = 6.6e11 * nm ** -3.33; pheo = 6.6e11 / 3 * 500 ** -3.33 * (nm / 500) ** -2.5
+    mua_e = fm * (eu * eum + (1 - eu) * pheo) + (1 - fm) * base
+    mua_d = fb * blood + (1 - fb) * C[5] * base; musp = C[6] * (nm / 500) ** -1.3
+    tau = C[0] * de * 1e-4 * mua_e; v = (mua_d / (mua_d + musp)) ** 0.5
+    te = 1 / (1 + tau + tau * tau / 2 + tau ** 3 / 6); t2 = te * te
+    return min(max(t2 * C[1] * (1 - v) / (1 + C[2] * v + C[3] * v * v) + C[4] * (1 - t2) * (1 - v) ** 2, 0), 1)
+eb = max(abs(ref(*r[:6]) - r[8]) for r in rows)
+print(f"{len(rows)} samples: closed form float vs Lean exact max |d| {ea:.2e}; whole pipeline float vs double max |d| {eb:.2e}")
+sys.exit(0 if ea < 1e-5 and eb < 1e-4 else 1)
