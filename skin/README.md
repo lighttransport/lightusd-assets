@@ -38,6 +38,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | colour error on the NIST test half (D65, D50, A, F2, F11) | `.venv/bin/python scripts/colour_nist.py <lightrt>/examples/mtlxrender` | `reports/colour_nist.md` |
 | calibration and fit uncertainty | `calibrate_nist.py --seed 1..5 --vd 15 --ad-max 200`; `.venv/bin/python scripts/bootstrap_fit.py` | `reports/calibration_uncertainty.md`, `reports/bootstrap_fit.md` |
 | RGB -> parameters -> spectrum on the NIST test half; synthetic round trip | `.venv/bin/python scripts/validate_rgb.py <lightrt>/examples/mtlxrender ../physlight`; `LIGHTRT_MTLXRENDER=... .venv/bin/python -m pytest -q tests` | `reports/validate_rgb.md` |
+| ranking against arXiv:2201.10695 by direct MC fits (no closed form) | `.venv/bin/python scripts/rank_models_mc.py 8 4000` | `reports/rank_models_mc.md` |
 | skin structure (3 and 4 layers) and blood packaging, direct MC fits | `cc -O2 -fopenmp mc/skin_mcn.c -o mc/skin_mcn -lm && .venv/bin/python scripts/structure_probe.py 6 4000 [2L,2P packaging_probe.md]` | `reports/structure_probe.md`, `reports/packaging_probe.md` |
 | presets rendered by `mtlxrender --spectral` | `.venv/bin/python scripts/render_presets.py <lightrt>/examples/mtlxrender 1024` (needs OpenEXR in the venv) | `reports/render_presets.md` |
 | incidence-angle dependence (MC) against the shipped lobe | `.venv/bin/python scripts/angular_probe.py` | `reports/angular_probe.md` |

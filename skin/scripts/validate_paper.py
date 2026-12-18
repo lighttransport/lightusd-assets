@@ -18,7 +18,7 @@ x = np.array(json.loads((o.HERE / "model" / "skin_coeffs.json").read_text())["va
 cal = json.loads((o.HERE / "model" / "skin_calibration.json").read_text())
 def pred_opt(xc, optics, ids=range(len(p))):
     return np.array([m.rho_opt(xc, p[i, 2], *(lambda L: (L[0], L[2], L[3]))(optics(wl, p[i, 0], p[i, 1], p[i, 3], p[i, 4]))) for i in ids])
-cal_opt = lambda nm, fm, eu, fb, s: o.layers_cal(nm, fm, eu, fb, s, cal["kb"], cal["ad"])
+cal_opt = lambda nm, fm, eu, fb, s: o.layers_cal(nm, fm, eu, fb, s, cal["kb"], cal["ad"], cal.get("vd", 0.0))
 inr = ((p[:, 0] >= 0.002) & (p[:, 0] <= 0.40) & (p[:, 2] >= 10e-4) & (p[:, 2] <= 150e-4) & (p[:, 3] >= 0.002) & (p[:, 3] <= 0.08) & (p[:, 4] >= 0.5))
 def st(P, msk=slice(None)):
     e = (P - R)[msk]; return f"{np.sqrt((e ** 2).mean()):.4f} / {np.abs(e).mean():.4f} / {np.abs(e).max():.4f}"
@@ -58,6 +58,6 @@ rp = np.array([fitq(y) for y in M])
 out += ["\n## D. Fit to measured skin (NIST test half, 50 subjects, eumelanin ratio 0.9, oxygenation free in [0, 1])\n",
         "| model | per-subject RMS median / p90 / max |\n|---|---|",
         f"| arXiv:2201.10695 model (through the refitted closed form C) | {np.median(rp):.4f} / {np.percentile(rp, 90):.4f} / {rp.max():.4f} |",
-        "| shipped model (from `calibrate_nist.md`) | 0.0250 / 0.0296 / 0.0323 |"]
+        "| shipped model v3 (from `calibrate_nist.md`) | 0.0123 / 0.0186 / 0.0232 |", "| shipped model v2 (homogeneous blood) | 0.0250 / 0.0296 / 0.0323 |"]
 (o.HERE / "reports" / "validate_paper.md").write_text("\n".join(out) + "\n")
 print("\n".join(out))
