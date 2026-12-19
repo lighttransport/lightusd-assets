@@ -9,8 +9,9 @@ Compares the coat factor F = skin return under a full clear coat / skin return w
     weight 1 (white tint) and 0.
 A factor is compared rather than the skin return itself, so the skin model's own angular error
 (validate_response.md) cancels and only the coat approximation is measured.
-usage: coat_reference.py <LightRT dir> [photons, default 20000]. Writes reports/coat_reference.md and
-data/coat_reference.npz (gitignored, small)."""
+usage: coat_reference.py <LightRT dir> [photons, default 100000]. Writes reports/coat_reference.md and
+data/coat_reference.npz (gitignored, small). The generated tables replace everything before a
+`Findings` heading; hand-written findings after that heading are kept."""
 import json, pathlib, subprocess, sys, tempfile
 import numpy as np
 from scipy.stats import qmc
@@ -20,7 +21,7 @@ sys.path.insert(0, str(HERE / "scripts"))
 import skin_optics as o
 
 lightrt = pathlib.Path(sys.argv[1]).resolve()
-photons = int(sys.argv[2]) if len(sys.argv) > 2 else 20000
+photons = int(sys.argv[2]) if len(sys.argv) > 2 else 100000
 inc = str(lightrt / "examples" / "mtlxrender")
 work = pathlib.Path(tempfile.mkdtemp(prefix="coatref"))
 mc, lb = work / "skin_coat", work / "lb_coat_dump"
@@ -68,8 +69,8 @@ def factor(num, num_sq, den, den_sq):
 F_phys, se_phys = factor(phys[:, 0], phys[:, 1], b_mc, b_sq)
 F_match, se_match = factor(matched[:, 0], matched[:, 1], b_mc, b_sq)
 F_lb = np.where(lbo[:, 0] > 0, lbo[:, 1] / np.where(lbo[:, 0] > 0, lbo[:, 0], 1), np.nan)
-np.savez(HERE / "data" / "coat_reference.npz", rows=R, skins=np.array(skins), bare=b_mc, phys=phys, matched=matched,
-         lb=lbo, photons=photons)
+np.savez(HERE / "data" / "coat_reference.npz", rows=R, skins=np.array(skins), bare=b_mc, bare_sq=b_sq,
+         phys=phys, matched=matched, lb=lbo, photons=photons)
 
 def band(mask):
     out = []
@@ -77,8 +78,14 @@ def band(mask):
         ok = mask & np.isfinite(F) & np.isfinite(F_lb)
         d = F_lb[ok] - F[ok]
         out.append(f"{np.sqrt(np.mean(d ** 2)):.3f} / {np.mean(d):+.3f} (MC se {np.median(se[ok]):.3f})")
-    ok = mask & np.isfinite(F_phys)
-    return out, np.mean(F_phys[ok]), np.mean(F_lb[mask & np.isfinite(F_lb)])
+    # Energy-weighted statistics: each case weighted by its uncoated return, so very dark
+    # cases (whose ratios are noisy) do not dominate the aggregate.
+    ok = mask & np.isfinite(F_phys) & np.isfinite(F_lb)
+    w = b_mc[ok] / np.sum(b_mc[ok])
+    d = F_lb[ok] - F_phys[ok]
+    weighted = f"{np.sqrt(np.sum(w * d ** 2)):.3f} / {np.sum(w * d):+.3f}"
+    okp = mask & np.isfinite(F_phys)
+    return [out[0], weighted, out[1]], np.mean(F_phys[okp]), np.mean(F_lb[mask & np.isfinite(F_lb)])
 
 mu = R[:, 3]
 lines = ["# Coat factor against a coated skin reference\n",
@@ -89,20 +96,28 @@ lines = ["# Coat factor against a coated skin reference\n",
          "same side). MC: `mc/skin_coat.c` (air | coat | skin, GGX Smith walks at both rough interfaces); "
          "LightBSDF: `mc/lb_coat_dump.c` (coat weight 1, white tint). The skin model's own angular error "
          "cancels in the ratio.\n",
-         "| view cosine | mean F, MC physical | mean F, LightBSDF | LightBSDF - physical: RMS / mean | LightBSDF - matched ior: RMS / mean |",
-         "|---|---|---|---|---|"]
+         "| view cosine | mean F, MC physical | mean F, LightBSDF | LightBSDF - physical: RMS / mean | bare-weighted RMS / mean | LightBSDF - matched ior: RMS / mean |",
+         "|---|---|---|---|---|---|"]
 for m in MUS:
-    (p, q), fp, fl = band(np.isclose(mu, m))
-    lines.append(f"| {m:.6g} | {fp:.3f} | {fl:.3f} | {p} | {q} |")
+    (p, wp, q), fp, fl = band(np.isclose(mu, m))
+    lines.append(f"| {m:.6g} | {fp:.3f} | {fl:.3f} | {p} | {wp} | {q} |")
 for name, mask in [("on the strip [1/16384, 1/32]", (mu >= 1 / 16384 - 1e-12) & (mu <= 1 / 32 + 1e-12)),
                    ("above the strip", mu > 1 / 32 + 1e-12)]:
-    (p, q), fp, fl = band(mask)
-    lines.append(f"| **{name}** | {fp:.3f} | {fl:.3f} | {p} | {q} |")
+    (p, wp, q), fp, fl = band(mask)
+    lines.append(f"| **{name}** | {fp:.3f} | {fl:.3f} | {p} | {wp} | {q} |")
 lines += ["", "By coat roughness and ior (all view cosines):", "",
-          "| coat roughness | coat ior | LightBSDF - physical: RMS / mean | LightBSDF - matched: RMS / mean |", "|---|---|---|---|"]
+          "| coat roughness | coat ior | LightBSDF - physical: RMS / mean | bare-weighted RMS / mean | LightBSDF - matched: RMS / mean |",
+          "|---|---|---|---|---|"]
 for rc in COAT_R:
     for nc in COAT_N:
-        (p, q), _, _ = band(np.isclose(R[:, 4], rc) & np.isclose(R[:, 5], nc))
-        lines.append(f"| {rc} | {nc} | {p} | {q} |")
-(HERE / "reports" / "coat_reference.md").write_text("\n".join(lines) + "\n")
-print("\n".join(lines))
+        (p, wp, q), _, _ = band(np.isclose(R[:, 4], rc) & np.isclose(R[:, 5], nc))
+        lines.append(f"| {rc} | {nc} | {p} | {wp} | {q} |")
+report = HERE / "reports" / "coat_reference.md"
+text = "\n".join(lines) + "\n"
+if report.exists():
+    old = report.read_text()
+    marker = "\nFindings"
+    if marker in old:
+        text += "\n" + old[old.index(marker):].lstrip("\n")
+report.write_text(text)
+print(text)

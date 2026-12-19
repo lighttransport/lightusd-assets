@@ -45,7 +45,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | historical exit radius fit | `.venv/bin/python scripts/fit_radius.py` | `model/skin_radius.json`, `reports/fit_radius.md` |
 | skin diffusion across a shadow edge (`mtlxrender --spectral --sss-walk`) | `.venv/bin/python scripts/render_diffusion.py <lightrt>/examples/mtlxrender 256` | `reports/render_diffusion.md` |
 | angular response with vessel packaging | `.venv/bin/python -I scripts/angular_v3.py` | `reports/angular_v3.md` |
-| coat factor under a full clear coat against a coated MC (air, coat, skin; GGX walks at both interfaces) | `.venv/bin/python -I scripts/coat_reference.py <lightrt> 20000` (builds `mc/skin_coat.c` and `mc/lb_coat_dump.c`; about 4 min on 16 threads) | `reports/coat_reference.md` |
+| coat factor under a full clear coat against a coated MC (air, coat, skin; GGX walks at both interfaces) | `.venv/bin/python -I scripts/coat_reference.py <lightrt> 100000` (builds `mc/skin_coat.c` and `mc/lb_coat_dump.c`; about 20 min on 16 threads; default 100000) | `reports/coat_reference.md` |
 
 Version 1 (u form, uncalibrated optics, `data/mc_sweep.npz`) failed against the NIST set: median per-subject
 RMS 0.055, 0.07-0.09 too dark at 680-780 nm (`reports/validate_nist.md`; `validate_paper.md` also refers to
