@@ -34,6 +34,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | the model of Aliaga, Hery, Xia, arXiv:2201.10695, reconstructed with decadic extinction (flatland walk, its optics incl. bilirubin and beta-carotene, its ranges) | `cc -O2 -fopenmp mc/skin_mc2d.c -o mc/skin_mc2d -lm && .venv/bin/python scripts/sweep_paper.py --faithful && .venv/bin/python scripts/validate_paper.py` | `reports/validate_mc_flat.md` |
 | the paper's optics in Python against the Lean definitions (`MtlxSpec.SkinAliaga2022`) | `.venv/bin/python scripts/check_lean_paper.py <conformance>/verif/lean` | prints the largest relative difference |
 | LightRT `skin.h` against the Lean closed form and a double reference | `.venv/bin/python scripts/check_lean_skin.py <lightrt>/examples/mtlxrender <conformance>/verif/lean` | prints max differences |
+| LightRT's compiled anchoring, strip pass, coat pass and interface F0 against the Lean binary32 evaluators (`LightBsdfSkinCompiled`) | `python3 -I scripts/check_lean_compiled.py <lightrt>/examples/mtlxrender <conformance>/verif/lean [n] [seed]` | requires bit-identical rows; prints max differences from the exact models and the proved bounds |
 | the Lean monotonicity hypotheses on the shipped tables | `.venv/bin/python scripts/check_hypotheses.py <lightrt>/examples/mtlxrender` | prints the ratios |
 | the MC against adding-doubling (iadpython) | `.venv/bin/python scripts/check_mc_reference.py` | `reports/mc_reference.md` |
 | colour error on the NIST test half (D65, D50, A, F2, F11) | `.venv/bin/python scripts/colour_nist.py <lightrt>/examples/mtlxrender` | `reports/colour_nist.md` |
@@ -53,7 +54,8 @@ version 1). Version 2 replaces u by the diffusion variable v and calibrates kb a
 subjects; on the other 50 the median per-subject RMS is 0.025 (max 0.032) and the red is predicted from a
 400-650 nm fit with median RMS 0.024 (`reports/calibrate_nist.md`). The remaining error is structured
 (0.065 too dark at 420 nm) and also present in the MC itself. A three- or four-layer structure does not remove
-it (`reports/structure_probe.md`); blood confined in vessels does (`reports/packaging_probe.md`). Calibration v3
+it (`reports/structure_probe.md`; a subcutaneous fat layer on the packaged model, 20 subjects in
+`reports/structure_probe_packaged20.md`: median RMS 0.0175 vs 0.0167, rejected); blood confined in vessels does (`reports/packaging_probe.md`). Calibration v3
 adds packaging with a 15 um vessel diameter: held-out median RMS 0.012, max 0.023, 420 nm error -0.007.
 
 NIST data: P. Y. Barnes, D. Allen, B. K. Tsai, "Reference data set of human skin reflectance", J. Res. NIST
