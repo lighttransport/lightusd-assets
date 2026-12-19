@@ -58,7 +58,11 @@ def through(mu, rough, spec=1., *, narrow=True, strip=True):
     if not (strip and narrow):
         return base
     extra = (1-spec/36)*4*a/(1+4*a)
-    return np.where(mu >= 1/16384, np.maximum(base,np.minimum(2-64*mu,extra)),base)
+    # alpha < 5/64: max of the narrow guard pass and the certified extension
+    # strip on [1/16384, 11/128]. Larger alpha: old strip/taper up to 1/32, then base.
+    ext = (a < 5/64) & (mu >= 1/16384) & (mu <= 11/128)
+    old = np.where(mu >= 1/16384, np.maximum(base,np.minimum(2-64*mu,extra)),base)
+    return np.where(ext, np.maximum(base, extra), old)
 
 
 def normal_gain():
