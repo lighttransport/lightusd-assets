@@ -11,6 +11,7 @@ counterpart of `../skin`. Lengths are in fiber radii, as Chiang's `sigma_a`.
 | sweep | `.venv/bin/python scripts/sweep.py` (768 cases x 2e5 photons, a few minutes on 16 threads) | `data/mc_sweep.npz` |
 | fit | `.venv/bin/python scripts/fit_model.py` | `model/hair_coeffs.json`, `reports/fit.md` |
 | measured hair (CAVE) | `sh scripts/fetch_cave.sh && .venv/bin/python scripts/validate_cave.py` (needs pillow) | `reports/validate_cave.md`, `model/cave_fit.json` |
+| tress render (LightRT mtlxrender) | `.venv/bin/python scripts/render_tress.py <mtlxrender> <work dir>` (scene: `scripts/make_tress.py`) | `reports/render_tress.md` |
 | LightRT table | `.venv/bin/python scripts/gen_hair_header.py <lightrt>` (colorimetry from `../skin/scripts/skin_colour.py`) | `<lightrt>/common/light_hair_tables.inc` |
 
 Model: pigments `sigma_a(nm) = c_eu E(nm) + c_ph P(nm) + dye(nm)` (E, P power laws normalised to d'Eon et
