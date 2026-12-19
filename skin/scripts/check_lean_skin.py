@@ -5,7 +5,7 @@ usage: check_lean_skin.py <lightrt>/examples/mtlxrender <conformance>/verif/lean
 (b) whole pipeline: skin.h (float, powf, sqrtf, table interpolation) vs the same formulas in double
 (c) the errors of skin.h's tau (relative) and v (absolute) against the double reference: the e and dv that Lean
     `skin_input_error` turns into an albedo bound
-Prints the largest absolute differences; exits non-zero above 1e-5 (a) or 1e-4 (b)."""
+Prints the largest absolute differences; exits non-zero above 74 * 2^-24 (a) or 1e-4 (b)."""
 import pathlib, re, subprocess, sys, tempfile
 from fractions import Fraction as F
 import numpy as np
@@ -18,17 +18,21 @@ arr = lambda name: np.array([float(v.rstrip("f")) for v in re.search(name + r"\[
 HBO2, HB, C = arr("LBS_SKIN_HBO2"), arr("LBS_SKIN_HB"), arr("LBS_SKIN_COEF")
 
 # (a) Lean, exact
-src = ["import MtlxSpec.Extension.LightBsdfSkin", "open MtlxSpec.LightBsdfSkin",
-       "def toF (q : ℚ) : Float := Float.ofInt q.num / Float.ofNat q.den"]
+src = ["import MtlxSpec.Extension.LightBsdfSkin", "open MtlxSpec.LightBsdfSkin"]
 L = lambda x: f"(({F(x).numerator}:ℚ)/{F(x).denominator})"
-src += [f"#eval toF (albedo fittedCoef {L(r[6])} {L(r[7])})" for r in rows]
-with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as f: f.write("\n".join(src) + "\n")
-out = subprocess.run(["lake", "env", "lean", f.name], cwd=lean, capture_output=True, text=True, check=True).stdout.split()
-ea = max(abs(float(o) - r[8]) for o, r in zip(out, rows))
+src += [f"#eval albedo fittedCoef {L(r[6])} {L(r[7])}" for r in rows]
+with tempfile.NamedTemporaryFile("w", suffix=".lean") as f:
+    f.write("\n".join(src) + "\n")
+    f.flush()
+    out = subprocess.run(["lake", "env", "lean", f.name], cwd=lean, capture_output=True, text=True, check=True).stdout.replace("/\n", "/").splitlines()
+if len(out) != len(rows) or len(rows) != n:
+    raise ValueError("C and Lean must return one result per input")
+# Subtract as rationals before conversion. Lean's Float printer rounds to six decimals.
+ea = float(max(abs(F(o.replace(" ", "")) - F(r[8])) for o, r in zip(out, rows)))
 
 # (b) double reference of the whole pipeline
 def ref(fm, eu, de, fb, s, nm):
-    t = min(max((nm - 380) * 0.2, 0), 79.999); i = int(t); fr = t - i
+    d = min(max(nm - 380, 0), 400); i = min(int(d / 5), 79); fr = (d - 5 * i) / 5
     blood = s * (HBO2[i] * (1 - fr) + HBO2[i + 1] * fr) + (1 - s) * (HB[i] * (1 - fr) + HB[i + 1] * fr)
     base = 7.84e8 * nm ** -3.255; eum = 6.6e11 * nm ** -3.33; pheo = 6.6e11 / 3 * 500 ** -3.33 * (nm / 500) ** -2.5
     mua_e = fm * (eu * eum + (1 - eu) * pheo) + (1 - fm) * base
@@ -43,4 +47,4 @@ eb = max(abs(q[0] - r[8]) for q, r in zip(R, rows))
 et = max(abs(r[6] / q[1] - 1) for q, r in zip(R, rows) if q[1] > 0); ev = max(abs(r[7] - q[2]) for q, r in zip(R, rows))
 print(f"inputs: tau relative error max {et:.2e}, v absolute error max {ev:.2e}")
 print(f"{len(rows)} samples: closed form float vs Lean exact max |d| {ea:.2e}; whole pipeline float vs double max |d| {eb:.2e}")
-sys.exit(0 if ea < 1e-5 and eb < 1e-4 else 1)
+sys.exit(0 if ea <= 74 * 2**-24 and eb < 1e-4 else 1)
