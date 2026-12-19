@@ -14,6 +14,9 @@ counterpart of `../skin`. Lengths are in fiber radii, as Chiang's `sigma_a`.
 | tress render (LightRT mtlxrender) | `.venv/bin/python scripts/render_tress.py <mtlxrender> <work dir>` (scene: `scripts/make_tress.py`) | `reports/render_tress.md` |
 | cuticle tilt (MC facets vs Chiang's shifts) | `.venv/bin/python scripts/check_cuticle.py` (fiber_mc's 4th argument: tilt in degrees) | `reports/cuticle_tilt.md` |
 | elliptical fibers vs round | `.venv/bin/python scripts/check_ellipse.py` (fiber_mc's 5th argument: aspect) | `reports/ellipse.md` |
+| eccentricity correction (`aspect` input: raised internal Fresnel) | `.venv/bin/python scripts/fit_ellipse.py` (then `gen_hair_header.py`) | `model/ellipse_coeffs.json`, `reports/fit_ellipse.md` |
+| facet-calibrated cuticle shifts (`facet_shifts` input) | written by `check_cuticle.py` (then `gen_hair_header.py`) | `model/tilt_coeffs.json` |
+| tube tress under D65, A, F11 | `.venv/bin/python scripts/render_tress.py <mtlxrender> <work dir> --tubes` (`mtlxrender --hair-tubes 0.00125`) | `reports/render_tress_tubes.md` |
 | rendered swatch curve (tubes) | `.venv/bin/python scripts/render_curve.py <mtlxrender> <work dir>` (then `validate_cave.py` uses it) | `model/tress_curve.json` |
 | LightRT table | `.venv/bin/python scripts/gen_hair_header.py <lightrt>` (colorimetry from `../skin/scripts/skin_colour.py`) | `<lightrt>/common/light_hair_tables.inc` |
 
