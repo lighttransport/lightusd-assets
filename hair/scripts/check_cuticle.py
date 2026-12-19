@@ -32,6 +32,13 @@ for a in (2.0, 3.0, 5.0):
         out.append(f"| {a:g} | {sa:g} | {th:g} | {r[0]:.2f} | {r[1]:.2f} | {r[2]:.2f} | "
                    + ", ".join(f"{v:+.4f}" for v in de) + " |")
 R = np.array(ratios)
+# facet-calibrated shift factors: k_R constant, k_TT and k_TRT = k0 + k1 (1 / cos theta - 1)
+Gc = np.array([1 / np.cos(np.radians(th)) - 1 for a in (2.0, 3.0, 5.0) for sa, th in cases])
+A = np.stack([np.ones_like(Gc), Gc], 1)
+ktt = np.linalg.lstsq(A, R[:, 1], rcond=None)[0]; ktrt = np.linalg.lstsq(A, R[:, 2], rcond=None)[0]; kr = float(R[:, 0].mean())
+import json
+(HERE / "model" / "tilt_coeffs.json").write_text(json.dumps(dict(kR=kr, kTT=list(ktt), kTRT=list(ktrt)), indent=1))
+fitres = np.abs(np.stack([R[:, 0] - kr, R[:, 1] - A @ ktt, R[:, 2] - A @ ktrt], 1)).max(0)
 out += ["", f"Mean ratio over all cases: R {R[:, 0].mean():.2f}, TT {R[:, 1].mean():.2f}, TRT {R[:, 2].mean():.2f} "
         f"(range R {R[:, 0].min():.2f}-{R[:, 0].max():.2f}, TT {R[:, 1].min():.2f}-{R[:, 1].max():.2f}, "
         f"TRT {R[:, 2].min():.2f}-{R[:, 2].max():.2f}).", "",
@@ -40,7 +47,8 @@ out += ["", f"Mean ratio over all cases: R {R[:, 0].mean():.2f}, TT {R[:, 1].mea
         "alpha near normal inclination and twice alpha at 50 degrees. R moves about 0.6 times 2 alpha: 2 alpha is "
         "the shift at normal incidence on the facet (h = 0), and it shrinks toward grazing offsets, where "
         "Fresnel puts most of R's energy. LightHairBSDF keeps chiang_hair_bsdf's shifts (the node's normative "
-        "behaviour), so its highlight positions differ from this facet model by these factors. The tilt also "
+        "behaviour) by default, so its highlight positions differ from this facet model by these factors; with "
+        "facet_shifts on it uses the calibrated factors above. The tilt also "
         "moves energy: up to +0.034 into R at 50 degrees inclination for alpha 5, which the energy fit (made "
         "without tilt) does not include."]
 (HERE / "reports" / "cuticle_tilt.md").write_text("\n".join(out) + "\n")
