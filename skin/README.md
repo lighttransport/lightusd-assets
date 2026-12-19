@@ -6,7 +6,7 @@ Biophysical skin model for the spectral LightBSDF subsurface lobe (EXT-004). Epi
 | step | command |
 |---|---|
 | build MC, env | `cc -O2 -fopenmp mc/skin_mc.c -o mc/skin_mc -lm`; `uv venv .venv && uv pip install --python .venv/bin/python numpy scipy` |
-| data | `data/hemoglobin_summary.html` is S. Prahl's table, https://omlc.org/spectra/hemoglobin/summary.html (Gratzer, Kollias); re-fetch with curl |
+| data | `data/hemoglobin_summary.html` is S. Prahl's table, https://omlc.org/spectra/hemoglobin/summary.html (Gratzer, Kollias); not committed: fetch with `scripts/fetch_hemoglobin.sh` before running the scripts |
 | sweep (version 2) | `.venv/bin/python scripts/sweep_calib.py` (640 points x 21 wavelengths over the skin parameters and the optics knobs kb, ad; about 35 min on 16 threads) |
 | fit | `.venv/bin/python scripts/fit_model.py` -> `model/skin_coeffs.json`, `reports/fit.md` |
 | calibrate on NIST | `scripts/fetch_nist.sh && .venv/bin/python scripts/calibrate_nist.py --vd 15 --ad-max 200` -> `model/skin_calibration.json`, `reports/calibrate_nist.md` (`--no-write` to only score a vessel diameter, `--seed N` for another split) |
