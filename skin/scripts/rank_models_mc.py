@@ -4,7 +4,7 @@ closed form in between: each model's own Monte Carlo is fitted directly to NIST 
 numbers, finite-difference least squares), melanin, epidermis thickness, blood and oxygenation free.
   paper: flatland walk (mc/skin_mc2d), its optics (layers_paper2, g(lambda)), measured = F0 + (1 - F0) A
   ours:  3D two-layer MC (mc/skin_mcn) at the calibrated optics with packaging, measured = F0 + c R_lambert
-usage: rank_models_mc.py [subjects] [packets]. Writes reports/rank_models_mc.md."""
+usage: rank_models_mc.py [subjects] [packets]. Writes reports/rank_models_mc_decadic.md."""
 import csv, json, pathlib, subprocess, sys, time
 import numpy as np
 from scipy.optimize import least_squares
@@ -32,14 +32,14 @@ def ours(q):
     R = run("skin_mcn", [f"2 {me[i]:.6g} {se[i]:.6g} 0.8 1.40 {de * 1e-4:.6g} {md[i]:.6g} {sd[i]:.6g} 0.8 1.38 0" for i in range(len(WL))], 1)
     return F0 + cal["C"] * R
 
-MODELS = {"arXiv:2201.10695": (paper, np.array([0.001, 10.0, 0.001, 0.0]), np.array([1.0, 250.0, 1.0, 1.0])),
+MODELS = {"arXiv:2201.10695": (paper, np.array([0.001, 10.0, 0.001, 0.0]), np.array([1.0, 250.0, 1.0, 0.999])),
           "ours (v3)": (ours, np.array([0.002, 10.0, 0.002, 0.5]), np.array([0.40, 150.0, 0.08, 1.0]))}
 def fit(f, lo, hi, y):
     zq = lambda z: lo + (hi - lo) / (1 + np.exp(-z))
     r = least_squares(lambda z: f(zq(z)) - y, np.array([-2.5, 0.0, -2.0, 0.5]), diff_step=0.05, max_nfev=25)
     return zq(r.x), r.fun
 ids = cal["test"][:NS]; out = [f"# Direct MC fits to measured skin: arXiv:2201.10695 against the shipped model ({NS} NIST test subjects, {PH} packets)\n",
-       "Each model's own Monte Carlo (no closed form) is fitted per subject; RMS over 21 wavelengths, 380-780 nm.\n",
+       "Minor pigment extinction uses ln(10). Each model's own Monte Carlo (no closed form) is fitted per subject; RMS over 21 wavelengths, 380-780 nm.\n",
        "| subject | " + " | ".join(f"{k} RMS" for k in MODELS) + " | " + " | ".join(f"{k} err 420" for k in MODELS) + " |", "|---|" + "---|" * 2 * len(MODELS)]
 agg = {k: [] for k in MODELS}; t0 = time.time()
 for k in ids:
@@ -51,4 +51,4 @@ for name, E in agg.items():
     E = np.array(E); rms = np.sqrt((E ** 2).mean(1))
     out.append(f"\n{name}: per-subject RMS median {np.median(rms):.4f}, max {rms.max():.4f}; mean error (nm: err) "
                + ", ".join(f"{int(w)}: {e:+.3f}" for w, e in zip(WL[::2], E.mean(0)[::2])))
-(o.HERE / "reports" / "rank_models_mc.md").write_text("\n".join(out) + "\n"); print("\n".join(out[-2:]))
+(o.HERE / "reports" / "rank_models_mc_decadic.md").write_text("\n".join(out) + "\n"); print("\n".join(out[-2:]))

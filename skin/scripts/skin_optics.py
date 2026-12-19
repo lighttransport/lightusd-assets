@@ -116,13 +116,15 @@ def paper_chrom(nm, p, w, tab):
     return p * eps / w
 
 
-def layers_paper2(nm, fm, eu, fb, sat):
-    """arXiv:2201.10695 Sec. 3.1.2 exactly, with phi_m = eu (eumelanin share) and phi_h = 1 - sat (deoxy share):
+def layers_paper2(nm, fm, eu, fb, sat, *, legacy=False):
+    """arXiv:2201.10695 Sec. 3.1.2, with phi_m = eu (eumelanin share) and phi_h = 1 - sat (deoxy share):
     mu_ae = Vm (phi_m mu_eu + (1-phi_m) mu_ph) + (1-Vm)(mu_bc,e + mu_base)
     mu_ad = Vb (phi_h mu_hb + (1-phi_h) mu_hbo2 + mu_bil + mu_bc,d) + (1-Vb) mu_base
-    Haemoglobin with the 2.303 of Table 2; bilirubin and beta-carotene with Eq. 1 as printed."""
+    Haemoglobin with the 2.303 of Table 2; bilirubin and beta-carotene with ln(10) for decadic extinction (legacy=True reproduces Eq. 1 as printed)."""
     bc_e = paper_chrom(nm, 2.1e-4, 536.8726, _BC); bc_d = paper_chrom(nm, 7e-5, 536.8726, _BC)
     bil = paper_chrom(nm, 0.05, 584.66, _BIL)
+    if not legacy:
+        bc_e, bc_d, bil = (v * np.log(10.0) for v in (bc_e, bc_d, bil))
     mel = eu * eumel_mua(nm) + (1.0 - eu) * paper_pheo_mua(nm)
     mua_e = fm * mel + (1.0 - fm) * (bc_e + base_mua(nm))
     mua_d = fb * (blood_mua(nm, sat) + bil + bc_d) + (1.0 - fb) * base_mua(nm)

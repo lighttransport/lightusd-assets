@@ -16,9 +16,9 @@ rng = np.random.default_rng(1)
 for _ in range(24):
     nm = float(rng.choice(o.WL)); fm, eu, fb, sat = rng.uniform(0.001, 1, 4)
     me, se, md, sd = o.layers_paper2(np.array([nm]), fm, eu, fb, sat)
-    c = {k: q(v) for k, v in dict(eu=o.eumel_mua(nm), ph=o.paper_pheo_mua(nm), bce=o.paper_chrom(nm, 2.1e-4, 536.8726, o._BC),
+    c = {k: q(v) for k, v in dict(eu=o.eumel_mua(nm), ph=o.paper_pheo_mua(nm), bce=np.log(10.0)*o.paper_chrom(nm, 2.1e-4, 536.8726, o._BC),
          base=o.base_mua(nm), hb=o.blood_mua(nm, 0.0), hbo2=o.blood_mua(nm, 1.0),
-         bil=o.paper_chrom(nm, 0.05, 584.66, o._BIL), bcd=o.paper_chrom(nm, 7e-5, 536.8726, o._BC)).items()}
+         bil=np.log(10.0)*o.paper_chrom(nm, 0.05, 584.66, o._BIL), bcd=np.log(10.0)*o.paper_chrom(nm, 7e-5, 536.8726, o._BC)).items()}
     src += [f"#eval muaEpi {L(q(fm))} {L(q(eu))} {L(c['eu'])} {L(c['ph'])} {L(c['bce'])} {L(c['base'])}",
             f"#eval muaDerm {L(q(fb))} {L(q(1 - sat))} {L(c['hb'])} {L(c['hbo2'])} {L(c['bil'])} {L(c['bcd'])} {L(c['base'])}",
             f"#eval musp (364/10) (48/100) (rayleigh {L(q(nm))}) {L(q((nm / 500) ** -0.22))}",

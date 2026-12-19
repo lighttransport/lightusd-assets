@@ -6,7 +6,7 @@
  *  - at the outer surface the packet leaves with the Fresnel transmittance 1.4 -> 1 and is otherwise
  *    reflected back (the paper does not state the exit rule; this is our reading).
  * stdin : mua_e musp_e mua_d musp_d d_e g_e g_d   (cm^-1 x4, cm, anisotropies), one case per line
- * argv  : packets [seed] [threads];   stdout: A A 0   (diffuse albedo, twice for the 3-column format)
+ * argv  : packets [seed] [threads];   stdout: A (internal diffuse albedo only)
  * Build: cc -O2 -fopenmp skin_mc2d.c -o skin_mc2d -lm   (-DNO_EXIT_FRESNEL: leave on first arrival)
  */
 #include <math.h>
@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
             #pragma omp for schedule(static)
             for (long k = 0; k < n; ++k) A += walk(&t, &r);
         }
-        printf("%.6f %.6f 0\n", A / n, A / n); fflush(stdout); ++ci;
+        printf("%.9g\n", A / n); fflush(stdout); ++ci;
     }
     return 0;
 }

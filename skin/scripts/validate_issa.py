@@ -4,24 +4,32 @@ International Skin Spectra Archive (scripts/fetch_issa.sh), which covers other b
 Nothing is refitted globally: per record the four skin parameters are fitted as in calibrate_nist.py, on
 the record's own wavelengths within 380-740 nm. Records are sampled: up to N per (body site, group).
 usage: validate_issa.py [N per cell, default 12]"""
-import collections, json, pathlib, sys
+import argparse, collections, json, pathlib, sys
 import numpy as np, openpyxl
 from scipy.optimize import least_squares
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import skin_model as m, skin_optics as o
 
-NPC = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+ap = argparse.ArgumentParser()
+ap.add_argument("count", nargs="?", type=int, default=12)
+ap.add_argument("--compare-pheo", action="store_true", help="compare both laws on NIST test and ISSA")
+args = ap.parse_args()
+NPC = args.count
 cal = json.loads((o.HERE / "model" / "skin_calibration.json").read_text())
 kb, ad, vd, EU, F0, C = cal["kb"], cal["ad"], cal["vd"], cal["eumelanin_share"], cal["F0"], cal["C"]
 x = np.array(json.loads((o.HERE / "model" / "skin_coeffs.json").read_text())["values"])
 LO = np.array([0.002, 10.0, 0.002, 0.5]); HI = np.array([0.40, 150.0, 0.08, 1.0])
-def model(q, w): return F0 + C * m.rho(x, w, q[0], EU, q[1] * 1e-4, q[2], q[3], kb, ad, vd)
-def fit(w, y):
+def model(q, w, paper=False):
+    me, _, md, sd = o.layers_cal(w, q[0], EU, q[2], q[3], kb, ad, vd)
+    if paper:
+        me += q[0] * (1 - EU) * (o.paper_pheo_mua(w) - o.pheomel_mua(w))
+    return F0 + C * m.rho_opt(x, q[1] * 1e-4, me, md, sd)
+def fit(w, y, paper=False):
     best = None
     for st in ([0.02, 50, 0.01, 0.8], [0.15, 90, 0.02, 0.7], [0.005, 30, 0.04, 0.95]):
-        r = least_squares(lambda q: model(q, w) - y, st, bounds=(LO, HI), x_scale=[0.05, 40, 0.02, 0.2])
+        r = least_squares(lambda q: model(q, w, paper) - y, st, bounds=(LO, HI), x_scale=[0.05, 40, 0.02, 0.2])
         if best is None or r.cost < best.cost: best = r
-    return best.x, float(np.sqrt(2 * best.cost / len(w))), model(best.x, w) - y
+    return best.x, float(np.sqrt(2 * best.cost / len(w))), model(best.x, w, paper) - y
 
 wb = openpyxl.load_workbook(o.HERE / "data" / "issa" / "issa.xlsx", read_only=True)
 codes = {"site": {}, "group": {}, "origin": {}}
@@ -42,6 +50,7 @@ for r in rows:
 rng = np.random.default_rng(0)
 WL = np.array(WLS, float)
 res = []
+paired = []
 for key in sorted(cells, key=str):
     recs = cells[key]; pick = rng.choice(len(recs), min(NPC, len(recs)), replace=False)
     for i in pick:
@@ -51,9 +60,37 @@ for key in sorted(cells, key=str):
         y = vals[mk] / 100.0
         if not (0.01 < y.mean() < 0.9): continue
         q, rms, e = fit(WL[mk], y)
+        if args.compare_pheo:
+            paired.append((rms, fit(WL[mk], y, True)[1]))
         res.append(dict(site=key[0], group=key[1], rec=rec, rms=rms, spin=spin, origin=origin, instr=instr, w1=w1,
                         bound=bool(np.any(np.isclose(q, LO, rtol=1e-3) | np.isclose(q, HI, rtol=1e-3))),
                         err=dict(zip(WL[mk].tolist(), e.tolist()))))
+if args.compare_pheo:
+    import csv
+    with open(o.HERE / "data/nist/skinrefl_v3.csv", encoding="latin-1") as src:
+        rows = list(csv.reader(src))
+    h = next(i for i, r in enumerate(rows) if r and r[0] == "Wavelength (nm)")
+    body = np.array([[float(v) for v in r[:401]] for r in rows[h+1:] if r and r[0].replace(".", "").isdigit()])
+    w = np.arange(380., 781., 5.)
+    nist = []
+    for k in cal["test"]:
+        y = np.interp(w, body[:, 0], body[:, 4 + 4*k])
+        nist.append((fit(w, y)[1], fit(w, y, True)[1]))
+    lines = ["# Pheomelanin sensitivity", "",
+             f"Fixed calibration v3 and eumelanin share {EU}. Each law fits the same four local parameters independently.",
+             f"NIST test at 380–780 nm every 5 nm. ISSA at 380–740 nm, up to {NPC} records per cell, seed 0.",
+             "The paper variant replaces only pheomelanin with 2.9e15 λ^-4.75. Lower RMS is better.", "",
+             "| Dataset | n | production median / p90 | paper median / p90 | paper wins |",
+             "|---|---:|---:|---:|---:|"]
+    for name, pairs in [("NIST", nist), ("ISSA", paired)]:
+        a, b = np.array(pairs).T
+        lines.append(f"| {name} | {len(a)} | {np.median(a):.6f} / {np.percentile(a,90):.6f} | "
+                     f"{np.median(b):.6f} / {np.percentile(b,90):.6f} | {sum(b<a)} |")
+    report = "\n".join(lines) + "\n"
+    (o.HERE / "reports/compare_pheo.md").write_text(report)
+    print(report)
+    sys.exit(0)
+
 def summ(rs):
     v = np.array([r["rms"] for r in rs]); return len(v), np.median(v), np.percentile(v, 90), v.max()
 out = ["# Skin model v3 against the International Skin Spectra Archive (ISSA)\n",

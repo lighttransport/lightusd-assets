@@ -31,7 +31,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 |---|---|---|
 | measured skin: NIST reference set (100 subjects, forearm, 8/h) | `scripts/fetch_nist.sh && .venv/bin/python scripts/validate_nist.py` | `reports/validate_nist.md` |
 | ISSA (second validation) | `sh scripts/fetch_issa.sh && .venv/bin/python scripts/validate_issa.py 12` (needs openpyxl; data not committed, no licence stated) | `reports/validate_issa.md` |
-| the model of Aliaga, Hery, Xia, arXiv:2201.10695, simulated as described (flatland walk, its optics incl. bilirubin and beta-carotene, its ranges) | `cc -O2 -fopenmp mc/skin_mc2d.c -o mc/skin_mc2d -lm && .venv/bin/python scripts/sweep_paper.py --faithful && .venv/bin/python scripts/validate_paper.py` | `reports/validate_paper.md` |
+| the model of Aliaga, Hery, Xia, arXiv:2201.10695, reconstructed with decadic extinction (flatland walk, its optics incl. bilirubin and beta-carotene, its ranges) | `cc -O2 -fopenmp mc/skin_mc2d.c -o mc/skin_mc2d -lm && .venv/bin/python scripts/sweep_paper.py --faithful && .venv/bin/python scripts/validate_paper.py` | `reports/validate_mc_flat.md` |
 | the paper's optics in Python against the Lean definitions (`MtlxSpec.SkinAliaga2022`) | `.venv/bin/python scripts/check_lean_paper.py <conformance>/verif/lean` | prints the largest relative difference |
 | LightRT `skin.h` against the Lean closed form and a double reference | `.venv/bin/python scripts/check_lean_skin.py <lightrt>/examples/mtlxrender <conformance>/verif/lean` | prints max differences |
 | the Lean monotonicity hypotheses on the shipped tables | `.venv/bin/python scripts/check_hypotheses.py <lightrt>/examples/mtlxrender` | prints the ratios |
@@ -39,7 +39,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | colour error on the NIST test half (D65, D50, A, F2, F11) | `.venv/bin/python scripts/colour_nist.py <lightrt>/examples/mtlxrender` | `reports/colour_nist.md` |
 | calibration and fit uncertainty | `calibrate_nist.py --seed 1..5 --vd 15 --ad-max 200`; `.venv/bin/python scripts/bootstrap_fit.py` | `reports/calibration_uncertainty.md`, `reports/bootstrap_fit.md` |
 | RGB -> parameters -> spectrum on the NIST test half; synthetic round trip | `.venv/bin/python scripts/validate_rgb.py <lightrt>/examples/mtlxrender ../physlight`; `LIGHTRT_MTLXRENDER=... .venv/bin/python -m pytest -q tests` | `reports/validate_rgb.md` |
-| ranking against arXiv:2201.10695 by direct MC fits (no closed form) | `.venv/bin/python scripts/rank_models_mc.py 8 4000` | `reports/rank_models_mc.md` |
+| ranking against arXiv:2201.10695 by direct MC fits (no closed form) | `.venv/bin/python scripts/rank_models_mc.py 8 4000` | `reports/rank_models_mc_decadic.md` |
 | skin structure (3 and 4 layers) and blood packaging, direct MC fits | `cc -O2 -fopenmp mc/skin_mcn.c -o mc/skin_mcn -lm && .venv/bin/python scripts/structure_probe.py 6 4000 [2L,2P packaging_probe.md]` | `reports/structure_probe.md`, `reports/packaging_probe.md` |
 | presets rendered by `mtlxrender --spectral` | `.venv/bin/python scripts/render_presets.py <lightrt>/examples/mtlxrender 1024` (needs OpenEXR in the venv) | `reports/render_presets.md` |
 | exit radius fitted to the MC (`skin.h` `lbs_skin_radius_mm`) | `.venv/bin/python scripts/fit_radius.py` | `model/skin_radius.json`, `reports/fit_radius.md` |
@@ -67,3 +67,27 @@ The MC and fit are generated; `data/mc_sweep.npz` (210 KB) is committed so the f
 Bilirubin and beta-carotene molar extinction: `data/photochemcad_119-abs.txt` (bilirubin in chloroform) and
 `data/photochemcad_041-abs.txt` (beta-carotene in hexane), PhotochemCAD 2.1a as published by S. Prahl,
 https://omlc.org/spectra/PhotochemCAD/. The tables contain small negative values (noise); they are clamped to 0.
+
+### Aliaga comparison variants
+
+Use the commands above from this directory with Python isolated mode (`python -I`).
+Recompile the flatland executable before sweeping. It emits only internal diffuse albedo.
+The saved field is `diffuse`. Normal incidence, Lambertian external incidence and exit
+radius belong to the separate 3D simulation.
+
+The [β-carotene](https://omlc.org/spectra/PhotochemCAD/html/041.html) and
+[bilirubin](https://omlc.org/spectra/PhotochemCAD/html/119.html) tables give molar
+extinction. We interpret these as [decadic absorbance](https://goldbook.iupac.org/terms/view/B00626)
+and multiply ε p/w by ln(10). The headers do not independently specify the log base.
+Hb retains the rounded 2.303. Use `sweep_paper.py --faithful --legacy` for the previous
+minor pigment treatment. The validator reads the convention from the archive and also
+accepts the old `--input data/mc_paper2.npz`. Historical reports `validate_paper.md`
+and `rank_models_mc.md` use the previous convention.
+
+For §3.2 sampling use `sweep_paper.py --paper-resolution` then
+`validate_paper.py --input data/mc_flat_full.npz`. This costs about 98 times the
+default flatland photon count. The exit Fresnel assumption remains. A custom sweep
+can use `--out` and validation can use `--report` to avoid replacing default results.
+
+Run `validate_issa.py 12 --compare-pheo` with both datasets installed to regenerate
+`reports/compare_pheo.md`. Only the pheomelanin law changes between paired fits.
