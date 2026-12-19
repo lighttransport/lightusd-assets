@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """LightRT's compiled skin profile (regression and anchoring), anchoring, strip pass, coat pass and interface F0 against the Lean binary32
-evaluators and exact models of MtlxSpec.Extension.LightBsdfSkinCompiled and LightBsdfSkinCompiledProfile.
+evaluators and exact models of MtlxSpec.Extension.LightBsdfSkinCompiled, LightBsdfSkinCompiledProfile and
+LightBsdfSkinCompiledTight.
 usage: check_lean_compiled.py <lightrt>/examples/mtlxrender <conformance>/verif/lean [n] [seed]
 Builds tests/skin_compiled_dump.c (ISO float, -ffp-contract=off), replays every row through `profile32`, `anchored32`,
 `stripPass32`, `coat32` and `skinF032`, and requires bit-identical results; then reports the largest
@@ -23,7 +24,7 @@ for r in rows:
     if k == "C": calls.append(f"pr (coat32 {' '.join(v)}) (coatC {' '.join(v)})")
     if k == "P": calls.append(f"pr (profile32 {' '.join(v)}) (profileQ {' '.join(v)})")
     if k == "F": calls.append(f"pr (skinF032 {' '.join(v)}) (skinF0 {' '.join(v)})")
-src = ["import MtlxSpec.Extension.LightBsdfSkinCompiledProfile", "set_option maxRecDepth 100000",
+src = ["import MtlxSpec.Extension.LightBsdfSkinCompiledTight", "set_option maxRecDepth 100000",
        "open MtlxSpec.LightBsdfSkinCompiled MtlxSpec.LightBsdfSkinResponse",
        'def pr (x y : ℚ) : IO Unit := IO.println s!"{x.num} {x.den} {y.num} {y.den}"']
 for i in range(0, len(calls), 16):   # small do blocks keep the elaborator within its recursion depth
@@ -35,8 +36,9 @@ with tempfile.NamedTemporaryFile("w", suffix=".lean") as f:
 out = [l.split() for l in out if l]
 if len(out) != len(rows):
     raise ValueError("C and Lean must return one result per input")
-# proved in LightBsdfSkinCompiled{,Profile}: profile32_error, anchored32_error, stripPass32_error, coat32_error, skinF032_error
-bound = {"P": F(14209, 16777216), "A": F(4986223, 17179869184), "S": F(4511, 16777216), "C": F(19538051, 68719476736), "F": F(225297, 68719476736)}
+# proved in LightBsdfSkinCompiled{,Profile,Tight}: profile32_error, anchored32_error, stripPass32_error_tight,
+# coat32_error_tight, skinF032_error
+bound = {"P": F(14209, 16777216), "A": F(4986223, 17179869184), "S": F(47107, 17179869184), "C": F(122891, 34359738368), "F": F(225297, 68719476736)}
 name = {"P": "whole profile", "A": "anchoring", "S": "strip pass", "C": "coat pass", "F": "interface F0"}
 ok = True
 for k in "PASCF":
