@@ -84,7 +84,7 @@ def dome_response(q):
     color, grey = 0., 0.
     for mu, n in zip(*np.unique(FDISC, return_counts=True)):
         color += n * sr.integrate(rho, r, weights, mu, spec=0, count=len(grid))
-        grey += n * np.mean(2*grid*np.minimum(sr.through(mu,.3,0), sr.through(grid,.3,0)))
+        grey += n * np.mean(2*grid*np.minimum(sr.through(mu,.3,0,narrow=False), sr.through(grid,.3,0,narrow=False)))
     return color / grey
 
 def predicted(rho, light, white_rgb):

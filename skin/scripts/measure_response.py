@@ -27,6 +27,10 @@ def run(name, rows, n, seed):
     assert data.shape==(len(rows),26) and np.isfinite(data).all()
     np.savez(work/(name+'.npz'),x=rows,y=data,n=n)
     print(name,len(rows),data[:,3].sum(),flush=True)
+if '--grazing' in sys.argv[2:]:
+    run('grazing',cases(2831,3,[88.3,88.6,88.9,89,89.04,89.08,89.12],
+                         [.2,.4,.55,.7]),5000,500000)
+    sys.exit(0)
 run('train',cases(173,6,[0,40,60,70,80,85,89],[0,.2,.4,.7]),5000,100000)
 run('test',cases(991,5,[0,15,30,50,65,70,75,82,85,87,89],[0,.2,.4,.55,.7]),8000,200000)
 run('bins',((0,550,.1,.9,.006,.02,.75,r,-k) for r in [0,.2,.4,.7] for k in range(1,9)),150000,300000)

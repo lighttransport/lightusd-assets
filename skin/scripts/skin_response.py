@@ -46,22 +46,23 @@ def angular(weights, mu):
     return ((1-x**2)+b*(x**2-x**4)+c*(x**4-x**10)+g*x**10) / (5/6+b/10+c*17/330+g/66)
 
 
-def through(mu, rough, spec=1.):
+def through(mu, rough, spec=1., *, narrow=True):
     """LightRT, no coat, IOR 1.4. The same cap applies to both directions."""
     a = np.maximum(1/64, rough**2)
     x = 1-mu
     t = np.maximum(a-.28, 0)
     A = 1-1.13*mu/(mu+.62)*t*t/(t+.075)
     B = .017+.044*x+.122*x*x+1.16*x**5/(1+(.74*a+7.7*a*a)/(mu+.087))
-    return np.maximum(0, 1-np.maximum(2-64*mu, B+(A-B)*spec/36))
+    guard = 9-512*mu if narrow else 2-64*mu
+    return np.maximum(0, 1-np.maximum(guard, B+(A-B)*spec/36))
 
 
-def integrate(rho, rough, weights, mu, spec=1., count=256):
+def integrate(rho, rough, weights, mu, spec=1., count=256, *, narrow=True):
     """Directional-hemispherical albedo by cosine-weighted midpoint quadrature."""
     incoming = (np.arange(count)+.5)/count
     def f(w, m):
         return (1-.97*(1-m)**6)/(1-.97/28) if w is None else angular(w, m)
     scale = through(1., rough, spec)*rho*f(weights, mu)
-    cap = np.minimum(through(mu, rough, spec)[..., None], through(incoming, rough[..., None], spec))
+    cap = np.minimum(through(mu, rough, spec, narrow=narrow)[..., None], through(incoming, rough[..., None], spec, narrow=narrow))
     incident = f(None if weights is None else weights[..., None], incoming)
     return np.minimum(cap, scale[..., None]*incident) @ (2*incoming/count)
