@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Render the skin presets with LightRT's spectral path tracer (mtlxrender --spectral) and check the rendered
 colour against the model. A sphere with only the subsurface lobe (skin_weight 1, specular off) in a uniform dome
-of light L renders, for the skin lobe on a convex object, albedo x f(mu_o) x L per wavelength (f: LightRT's skin
+of light L renders, for the skin lobe on a convex object, the capped angular integral times L per wavelength (f: LightRT's skin
 angular factor, cosine-weighted mean 1, averaged over the measured disc); the expected linear sRGB is the CIE
 integral of L rho times that mean, scaled by the render of a grey sphere under the same light (so the renderer's
 light normalisation cancels). Also renders the RGB path (same colour as RGB albedo under D65, lightbsdf_surface)
 to show the metamerism under A and F11.
-usage: render_presets.py <mtlxrender dir> [spp]   Writes reports/render_presets.md and out/presets_*.png (gitignored)."""
+usage: render_presets.py <mtlxrender dir> [spp] [renderer executable]   Writes reports/render_presets.md and out/presets_*.png (gitignored)."""
 import json, math, pathlib, subprocess, sys, tempfile
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import skin_model as m, skin_optics as o, skin_colour as c
 MR = pathlib.Path(sys.argv[1]); SPP = int(sys.argv[2]) if len(sys.argv) > 2 else 256
+exe = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else MR / "mtlxrender"
 cmf, ill = c.load(MR)
 cal = json.loads((o.HERE / "model" / "skin_calibration.json").read_text())
 x = np.array(json.loads((o.HERE / "model" / "skin_coeffs.json").read_text())["values"])
@@ -46,7 +47,7 @@ def rgb_doc(rgb): return doc(fl("base_weight", 1) + f'<input name="base_color" t
 
 def render(tmp, name, text, light, spectral=True, png=None):
     p = pathlib.Path(tmp); (p / f"{name}.mtlx").write_text(text)
-    cmd = [str(MR / "mtlxrender"), "--obj", str(p / "ball.obj"), "--mtlx", str(p / f"{name}.mtlx"), "--out", str(p / f"{name}.exr"),
+    cmd = [str(exe), "--obj", str(p / "ball.obj"), "--mtlx", str(p / f"{name}.mtlx"), "--out", str(p / f"{name}.exr"),
            "--srgb", str(png or p / f"{name}.png"), "--w", "64", "--h", "64", "--spp", str(SPP), "--threads", "8", "--hide-env",
            "--cam-eye", "0,0,4", "--cam-target", "0,0,0", "--cam-fov", "30", "--bounces", "4"]
     if spectral: cmd += ["--spectral", "--light-spectrum", light]
@@ -59,10 +60,10 @@ def centre(exr):
     yy, xx = np.mgrid[0:64, 0:64]; d = (yy - 31.5) ** 2 + (xx - 31.5) ** 2 < 8 ** 2
     return a[d].mean(0)
 
-ANG_A = 0.671  # skin.h LBS_SKIN_ANG_A
-def ang(mu): return (1 - ANG_A * (1 - mu) ** 10) / (1 - ANG_A / 66)
+ANG_A = 0.970  # skin.h LBS_SKIN_ANG_A
+def ang(mu): return (1 - ANG_A * (1 - mu) ** 6) / (1 - ANG_A / 28)
 
-def disc_mean_f():
+def disc_f():
     """Mean of f(mu_o) over the centre-disc pixels: pinhole at (0,0,4) looking at the unit sphere, fov 30, 64 px."""
     t = math.tan(math.radians(15)); acc = []
     for yy in range(64):
@@ -71,19 +72,33 @@ def disc_mean_f():
             d = np.array([(xx + 0.5 - 32) / 32 * t, -(yy + 0.5 - 32) / 32 * t, -1.0]); d /= np.linalg.norm(d)
             e = np.array([0, 0, 4.0]); b = e @ d; s = b * b - (e @ e - 1); h = e + (-b - math.sqrt(s)) * d
             acc.append(ang(float(-(h @ d))))
-    return float(np.mean(acc))
-FDISC = disc_mean_f()
+    return np.array(acc)
+FDISC = disc_f()
+
+def dome_response(rho):
+    # No coat, specular weight zero, default roughness .3. Normal throughput
+    # cancels against the grey reference, but the incidence cap remains.
+    mu = (np.arange(4096) + .5) / 4096
+    x = 1 - mu
+    a = .3**2
+    b = .017 + .044*x + .122*x*x + 1.16*x**5/(1+(.74*a+7.7*a*a)/(mu+.087))
+    cap = np.clip(1 - np.maximum(2-64*mu, b), 0, 1) / .983
+    # At these near-normal views To exceeds every target. Average the
+    # symmetric clipped lobe over incidence with the cosine measure.
+    factors, counts = np.unique(FDISC, return_counts=True)
+    return sum(n * (np.minimum(rho[:,None]*f*ang(mu), cap) @ (2*mu/len(mu)))
+               for f,n in zip(factors, counts)) / len(FDISC)
 
 def predicted(rho, light, white_rgb):
     ob = c.Obs(cmf, ill[light]); xyzw = ob.white
     s = white_rgb[1] / (0.5 * (M @ xyzw)[1])   # grey (spectrum8 0.5) sphere
-    return s * FDISC * (M @ ob.xyz(rho))
+    return s * (M @ ob.xyz(dome_response(rho)))
 
 with tempfile.TemporaryDirectory() as tmp:
     sphere(pathlib.Path(tmp) / "ball.obj")
     out = ["# Skin presets rendered with mtlxrender --spectral\n",
            f"Sphere, subsurface lobe only (skin_weight 1), uniform dome, {SPP} spp, mean over the centre disc of the linear "
-           f"EXR output. Expected: CIE integral of light x model albedo x the mean angular factor over the disc ({FDISC:.4f}), "
+           f"EXR output. Expected: CIE integral of light x model albedo x the capped reciprocal angular response over the disc, "
            "scaled by the render of a grey (0.5) sphere under the same light. RGB path: lightbsdf_surface with the preset's D65 linear sRGB "
            "albedo under the white RGB dome, relit by the light's white (RGB product); dE00 against the spectral reference.\n",
            "| preset | light | rendered (spectral) | expected | max abs diff | RGB-path dE00 vs spectral |", "|---|---|---|---|---|---|"]

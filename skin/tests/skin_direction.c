@@ -36,9 +36,12 @@ int main(void) {
             float mu = cosf(a * 3.14159265f / 180);
             float t = lb_weights(&q, mu).spec_through / lb_weights(&q, 1).spec_through;
             float f = lbs_skin_angular(mu) / lbs_skin_angular(1);
+            float rho = lbs_skin_albedo(&p.skin, nm[1]);
+            float peak = lbs_skin_angular(1);
+            float expected = fminf(f, fminf(t, 1) / (rho * peak * peak));
             float view = skin(&p, mu, 1) / normal, light = skin(&p, 1, mu) / normal;
             printf("%.1f %d %.6f %.6f %.6f %.6f\n", p.specular_roughness, a, t, f, view, light);
-            if (!(fabsf(view - t*f) < 1e-5f && fabsf(light - f) < 1e-5f)) return 1;
+            if (!(fabsf(view - expected) < 1e-5f && fabsf(light - expected) < 1e-5f)) return 1;
         }
     }
     return 0;
