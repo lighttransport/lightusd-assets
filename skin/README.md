@@ -113,6 +113,7 @@ export OPENBLAS_NUM_THREADS=1
 cc -O3 -fopenmp -ffp-contract=off -I"$rt/examples/mtlxrender" mc/skin_study.c -lm -o "$work/study"
 OMP_NUM_THREADS=12 .venv/bin/python -I scripts/measure_response.py "$work"
 OMP_NUM_THREADS=12 .venv/bin/python -I scripts/measure_response.py "$work" --grazing
+OMP_NUM_THREADS=12 .venv/bin/python -I scripts/measure_response.py "$work" --strip
 .venv/bin/python -I scripts/fit_response.py "$work"
 python3 -I scripts/gen_response.py "$rt"
 cc -O2 -ffp-contract=off -I"$rt/examples/mtlxrender" tests/response_dump.c -lm -o "$work/response_dump"

@@ -19,6 +19,7 @@ w = s.profile(np.array(model['angular']),tau,v,D,rough)
 mu = np.cos(np.deg2rad(angle))
 pred = s.integrate(rho,rough,w,mu)
 old = s.integrate(rho,rough,None,mu,narrow=False)
+narrow = s.integrate(rho,rough,w,mu,strip=False)
 wide = s.integrate(rho,rough,w,mu,narrow=False)
 normal = angle == 0
 def at_zero(a):
@@ -27,7 +28,7 @@ def rms(x):
     return np.sqrt(np.mean(x*x))
 def stats(mask):
     out = []
-    for p in (old,wide,pred):
+    for p in (old,wide,narrow,pred):
         shape = p/at_zero(p)*at_zero(y[:,0])
         out.append(f"{rms(p[mask]-y[mask,0]):.5f} / {rms(shape[mask]-y[mask,0]):.5f}")
     return " | ".join(out)
@@ -39,12 +40,12 @@ lines = ["# Independent spectral response check", "",
     "walk with Fresnel refraction in both directions. Zero denotes a smooth Fresnel reference.",
     "No Smith walk exhausted its bounce budget. This reference shares the boundary sampler",
     "with LightRT, and uses a separate volume estimator from the closed form.", "",
-    "Fixed and Optical use the original guard. Narrow uses the optical profile with the guard fading from 8/512 to 9/512. Each cell is RMS absolute",
+    "Fixed and Optical use the original guard. Narrow uses the optical profile with the guard fading from 8/512 to 9/512. Strip adds the certified grazing pass. Each cell is RMS absolute",
     "reflectance error / RMS after matching each normal return to MC to isolate angular shape.",
     "The kernel is integrated over exits including both caps (256 cosine midpoint samples),",
     "IOR 1.4, specular weight one, no coat. Surface reflection excluded on both sides.",
     "MC sampling noise is present in both errors.", "",
-    "| Cases | Fixed | Optical | Narrow |","|---|---|---|---|",f"| All | {stats(angle>=0)} |"]
+    "| Cases | Fixed | Optical | Narrow | Strip |","|---|---|---|---|---|",f"| All | {stats(angle>=0)} |"]
 for r in np.unique(rough):
     lines.append(f"| Roughness {r:g} | {stats(rough==r)} |")
 for a in np.unique(angle):
@@ -115,27 +116,35 @@ lines.extend(["", "## Kernel validation", "",
     f"Against the native Hb grid the corresponding maxima are {raw_a:.5f} and {raw_r:.5f}.",
     f"Compiled reflectance RMS against MC is {rms(host[:,0]-y[:,0]):.5f}."])
 # Separate sweep after choosing the guard on the original comparison.
-fresh = np.load(work/'grazing.npz')
-_, nm, fm, eu, de, fb, sat, rough, angle = fresh['x'].T
-assert not set(fm).intersection(np.r_[train['x'][:,2],test['x'][:,2]])
-assert np.all(fresh['y'][:,3] == 0)
-truth = fresh['y'][:,0]
-tau,v,_,D,rho = s.inputs(nm,fm,eu,de,fb,sat)
-w = s.profile(np.array(model['angular']),tau,v,D,rough)
-mu = np.cos(np.deg2rad(angle))
-before = s.integrate(rho,rough,w,mu,narrow=False)
-after = s.integrate(rho,rough,w,mu)
-assert np.all(after >= before-1e-12)
-assert np.all(after[mu<=1/64] == 0)
-lines += ["", "## Fresh grazing sweep", "",
-    "The original comparison informed the guard choice. This separate sweep uses",
-    "eight new Sobol settings (seed 2831), four wavelengths and roughnesses",
-    "0.2, 0.4, 0.55 and 0.7. Each of 896 cases uses 5,000 photons.",
-    "Below cosine 1/64 both guards block the skin return. Entries are absolute RMS.",
-    "", "| Angle | Original guard | Narrow guard |", "|---|---:|---:|"]
-for a in np.unique(angle):
-    idx = angle == a
-    lines.append(f"| {a:g}° | {rms((before-truth)[idx]):.5f} | {rms((after-truth)[idx]):.5f} |")
+seen = set(np.r_[train['x'][:,2],test['x'][:,2]])
+for tag,seed in [('grazing',2831),('strip',8543)]:
+    fresh = np.load(work/(tag+'.npz'))
+    _, nm, fm, eu, de, fb, sat, rough, angle = fresh['x'].T
+    assert not seen.intersection(fm)
+    seen.update(fm)
+    assert np.all(fresh['y'][:,3] == 0)
+    truth = fresh['y'][:,0]
+    mu = np.cos(np.deg2rad(angle))
+    def prediction(table=False, **options):
+        tau,v,_,D,rho = s.inputs(nm,fm,eu,de,fb,sat,table=table)
+        w = s.profile(np.array(model['angular']),tau,v,D,rough)
+        return s.integrate(rho,rough,w,mu,**options)
+    before, mid, after = prediction(narrow=False), prediction(strip=False), prediction()
+    assert np.all(after >= mid-1e-12) and np.all(mid >= before-1e-12)
+    assert np.all(mid[mu<=1/64] == 0) and np.all(after > 0)
+    payload = ''.join(' '.join(map(str,row[1:]))+chr(10) for row in fresh['x'])
+    raw = subprocess.check_output([work/'response_dump'],input=payload,text=True)
+    host = np.loadtxt(raw.splitlines())
+    err = np.max(abs(host[:,:2]-prediction(table=True)[:,None]))
+    assert err < 1e-5, err
+    lines += ["", f"## Fresh {tag} sweep", "",
+        f"Eight new Sobol settings (seed {seed}), four wavelengths, roughness {np.unique(rough)}.",
+        f"{len(mu)} cases at 5,000 photons each. Maximum host discrepancy in either direction {err:.3g}.",
+        "Entries are RMS absolute reflectance errors. Only the strip allows skin return below cosine 1/64.",
+        "", "| Cases | Original guard | Narrow guard | Strip |", "|---|---:|---:|---:|"]
+    for name,idx in ([(f"{a:g}°",angle==a) for a in np.unique(angle)] +
+                     [(f"Roughness {r:g}",rough==r) for r in np.unique(rough)]):
+        lines.append(f"| {name} | {rms((before-truth)[idx]):.5f} | {rms((mid-truth)[idx]):.5f} | {rms((after-truth)[idx]):.5f} |")
 report = '\n'.join(lines)+'\n'
 print(report)
 (s.MODEL.parent/'reports/validate_response.md').write_text(report)

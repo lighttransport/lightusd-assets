@@ -27,6 +27,10 @@ def run(name, rows, n, seed):
     assert data.shape==(len(rows),26) and np.isfinite(data).all()
     np.savez(work/(name+'.npz'),x=rows,y=data,n=n)
     print(name,len(rows),data[:,3].sum(),flush=True)
+if '--strip' in sys.argv[2:]:
+    run('strip',cases(8543,3,[89.12,89.3,89.5,89.75,89.9,89.99],
+                       [0,.2,.4,.55,.7]),5000,600000)
+    sys.exit(0)
 if '--grazing' in sys.argv[2:]:
     run('grazing',cases(2831,3,[88.3,88.6,88.9,89,89.04,89.08,89.12],
                          [.2,.4,.55,.7]),5000,500000)
