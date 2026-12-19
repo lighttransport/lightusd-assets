@@ -125,6 +125,46 @@ out += ["", "Findings:", "",
  "- The image is lit non-uniformly: the white patch varies by about 25% top to bottom and is clipped. The "
  "swatches are calibrated through the patch row above them, so absolute levels are uncertain by about that "
  "much; the global scale s absorbs part of it."]
+# second swatch model: the path-traced tress (render_curve.py), one global scale
+tc = HERE / "model" / "tress_curve.json"
+if tc.exists():
+    cur = json.loads(tc.read_text()); cs, cr = np.array(cur["sigma"]), np.array(cur["R"])
+    def rtress(sa): return np.interp(np.log(sa + 0.01), np.log(cs + 0.01), np.log(cr)).__array__()
+    def fit2():
+        def res(q):
+            s = np.exp(q[0]); out_ = []
+            for i, n in enumerate(names):
+                sa = ho.sigma_a(WLm, np.exp(q[1 + 2 * i]), np.exp(q[2 + 2 * i]))
+                out_.append(s * np.exp(rtress(sa)) - meas[n])
+            return np.concatenate(out_)
+        r = least_squares(res, np.concatenate([[0.0], np.tile([-2.0, -3.0], len(names))]), bounds=(-14, 4))
+        return r.x
+    q = fit2(); s2 = np.exp(q[0])
+    out += ["", "## Swatch model 2: the path-traced tress", "",
+            "R(nm) = s R_tress(sigma_a(nm)), with R_tress from `render_curve.py` (mtlxrender --spectral, tubes, 256 bounces, "
+            f"uniform dome) and one global scale s = {s2:.3f}. This is the renderer's own multiple scattering, so these "
+            "pigments are the ones that reproduce the swatches in a LightRT render of that tress.", "",
+            "| swatch | eumelanin | pheomelanin | sigma_a at 650 nm | RMS | dE00 D65 | dE00 A | dE00 F11 |", "|---|---|---|---|---|---|---|---|"]
+    tot = []
+    for i, n in enumerate(names):
+        eu, ph = np.exp(q[1 + 2 * i]), np.exp(q[2 + 2 * i])
+        mm = s2 * np.exp(rtress(ho.sigma_a(WLm, eu, ph))); e = mm - meas[n]; tot.append(np.sqrt((e ** 2).mean()))
+        mf, ff = full(WLm, meas[n]), full(WLm, mm)
+        de = {k: sc.de2000(o.lab(o.xyz(mf)), o.lab(o.xyz(ff))) for k, o in obs.items()}
+        out.append(f"| {n} | {eu:.3f} | {ph:.3f} | {float(ho.sigma_a(650.0, eu, ph)):.3f} | {tot[-1]:.4f} | "
+                   f"{de['D65']:.2f} | {de['A']:.2f} | {de['F11']:.2f} |")
+    out += ["", f"Median RMS {np.median(tot):.4f} (Kubelka-Munk model: {np.median([summ[n]['rms'] for n in names]):.4f}). "
+            "The rendered tress is deep (about 50 fiber diameters) and traps light, so it needs far less absorption than "
+            "the Kubelka-Munk fit for the same reflectance: the pigment concentrations a swatch implies depend on the "
+            "swatch's structure, which the image does not record. Swatch model 2 is the one consistent with the "
+            "renderer; with it, rendered and measured swatches agree by construction of the fit, not by "
+            "prediction. The scale s exceeds 1: the curve is for a uniform dome, while the image is lit by a "
+            "directional lamp and calibrated through the patch row above the swatches, so s absorbs that "
+            "difference in lighting and is not a coverage.",
+            "",
+            "This also explains the earlier render check (render_tress.md): rendered pigmented tresses looked dark "
+            "next to the Kubelka-Munk prediction because that model's free constants, not the renderer, set the "
+            "relation between absorption and swatch reflectance."]
 (HERE / "reports" / "validate_cave.md").write_text("\n".join(out) + "\n")
 (HERE / "model" / "cave_fit.json").write_text(json.dumps(dict(s=float(1 / (1 + np.exp(-p[0]))), c=float(np.exp(p[1])), kappa=float(1 / (1 + np.exp(-p[2]))),
                                                             swatches=summ, loo_rms=dict(zip(names, loo))), indent=1))

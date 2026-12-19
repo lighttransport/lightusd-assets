@@ -16,9 +16,9 @@ Mean linear sRGB of the tress centre (sun and sky, 128 spp; white balance is the
 | grey | 0.280 / 0.294 / 0.308 | 0.526 / 0.241 / 0.074 | 0.399 / 0.269 / 0.164 |
 | dyed | 0.015 / 0.009 / 0.014 | 0.028 / 0.007 / 0.003 | 0.016 / 0.008 / 0.008 |
 
-Comparison with the CAVE-calibrated swatch model (`validate_cave.py`): red relative to brown at 650 nm agrees
-(render 1.3, swatch model 1.3), but pigmented hair renders darker relative to blond than the swatch model
-predicts (red / blond at 650 nm: render 0.16, swatch model 0.52). A likely cause is the geometry: a flat
-ribbon has no width edge-on, so secondary rays slip between fibers and travel deeper than they would
-between cylinders, and an absorbing fiber loses more on the longer path. Treat the render as a
-qualitative multiple-scattering check (the furnace and the colour order), not a calibrated tress albedo.
+Comparison with the CAVE swatch models: with ribbons and with tubes (`make_tress.py --tubes`,
+`mtlxrender --hair-tubes`) the rendered red / blond ratio at 650 nm is the same (0.16), so ribbon geometry is
+not the cause of the gap to the Kubelka-Munk prediction (0.52). The Kubelka-Munk model's free constants are:
+fitting the swatches through the rendered tress itself (`render_curve.py`, `validate_cave.md` swatch model 2)
+reproduces them as well (median RMS 0.0095) with lower pigment concentrations. Tube furnace: 0.990 with 512
+bounces (dense tubes trap light; 64 bounces truncate to 0.926).
