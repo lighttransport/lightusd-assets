@@ -31,6 +31,10 @@ if '--strip' in sys.argv[2:]:
     run('strip',cases(8543,3,[89.12,89.3,89.5,89.75,89.9,89.99],
                        [0,.2,.4,.55,.7]),5000,600000)
     sys.exit(0)
+if '--fresh' in sys.argv[2:]:
+    # Confirmation set for the normal anchoring: new settings, unseen roughnesses and angles.
+    run('fresh',cases(4057,4,[0,20,45,60,75,85,88],[.1,.3,.5,.65]),8000,700000)
+    sys.exit(0)
 if '--grazing' in sys.argv[2:]:
     run('grazing',cases(2831,3,[88.3,88.6,88.9,89,89.04,89.08,89.12],
                          [.2,.4,.55,.7]),5000,500000)

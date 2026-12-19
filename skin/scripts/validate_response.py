@@ -21,6 +21,7 @@ pred = s.integrate(rho,rough,w,mu)
 old = s.integrate(rho,rough,None,mu,narrow=False)
 narrow = s.integrate(rho,rough,w,mu,strip=False)
 wide = s.integrate(rho,rough,w,mu,narrow=False)
+anchored = s.integrate(rho,rough,w,mu,anchor=True)
 normal = angle == 0
 def at_zero(a):
     return np.repeat(a[normal],len(np.unique(angle)))
@@ -28,7 +29,7 @@ def rms(x):
     return np.sqrt(np.mean(x*x))
 def stats(mask):
     out = []
-    for p in (old,wide,narrow,pred):
+    for p in (old,wide,narrow,pred,anchored):
         shape = p/at_zero(p)*at_zero(y[:,0])
         out.append(f"{rms(p[mask]-y[mask,0]):.5f} / {rms(shape[mask]-y[mask,0]):.5f}")
     return " | ".join(out)
@@ -40,12 +41,14 @@ lines = ["# Independent spectral response check", "",
     "walk with Fresnel refraction in both directions. Zero denotes a smooth Fresnel reference.",
     "No Smith walk exhausted its bounce budget. This reference shares the boundary sampler",
     "with LightRT, and uses a separate volume estimator from the closed form.", "",
-    "Fixed and Optical use the original guard. Narrow uses the optical profile with the guard fading from 8/512 to 9/512. Strip adds the certified grazing pass. Each cell is RMS absolute",
+    "Fixed and Optical use the original guard. Narrow uses the optical profile with the guard fading from 8/512 to 9/512. Strip adds the certified grazing pass.",
+    "Anchored (shipped) divides the profile by its value at normal and applies the NIST normal gain",
+    f"{s.normal_gain():.6f} (calibration C over the IOR 1.4 normal pass): no constant is fitted to this MC. Each cell is RMS absolute",
     "reflectance error / RMS after matching each normal return to MC to isolate angular shape.",
     "The kernel is integrated over exits including both caps (256 cosine midpoint samples),",
     "IOR 1.4, specular weight one, no coat. Surface reflection excluded on both sides.",
     "MC sampling noise is present in both errors.", "",
-    "| Cases | Fixed | Optical | Narrow | Strip |","|---|---|---|---|---|",f"| All | {stats(angle>=0)} |"]
+    "| Cases | Fixed | Optical | Narrow | Strip | Anchored |","|---|---|---|---|---|---|",f"| All | {stats(angle>=0)} |"]
 for r in np.unique(rough):
     lines.append(f"| Roughness {r:g} | {stats(rough==r)} |")
 for a in np.unique(angle):
@@ -99,9 +102,9 @@ raw = subprocess.check_output([work/'response_dump'], input=payload,text=True)
 host = np.loadtxt(raw.splitlines())
 assert host.shape == (len(pred),3)
 raw_r = np.max(abs(host[:,2]/(10*rad)-1))
-raw_a = np.max(abs(host[:,0]-pred))
+raw_a = np.max(abs(host[:,0]-anchored))
 tt, vv, ll, dd, rr = s.inputs(nm,fm,eu,de,fb,sat,table=True)
-table_pred = s.integrate(rr,rough,s.profile(np.array(model['angular']),tt,vv,dd,rough),mu)
+table_pred = s.integrate(rr,rough,s.profile(np.array(model['angular']),tt,vv,dd,rough),mu,anchor=True)
 table_rad = s.radius(model['radius'],tt,vv,ll,de,rough)
 dr = np.max(abs(host[:,2]/(10*table_rad)-1))
 da = np.max(abs(host[:,0]-table_pred))
@@ -115,6 +118,25 @@ lines.extend(["", "## Kernel validation", "",
     f"Maximum relative radius difference {dr:.3g}.",
     f"Against the native Hb grid the corresponding maxima are {raw_a:.5f} and {raw_r:.5f}.",
     f"Compiled reflectance RMS against MC is {rms(host[:,0]-y[:,0]):.5f}."])
+# Normal anchoring, confirmed on a sweep generated after the choice (measure_response.py --fresh):
+# new settings, roughness 0.1/0.3/0.5/0.65 and angles not in the train or test sweeps.
+if (work/'fresh.npz').exists():
+    fr = np.load(work/'fresh.npz')
+    _, nm, fm, eu, de, fb, sat, rough, angle = fr['x'].T
+    assert not set(np.r_[train['x'][:,2],test['x'][:,2]]).intersection(fm)
+    assert np.all(fr['y'][:,3] == 0)
+    truth = fr['y'][:,0]; mu = np.cos(np.deg2rad(angle))
+    tau,v,_,D,rho = s.inputs(nm,fm,eu,de,fb,sat)
+    w = s.profile(np.array(model['angular']),tau,v,D,rough)
+    strip_f, anch_f = s.integrate(rho,rough,w,mu), s.integrate(rho,rough,w,mu,anchor=True)
+    fixed_f = s.integrate(rho,rough,None,mu,narrow=False)
+    lines += ["", "## Fresh confirmation of the normal anchoring", "",
+        f"{len(mu)} cases (seed 4057, 16 settings, four wavelengths, 8,000 photons), generated after the",
+        "anchoring was chosen. RMS absolute reflectance error.", "",
+        "| Cases | Fixed | Strip | Anchored |", "|---|---:|---:|---:|"]
+    for name,idx in ([("All",angle>=0)]+[(f"{a:g}°",angle==a) for a in np.unique(angle)] +
+                     [(f"Roughness {r:g}",rough==r) for r in np.unique(rough)]):
+        lines.append(f"| {name} | {rms((fixed_f-truth)[idx]):.5f} | {rms((strip_f-truth)[idx]):.5f} | {rms((anch_f-truth)[idx]):.5f} |")
 # Separate sweep after choosing the guard on the original comparison.
 seen = set(np.r_[train['x'][:,2],test['x'][:,2]])
 for tag,seed in [('grazing',2831),('strip',8543)]:
@@ -130,21 +152,22 @@ for tag,seed in [('grazing',2831),('strip',8543)]:
         w = s.profile(np.array(model['angular']),tau,v,D,rough)
         return s.integrate(rho,rough,w,mu,**options)
     before, mid, after = prediction(narrow=False), prediction(strip=False), prediction()
+    anch = prediction(anchor=True)
     assert np.all(after >= mid-1e-12) and np.all(mid >= before-1e-12)
     assert np.all(mid[mu<=1/64] == 0) and np.all(after > 0)
     payload = ''.join(' '.join(map(str,row[1:]))+chr(10) for row in fresh['x'])
     raw = subprocess.check_output([work/'response_dump'],input=payload,text=True)
     host = np.loadtxt(raw.splitlines())
-    err = np.max(abs(host[:,:2]-prediction(table=True)[:,None]))
+    err = np.max(abs(host[:,:2]-prediction(table=True,anchor=True)[:,None]))
     assert err < 1e-5, err
     lines += ["", f"## Fresh {tag} sweep", "",
         f"Eight new Sobol settings (seed {seed}), four wavelengths, roughness {np.unique(rough)}.",
         f"{len(mu)} cases at 5,000 photons each. Maximum host discrepancy in either direction {err:.3g}.",
         "Entries are RMS absolute reflectance errors. Only the strip allows skin return below cosine 1/64.",
-        "", "| Cases | Original guard | Narrow guard | Strip |", "|---|---:|---:|---:|"]
+        "", "| Cases | Original guard | Narrow guard | Strip | Anchored |", "|---|---:|---:|---:|---:|"]
     for name,idx in ([(f"{a:g}°",angle==a) for a in np.unique(angle)] +
                      [(f"Roughness {r:g}",rough==r) for r in np.unique(rough)]):
-        lines.append(f"| {name} | {rms((before-truth)[idx]):.5f} | {rms((mid-truth)[idx]):.5f} | {rms((after-truth)[idx]):.5f} |")
+        lines.append(f"| {name} | {rms((before-truth)[idx]):.5f} | {rms((mid-truth)[idx]):.5f} | {rms((after-truth)[idx]):.5f} | {rms((anch-truth)[idx]):.5f} |")
 report = '\n'.join(lines)+'\n'
 print(report)
 (s.MODEL.parent/'reports/validate_response.md').write_text(report)

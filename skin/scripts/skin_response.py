@@ -61,12 +61,19 @@ def through(mu, rough, spec=1., *, narrow=True, strip=True):
     return np.where(mu >= 1/16384, np.maximum(base,np.minimum(2-64*mu,extra)),base)
 
 
-def integrate(rho, rough, weights, mu, spec=1., count=256, *, narrow=True, strip=True):
-    """Directional-hemispherical albedo by cosine-weighted midpoint quadrature."""
+def normal_gain():
+    return json.loads((MODEL / 'skin_response.json').read_text())['normal_gain']
+
+
+def integrate(rho, rough, weights, mu, spec=1., count=256, *, narrow=True, strip=True, anchor=False):
+    """Directional-hemispherical albedo by cosine-weighted midpoint quadrature.
+    anchor: divide the profile product by its value at normal and apply the normal gain (LightRT)."""
     incoming = (np.arange(count)+.5)/count
     def f(w, m):
         return (1-.97*(1-m)**6)/(1-.97/28) if w is None else angular(w, m)
     scale = through(1., rough, spec)*rho*f(weights, mu)
+    if anchor:
+        scale = scale*normal_gain()/f(weights, 1.)
     cap = np.minimum(through(mu, rough, spec, narrow=narrow,strip=strip)[..., None], through(incoming, rough[..., None], spec, narrow=narrow,strip=strip))
     incident = f(None if weights is None else weights[..., None], incoming)
     return np.minimum(cap, scale[..., None]*incident) @ (2*incoming/count)

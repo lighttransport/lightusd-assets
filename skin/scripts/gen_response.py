@@ -20,6 +20,10 @@ for shader, target in [(False, 'examples/mtlxrender/skin_profile.inc'), (True, '
             out.append('        '+prefix+'return '+''.join(terms)+';')
         out.append('    }')
     out.append('}')
+    # Normal anchoring: the skin return at normal incidence is C rho (NIST calibration) over the
+    # IOR 1.4 normal pass, independent of the angular profile's value at normal.
+    gain = model['normal_gain']
+    out.append(f'const float LBS_SKIN_NORMAL_GAIN = {literal(gain)};' if shader else f'#define LBS_SKIN_NORMAL_GAIN ({literal(gain)})')
     if not shader:
         for j, value in enumerate(model['radius']):
             out.append(f'#define LBS_RADIUS_{j} ({literal(value)})')

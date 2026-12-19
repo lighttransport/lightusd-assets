@@ -122,7 +122,11 @@ cc -O2 -ffp-contract=off -I"$rt/examples/mtlxrender" tests/response_dump.c -lm -
 ```
 
 The fit writes `model/skin_response.json`. Generation updates LightRT's
-`skin_profile.inc` and `skin_profile.glsl`. Rebuild the renderer and regenerate
+`skin_profile.inc` and `skin_profile.glsl`, including `LBS_SKIN_NORMAL_GAIN`
+(`normal_gain` in `model/skin_response.json`: the NIST calibration C over the IOR 1.4 normal pass).
+LightRT divides the profile product by its value at normal and applies that gain, so the normal
+return is C rho whatever the profile; `measure_response.py --fresh` writes the sweep that confirmed
+it. Rebuild the renderer and regenerate
 the spectral Vulkan replay header after changing coefficients. See
 `reports/validate_response.md` for the held-out comparison, including native
 and resampled haemoglobin grids. To check the render with the rebuilt binary
