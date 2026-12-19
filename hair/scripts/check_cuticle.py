@@ -42,6 +42,9 @@ fitres = np.abs(np.stack([R[:, 0] - kr, R[:, 1] - A @ ktt, R[:, 2] - A @ ktrt], 
 out += ["", f"Mean ratio over all cases: R {R[:, 0].mean():.2f}, TT {R[:, 1].mean():.2f}, TRT {R[:, 2].mean():.2f} "
         f"(range R {R[:, 0].min():.2f}-{R[:, 0].max():.2f}, TT {R[:, 1].min():.2f}-{R[:, 1].max():.2f}, "
         f"TRT {R[:, 2].min():.2f}-{R[:, 2].max():.2f}).", "",
+        f"Facet-calibrated factors (model/tilt_coeffs.json, used when light_hair_bsdf facet_shifts is on): k_R = {kr:.3f}, "
+        f"k_TT = {ktt[0]:.3f} + {ktt[1]:.3f} (1/cos theta - 1), k_TRT = {ktrt[0]:.3f} + {ktrt[1]:.3f} (1/cos theta - 1); "
+        f"largest residual of the ratio: R {fitres[0]:.3f}, TT {fitres[1]:.3f}, TRT {fitres[2]:.3f}.", "",
         "Reading: the shifts have chiang_hair_bsdf's signs and order, but not its sizes once averaged over the "
         "offset h. TRT is close (about 1.1-1.3 times 4 alpha, growing with inclination). TT moves about 1.3 times "
         "alpha near normal inclination and twice alpha at 50 degrees. R moves about 0.6 times 2 alpha: 2 alpha is "

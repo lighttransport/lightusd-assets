@@ -31,4 +31,6 @@ fiber_mc with the surface normal tilted by alpha (all surface events), 4e5 photo
 
 Mean ratio over all cases: R 0.59, TT 1.57, TRT 1.16 (range R 0.55-0.61, TT 1.28-2.26, TRT 1.05-1.46).
 
+Facet-calibrated factors (model/tilt_coeffs.json, used when light_hair_bsdf facet_shifts is on): k_R = 0.585, k_TT = 1.283 + 1.600 (1/cos theta - 1), k_TRT = 1.050 + 0.613 (1/cos theta - 1); largest residual of the ratio: R 0.034, TT 0.094, TRT 0.066.
+
 Reading: the shifts have chiang_hair_bsdf's signs and order, but not its sizes once averaged over the offset h. TRT is close (about 1.1-1.3 times 4 alpha, growing with inclination). TT moves about 1.3 times alpha near normal inclination and twice alpha at 50 degrees. R moves about 0.6 times 2 alpha: 2 alpha is the shift at normal incidence on the facet (h = 0), and it shrinks toward grazing offsets, where Fresnel puts most of R's energy. LightHairBSDF keeps chiang_hair_bsdf's shifts (the node's normative behaviour) by default, so its highlight positions differ from this facet model by these factors; with facet_shifts on it uses the calibrated factors above. The tilt also moves energy: up to +0.034 into R at 50 degrees inclination for alpha 5, which the energy fit (made without tilt) does not include.
