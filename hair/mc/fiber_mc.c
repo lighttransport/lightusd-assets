@@ -9,7 +9,9 @@
  *         mus_c  cortex scattering (air voids of grey hair, 0 for pigmented hair)
  *         g      Henyey-Greenstein anisotropy of both scatterers
  *         theta_i_deg  inclination of the incident light from the normal plane
- * argv  : photons per case [seed] [threads] [cuticle tilt alpha in degrees]
+ * argv  : photons per case [seed] [threads] [cuticle tilt alpha in degrees] [aspect b]
+ *         aspect b <= 1: elliptical cross-section with semi-axes 1 and b (medulla scaled alike), the fiber's
+ *         rotation about its axis uniform per photon, entry offset uniform over the projected width.
  *         With a tilt, the surface normal is the radial normal rotated by alpha toward +z (the cuticle scales'
  *         facets) at every surface event, and each line ends with 4 more numbers: the energy-weighted mean of
  *         theta_o + theta_i in degrees for R, TT, TRT, TRRT (the longitudinal shift of each lobe's cone).
@@ -40,11 +42,15 @@ static double fresnel(double ci, double eta) { /* ci = cos incidence > 0, eta = 
     return 0.5 * (rs * rs + rp * rp);
 }
 
-/* distance along d from p to the circle x^2 + y^2 = r^2 (exit side when inside, entry when outside), or -1 */
+static double ASP = 1.0;   /* cross-section aspect: x^2 + (y / ASP)^2 = r^2 */
+static inline double erad(const double p[3]) { return sqrt(p[0] * p[0] + p[1] * p[1] / (ASP * ASP)); }
+
+/* distance along d from p to the ellipse x^2 + (y/ASP)^2 = r^2 (exit side when inside, entry when outside), or -1 */
 static double hit_circle(const double p[3], const double d[3], double r, int inside) {
-    double a = d[0] * d[0] + d[1] * d[1];
+    double k = 1.0 / (ASP * ASP);
+    double a = d[0] * d[0] + d[1] * d[1] * k;
     if (a < 1e-18) return -1;
-    double b = p[0] * d[0] + p[1] * d[1], c = p[0] * p[0] + p[1] * p[1] - r * r, disc = b * b - a * c;
+    double b = p[0] * d[0] + p[1] * d[1] * k, c = p[0] * p[0] + p[1] * p[1] * k - r * r, disc = b * b - a * c;
     if (disc < 0) return -1;
     double q = sqrt(disc);
     double t = inside ? (-b + q) / a : (-b - q) / a;
@@ -78,6 +84,7 @@ int main(int argc, char **argv) {
     int thr = argc > 3 ? atoi(argv[3]) : omp_get_max_threads() / 2;
     const int tilted = argc > 4;
     const double al = tilted ? atof(argv[4]) * M_PI / 180 : 0.0, ca = cos(al), sa = sin(al);
+    ASP = argc > 5 ? atof(argv[5]) : 1.0;
     omp_set_num_threads(thr > 0 ? thr : 1);
     double sac, sam, musm, m, musc, g, thd;
     long cs = 0;
@@ -92,8 +99,20 @@ int main(int argc, char **argv) {
             #pragma omp for
             for (long k = 0; k < N; ++k) {
                 double h = 2 * rnd(&s) - 1;
-                double p[3] = {sqrt(1 - h * h), h, 0}, d[3] = {-cti, 0, sti};   /* light travels -x, phi_i = 0 */
-                double n[3] = {ca * p[0], ca * p[1], sa};   /* outward, tilted by the cuticle */
+                double p[3], d[3], psi = 0.0;
+                if (ASP == 1.0) { p[0] = sqrt(1 - h * h); p[1] = h; p[2] = 0; d[0] = -cti; d[1] = 0; d[2] = sti; }
+                else {   /* light along -u, u = (cos psi, sin psi): the fiber turned by -psi */
+                    psi = 2 * M_PI * rnd(&s);
+                    double ux = cos(psi), uy = sin(psi), vx = -uy, vy = ux, w = sqrt(vx * vx + ASP * ASP * vy * vy);
+                    double q[3] = {4 * ux + h * w * vx, 4 * uy + h * w * vy, 0};
+                    d[0] = -cti * ux; d[1] = -cti * uy; d[2] = sti;
+                    double t0 = hit_circle(q, d, 1.0, 0);
+                    if (t0 < 0) continue;
+                    for (int i = 0; i < 3; ++i) p[i] = q[i] + t0 * d[i];
+                    p[2] = 0;
+                }
+                double nr[3] = {p[0], p[1] / (ASP * ASP), 0}, nl = sqrt(nr[0] * nr[0] + nr[1] * nr[1]);
+                double n[3] = {ca * nr[0] / nl, ca * nr[1] / nl, sa};   /* outward, tilted by the cuticle */
                 double ci = -(d[0] * n[0] + d[1] * n[1] + d[2] * n[2]);
                 if (ci <= 0) continue;   /* the tilted facet faces away from the light: not counted */
                 int lobe;
@@ -105,7 +124,7 @@ int main(int argc, char **argv) {
                     refract(d, n, ETA);
                     int refl = 0, scat = 0, alive = 1;
                     for (int it = 0; it < 100000 && alive; ++it) {
-                        double r2 = p[0] * p[0] + p[1] * p[1];
+                        double r2 = erad(p); r2 *= r2;
                         int inmed = m > 0 && r2 < m * m;   /* the boundary step below puts p clearly on one side */
                         double mua = inmed ? sam : sac, mus = inmed ? musm : musc, mut = mua + mus;
                         /* distance to the next boundary of the current region */
@@ -118,11 +137,12 @@ int main(int argc, char **argv) {
                         double tf = mut > 0 ? -log(rnd(&s)) / mut : 1e30;
                         if (tb > 0 && tb <= tf) {
                             for (int i = 0; i < 3; ++i) p[i] += tb * d[i];
-                            double rr = sqrt(p[0] * p[0] + p[1] * p[1]);
+                            double rr = erad(p);
                             if (fabs(rr - 1) < 1e-9) {                    /* outer surface, from inside */
-                                double nn[3] = {-ca * p[0] / rr, -ca * p[1] / rr, -sa};   /* toward the inside */
+                                double gx = p[0], gy = p[1] / (ASP * ASP), gl = sqrt(gx * gx + gy * gy);
+                                double nn[3] = {-ca * gx / gl, -ca * gy / gl, -sa};   /* toward the inside */
                                 double c = -(d[0] * nn[0] + d[1] * nn[1] + d[2] * nn[2]);
-                                if (c <= 0) { nn[0] = -p[0] / rr; nn[1] = -p[1] / rr; nn[2] = 0; c = -(d[0] * nn[0] + d[1] * nn[1]); }
+                                if (c <= 0) { nn[0] = -gx / gl; nn[1] = -gy / gl; nn[2] = 0; c = -(d[0] * nn[0] + d[1] * nn[1]); }
                                 if (rnd(&s) < fresnel(c, 1 / ETA)) {
                                     double dn = d[0] * nn[0] + d[1] * nn[1] + d[2] * nn[2];
                                     for (int i = 0; i < 3; ++i) d[i] -= 2 * dn * nn[i];
@@ -147,7 +167,8 @@ int main(int argc, char **argv) {
                 if (lobe == 4) {
                     double so = d[2], dl = so + sti;   /* specular cone: sin theta_o = -sin theta_i */
                     vl += dl * dl;
-                    double ph = atan2(d[1], d[0]);     /* light came from +x: phi_i = 0, phi_o = atan2 */
+                    double ph = atan2(d[1], d[0]) - psi;   /* light came from +u: phi_i = psi */
+                    ph = fmod(ph + 3 * M_PI, 2 * M_PI) - M_PI;
                     int b = (int)((ph + M_PI) / (2 * M_PI) * NB); if (b < 0) b = 0; if (b >= NB) b = NB - 1;
                     hl[b] += 1;
                 }
