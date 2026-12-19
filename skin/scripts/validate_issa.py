@@ -24,10 +24,11 @@ def fit(w, y):
     return best.x, float(np.sqrt(2 * best.cost / len(w))), model(best.x, w) - y
 
 wb = openpyxl.load_workbook(o.HERE / "data" / "issa" / "issa.xlsx", read_only=True)
-codes = {"site": {}, "group": {}}
+codes = {"site": {}, "group": {}, "origin": {}}
 for r in wb["Coding Scheme"].iter_rows(values_only=True):
     if r and len(r) > 16 and isinstance(r[15], int) and r[16]: codes["site"][r[15]] = r[16]
     if r and len(r) > 7 and isinstance(r[6], str) and r[7] and len(r[6]) == 2: codes["group"][r[6]] = r[7]
+    if r and len(r) > 4 and isinstance(r[3], int) and r[4]: codes["origin"][r[3]] = r[4]
 ws = wb["ISSA"]; rows = ws.iter_rows(values_only=True)
 for _ in range(11): next(rows)
 hdr = next(rows); WLS = [v for v in hdr[13:] if isinstance(v, (int, float))]; NW = len(WLS)
@@ -37,20 +38,20 @@ for r in rows:
     site, grp = r[6], r[3]
     w0, w1 = r[9], r[10]
     vals = np.array([v if isinstance(v, (int, float)) else np.nan for v in r[13:13 + NW]], float)
-    cells[(site, grp)].append((int(r[0]), int(r[2]), vals, w0, w1, r[8]))
+    cells[(site, grp)].append((int(r[0]), int(r[2]), vals, w0, w1, r[8], r[1], r[7]))
 rng = np.random.default_rng(0)
 WL = np.array(WLS, float)
 res = []
 for key in sorted(cells, key=str):
     recs = cells[key]; pick = rng.choice(len(recs), min(NPC, len(recs)), replace=False)
     for i in pick:
-        rec, subj, vals, w0, w1, spin = recs[i]
+        rec, subj, vals, w0, w1, spin, origin, instr = recs[i]
         mk = (WL >= max(380, w0 or 0)) & (WL <= min(740, w1 or 1e9)) & np.isfinite(vals)
         if mk.sum() < 20: continue
         y = vals[mk] / 100.0
         if not (0.01 < y.mean() < 0.9): continue
         q, rms, e = fit(WL[mk], y)
-        res.append(dict(site=key[0], group=key[1], rec=rec, rms=rms, spin=spin,
+        res.append(dict(site=key[0], group=key[1], rec=rec, rms=rms, spin=spin, origin=origin, instr=instr, w1=w1,
                         bound=bool(np.any(np.isclose(q, LO, rtol=1e-3) | np.isclose(q, HI, rtol=1e-3))),
                         err=dict(zip(WL[mk].tolist(), e.tolist()))))
 def summ(rs):
@@ -75,5 +76,15 @@ ws_ = sorted({w for r in res for w in r["err"]})
 mean = {w: np.mean([r["err"][w] for r in res if w in r["err"]]) for w in ws_}
 out += ["", "Mean signed error by wavelength (model - measured): " +
         ", ".join(f"{int(w)}: {mean[w]:+.3f}" for w in ws_ if int(w) % 40 == 20 or int(w) == 740) + "."]
+out += ["", "Error at the long end by data origin (ISSA origin code; instrument; SCI/SCE; last wavelength):", "",
+        "| origin | records | instrument | spin | end nm | RMS median | err 700 | err 720 | err 740 |", "|---|---|---|---|---|---|---|---|---|"]
+for og in sorted({r["origin"] for r in res}, key=str):
+    rs = [r for r in res if r["origin"] == og]
+    def me(w):
+        v = [r["err"][w] for r in rs if w in r["err"]]
+        return f"{np.mean(v):+.3f}" if v else "-"
+    out.append(f"| {codes.get('origin', {}).get(og, og)} | {len(rs)} | {sorted({str(r['instr']) for r in rs})} | "
+               f"{sorted({str(r['spin']) for r in rs})} | {sorted({r['w1'] for r in rs})} | {np.median([r['rms'] for r in rs]):.4f} | "
+               f"{me(700.0)} | {me(720.0)} | {me(740.0)} |")
 (o.HERE / "reports" / "validate_issa.md").write_text("\n".join(out) + "\n")
 print("\n".join(out))

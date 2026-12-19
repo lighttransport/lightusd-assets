@@ -32,17 +32,39 @@ All: 884 records, RMS median 0.0135, p90 0.0348, max 0.1014; 856 at a parameter 
 
 Mean signed error by wavelength (model - measured): 380: -0.016, 420: -0.014, 460: -0.015, 500: -0.005, 540: -0.001, 580: +0.007, 620: -0.006, 660: +0.002, 700: +0.013, 740: +0.065.
 
+Error at the long end by data origin (ISSA origin code; instrument; SCI/SCE; last wavelength):
+
+| origin | records | instrument | spin | end nm | RMS median | err 700 | err 720 | err 740 |
+|---|---|---|---|---|---|---|---|---|
+| UK | 83 | ['SP'] | ['SCI'] | [700, 740] | 0.0285 | +0.029 | +0.047 | +0.067 |
+| China2 | 27 | ['SP'] | ['SCI'] | [740] | 0.0089 | -0.003 | +0.003 | +0.014 |
+| Middle East - Saudi Arabia | 108 | ['SP'] | ['SCI'] | [700] | 0.0107 | +0.003 | - | - |
+| China | 84 | ['SP'] | ['SCI'] | [740] | 0.0227 | +0.021 | +0.035 | +0.051 |
+| Middle East - Iraq | 108 | ['SP'] | ['SCI'] | [740] | 0.0314 | +0.027 | +0.058 | +0.093 |
+| Southeast Asia - Thailand | 72 | ['SP'] | ['SCI'] | [700] | 0.0111 | +0.018 | - | - |
+| Southern Asia - Pakistan | 105 | ['SP'] | ['SCI'] | [700] | 0.0115 | +0.017 | - | - |
+| Spain | 6 | ['SP'] | ['SCI'] | [740] | 0.0133 | -0.004 | +0.003 | +0.014 |
+| UK2 | 55 | ['SP'] | ['SCI'] | [700] | 0.0176 | +0.024 | - | - |
+| UK3 | 128 | ['SP'] | ['SCI'] | [700, 740] | 0.0056 | -0.004 | -0.001 | -0.001 |
+| Japan | 108 | ['SP'] | ['SCI'] | [700] | 0.0125 | +0.008 | - | - |
+
 Findings:
 
 - The NIST-forearm calibration transfers: across 884 records from 12 body sites and 8 groups the median RMS
   (0.0135) is close to the NIST test half (0.0123). Nothing was refitted.
-- Lighter skin fits worse (Caucasian 0.024, Middle Eastern (Iraqi) 0.031; African 0.006). This is the
-  same direction as NIST, where blood features dominate light skin and the closed form's blood terms carry
-  most of the error.
-- The model is too bright at the long end, increasingly so above 700 nm (+0.013 at 700 nm, +0.065 at
-  740 nm, mean over records). NIST shows +0.007 at 780 nm. The ISSA instruments' last band, or a
-  dermal-scattering slope tuned on a single site, are the candidates; this run does not separate them.
-- Ear lobe (0.032) and palm (0.027) are the weakest sites. Both are thick or highly vascular tissue
-  outside the two-layer structure's calibration range.
-- As with NIST, almost every fit (856 of 884) puts a parameter at a range limit (mostly epidermis
-  thickness, which is not identifiable separately from melanin).
+- Lighter skin fits worse (Caucasian 0.024, Middle Eastern (Iraqi) 0.031; African 0.006). This is the same
+  direction as NIST, where blood features dominate light skin and the closed form's blood terms carry most of
+  the error.
+- The bias above 700 nm (mean +0.065 at 740 nm) follows the measurement campaign, not the skin. The same
+  group measured in two campaigns differs:
+  - Chinese: "China" +0.051, "China2" +0.014 at 740 nm.
+  - Caucasian: "UK" +0.067, "Spain" +0.014 (6 records).
+
+  The campaigns with a small bias agree with NIST (+0.003 at 740 nm, +0.007 at 780 nm). So the model's own
+  long-wavelength error is about +0.01, and the rest is a difference between ISSA campaigns (instrument
+  calibration or sample preparation; ISSA records "spectrophotometer, specular included" for all of them).
+  The model is not refitted to it.
+- Ear lobe (0.032) and palm (0.027) are the weakest sites. Both are thick or highly vascular tissue outside
+  the two-layer structure's calibration range.
+- As with NIST, almost every fit (856 of 884) puts a parameter at a range limit (mostly epidermis thickness,
+  which is not identifiable separately from melanin).
