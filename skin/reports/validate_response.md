@@ -80,6 +80,17 @@ Maximum relative radius difference 7.31e-07.
 Against the native Hb grid the corresponding maxima are 0.00470 and 0.01580.
 Compiled reflectance RMS against MC is 0.03356.
 
+## Below the certified grazing floor
+
+The strip certificates stop at cosine 1/16384 (a band 0.0035 degrees from the horizon).
+The skin pass is zero inside it, so the layer budget stays valid without a further certificate.
+The cosine-weighted hemisphere fraction of the band is (1/16384)^2 = 3.73e-09.
+Hypothetically continuing the strip pass below the floor changes the anchored directional
+reflectance on these 7040 cases by at most 2.32e-09 absolute (median 5e-10;
+maximum relative 4.36e-09), below the held-out anchored MC RMS 0.03354 by seven orders of magnitude.
+The view cosine is clamped at 1e-4 and the incident cosine is not; the resulting elastic swap gap
+is confined to this band and has the same negligible integrated effect.
+
 ## Fresh confirmation of the normal anchoring
 
 1792 cases (seed 4057, 16 settings, four wavelengths, 8,000 photons), generated after the

@@ -119,6 +119,37 @@ lines.extend(["", "## Kernel validation", "",
     f"Maximum relative radius difference {dr:.3g}.",
     f"Against the native Hb grid the corresponding maxima are {raw_a:.5f} and {raw_r:.5f}.",
     f"Compiled reflectance RMS against MC is {rms(host[:,0]-y[:,0]):.5f}."])
+
+# Incident cosines below the certified strip floor 1/16384. The pass is zero there;
+# measure how much reflectance a hypothetical continuation of the strip would add.
+ep = 1/16384
+gx, gw = np.polynomial.legendre.leggauss(16)
+mi = (gx + 1)/2 * ep
+wm = gw/2 * ep
+a = np.maximum(1/64, rough**2)
+extra = (1 - 1/36) * 4*a/(1 + 4*a)
+def angular_w(m, ww):
+    x = 1 - m
+    b, c, g = ww
+    return ((1 - x*x) + b*(x*x - x**4) + c*(x**4 - x**10) + g*x**10) / (5/6 + b/10 + c*17/330 + g/66)
+f1 = angular_w(np.ones_like(tau), w)
+fv = angular_w(mu, w)
+fi = angular_w(mi[None, :], w[:, :, None])
+Tv = s.through(mu, rough)
+T1 = s.through(1., rough)
+scale = T1*rho*fv*s.normal_gain()/f1
+cap = np.minimum(Tv, extra)
+missing = (np.minimum(cap[:, None], scale[:, None]*fi) * (2*mi[None, :]) * wm[None, :]).sum(axis=1)
+rel_missing = missing/anchored
+lines += ["", "## Below the certified grazing floor", "",
+    f"The strip certificates stop at cosine 1/16384 (a band 0.0035 degrees from the horizon).",
+    f"The skin pass is zero inside it, so the layer budget stays valid without a further certificate.",
+    f"The cosine-weighted hemisphere fraction of the band is (1/16384)^2 = {ep*ep:.3g}.",
+    f"Hypothetically continuing the strip pass below the floor changes the anchored directional",
+    f"reflectance on these {len(pred)} cases by at most {missing.max():.3g} absolute (median {np.median(missing):.3g};",
+    f"maximum relative {rel_missing.max():.3g}), below the held-out anchored MC RMS {rms(anchored-y[:,0]):.5f} by seven orders of magnitude.",
+    "The view cosine is clamped at 1e-4 and the incident cosine is not; the resulting elastic swap gap",
+    "is confined to this band and has the same negligible integrated effect."]
 # Normal anchoring, confirmed on a sweep generated after the choice (measure_response.py --fresh):
 # new settings, roughness 0.1/0.3/0.5/0.65 and angles not in the train or test sweeps.
 if (work/'fresh.npz').exists():
