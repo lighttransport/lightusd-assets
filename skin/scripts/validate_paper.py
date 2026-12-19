@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Compare the shipped skin model (version 2) with the model of Aliaga, Hery, Xia (arXiv:2201.10695),
-simulated as the paper describes it (sweep_paper.py --faithful: flatland walk started inside, its optics with
-bilirubin and beta-carotene, its parameter ranges). Writes a report named after the input archive.
+"""Compare the shipped skin model (version 3, with the anchored angular kernel) with the model of
+Aliaga, Hery, Xia (arXiv:2201.10695), simulated as the paper describes it (sweep_paper.py --faithful:
+flatland walk started inside, its optics with bilirubin and beta-carotene, its parameter ranges).
+Writes a report named after the input archive.
 
 A. our closed form and constants, fed the paper's optics
 B. the unclamped production formula (our constants and NIST-calibrated optics) at the same skin parameters
 C. our closed form refitted to the paper's MC (how well the form captures the paper's model)
-D. the paper's model (through C) fitted to the NIST test subjects, against our calibrated model"""
+D. the paper's model (through C) fitted to the NIST test subjects, against our calibrated model
+   (closed form and the shipped anchored kernel at roughness 0.3)"""
 import argparse, csv, json, pathlib, sys
 import numpy as np
 from scipy.optimize import least_squares
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import skin_model as m, skin_optics as o
+import skin_model as m, skin_optics as o, skin_response as sr
 
 from functools import partial
 ap = argparse.ArgumentParser()
@@ -72,9 +74,54 @@ def fitq(y):
         if best is None or r.cost < best.cost: best = r
     return np.sqrt(2 * best.cost / len(nm))
 rp = np.array([fitq(y) for y in M])
+# The shipped normal-incidence kernel: anchored skin lobe plus front-surface F0, at the
+# material default specular roughness 0.3. Without the reciprocal exit cap the lobe is
+# F0 + C rho (the closed form in calibrate_nist.md); the cap is kept in the fit.
+ROUGH = 0.3
+RESPONSE = json.loads((sr.MODEL / "skin_response.json").read_text())
+ANGULAR = np.array(RESPONSE["angular"])
+NG = sr.normal_gain()
+INCOMING = (np.arange(256) + 0.5) / 256
+QUAD = 2 * INCOMING / 256
+TIN = sr.through(INCOMING, ROUGH, 1.0)
+T1 = float(sr.through(1.0, ROUGH, 1.0))
+CAP = np.minimum(T1, TIN)
+XIN = 1 - INCOMING
+BASIS = np.vstack([1 - XIN**2, XIN**2 - XIN**4, XIN**4 - XIN**10, XIN**10])
+_J = int(np.clip(np.searchsorted(sr.KNOTS, ROUGH) - 1, 0, 2))
+_T = float(np.clip((ROUGH - sr.KNOTS[_J]) / (sr.KNOTS[_J + 1] - sr.KNOTS[_J]), 0, 1))
+COEFF = (1 - _T) * ANGULAR[_J] + _T * ANGULAR[_J + 1]
+DCOEF = np.array([1 / 10, 17 / 330, 1 / 66])
+SLO = np.array([0.002, 10.0, 0.002, 0.5]); SHI = np.array([0.40, 150.0, 0.08, 1.0])
+def shipped_meas(q, w=nm):
+    me, _, md, sd = o.layers_cal(w, q[0], cal["eumelanin_share"], q[2], q[3], cal["kb"], cal["ad"], cal["vd"])
+    P, R0, K1, K2, B = x[:5]
+    tau = me * q[1] * 1e-4 * P
+    Te = 1 / (1 + tau + tau * tau / 2 + tau**3 / 6)
+    T2 = Te * Te
+    v = np.sqrt(md / (md + sd))
+    rd = R0 * (1 - v) / (1 + K1 * v + K2 * v * v)
+    rho = T2 * rd + B * (1 - T2) * (1 - v) ** 2
+    share = np.where(rho > 0, np.clip(T2 * rd / rho, 0, 1), 0.0)
+    z = np.vstack([np.ones_like(rho), share, v, tau / (1 + tau)])
+    weights = np.clip(COEFF @ z, 0.01, 3.5)
+    den = 5 / 6 + DCOEF @ weights
+    num = np.vstack([np.ones_like(rho), weights]).T @ BASIS
+    scale = T1 * rho * NG
+    lobe = (np.minimum(CAP[None, :], scale[:, None] * (num / den[:, None])) * QUAD[None, :]).sum(axis=1)
+    return F0 + lobe
+def fit_shipped(y):
+    best = None
+    for s0 in ([0.02, 50, 0.01, 0.8], [0.15, 90, 0.02, 0.7], [0.005, 30, 0.04, 0.95]):
+        r = least_squares(lambda q: shipped_meas(q) - y, s0, bounds=(SLO, SHI), x_scale=[0.05, 40, 0.02, 0.2])
+        if best is None or r.cost < best.cost: best = r
+    return np.sqrt(2 * best.cost / len(nm))
+rs = np.array([fit_shipped(y) for y in M])
 out += ["\n## D. Fit to measured skin (NIST test half, 50 subjects, eumelanin ratio 0.9, oxygenation free in [0, 0.999])\n",
         "| model | per-subject RMS median / p90 / max |\n|---|---|",
         f"| arXiv:2201.10695 model (through the refitted closed form C) | {np.median(rp):.4f} / {np.percentile(rp, 90):.4f} / {rp.max():.4f} |",
-        "| shipped model v3 (from `calibrate_nist.md`) | 0.0123 / 0.0186 / 0.0232 |", "| shipped model v2 (homogeneous blood) | 0.0250 / 0.0296 / 0.0323 |"]
+        f"| shipped model v3, anchored kernel at roughness {ROUGH:g} (this run) | {np.median(rs):.4f} / {np.percentile(rs, 90):.4f} / {rs.max():.4f} |",
+        "| shipped model v3, closed form F0 + C rho (from `calibrate_nist.md`) | 0.0123 / 0.0186 / 0.0232 |",
+        "| shipped model v2 (homogeneous blood) | 0.0250 / 0.0296 / 0.0323 |"]
 report.write_text("\n".join(out) + "\n")
 print("\n".join(out))

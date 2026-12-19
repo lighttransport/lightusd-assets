@@ -17,5 +17,6 @@ Mean albedo by wavelength (every 4th of 380-780 nm): paper MC [0.104, 0.122, 0.1
 | model | per-subject RMS median / p90 / max |
 |---|---|
 | arXiv:2201.10695 model (through the refitted closed form C) | 0.0305 / 0.0406 / 0.0442 |
-| shipped model v3 (from `calibrate_nist.md`) | 0.0123 / 0.0186 / 0.0232 |
+| shipped model v3, anchored kernel at roughness 0.3 (this run) | 0.0124 / 0.0187 / 0.0231 |
+| shipped model v3, closed form F0 + C rho (from `calibrate_nist.md`) | 0.0123 / 0.0186 / 0.0232 |
 | shipped model v2 (homogeneous blood) | 0.0250 / 0.0296 / 0.0323 |

@@ -30,7 +30,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | check | command | report |
 |---|---|---|
 | measured skin: NIST reference set (100 subjects, forearm, 8/h) | `scripts/fetch_nist.sh && .venv/bin/python scripts/validate_nist.py` | `reports/validate_nist.md` |
-| ISSA (second validation) | `sh scripts/fetch_issa.sh && .venv/bin/python scripts/validate_issa.py 12` (needs openpyxl; data not committed, no licence stated) | `reports/validate_issa.md` |
+| ISSA (second validation, full archive, anchored kernel at roughness 0.3) | `sh scripts/fetch_issa.sh && .venv/bin/python -I scripts/validate_issa.py 12 --all --jobs 16` (needs openpyxl; data not committed, no licence stated; drop `--all` for the 75-record sample) | `reports/validate_issa.md` (15,256 records: median RMS 0.0139, p90 0.0311; NIST 0.0123) |
 | the model of Aliaga, Hery, Xia, arXiv:2201.10695, reconstructed with decadic extinction (flatland walk, its optics incl. bilirubin and beta-carotene, its ranges) | `cc -O2 -fopenmp mc/skin_mc2d.c -o mc/skin_mc2d -lm && .venv/bin/python scripts/sweep_paper.py --faithful && .venv/bin/python scripts/validate_paper.py` | `reports/validate_mc_flat.md` |
 | the paper's optics in Python against the Lean definitions (`MtlxSpec.SkinAliaga2022`) | `.venv/bin/python scripts/check_lean_paper.py <conformance>/verif/lean` | prints the largest relative difference |
 | LightRT `skin.h` against the Lean closed form and a double reference | `.venv/bin/python scripts/check_lean_skin.py <lightrt>/examples/mtlxrender <conformance>/verif/lean` | prints max differences |
