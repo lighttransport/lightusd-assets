@@ -60,39 +60,37 @@ def centre(exr):
     yy, xx = np.mgrid[0:64, 0:64]; d = (yy - 31.5) ** 2 + (xx - 31.5) ** 2 < 8 ** 2
     return a[d].mean(0)
 
-ANG_A = 0.970  # skin.h LBS_SKIN_ANG_A
-def ang(mu): return (1 - ANG_A * (1 - mu) ** 6) / (1 - ANG_A / 28)
+import skin_response as sr
+response = json.loads((o.HERE / 'model/skin_response.json').read_text())
 
 def disc_f():
-    """Mean of f(mu_o) over the centre-disc pixels: pinhole at (0,0,4) looking at the unit sphere, fov 30, 64 px."""
+    """View cosine over the centre-disc pixels: pinhole at (0,0,4) looking at the unit sphere, fov 30, 64 px."""
     t = math.tan(math.radians(15)); acc = []
     for yy in range(64):
         for xx in range(64):
             if (yy - 31.5) ** 2 + (xx - 31.5) ** 2 >= 64: continue
             d = np.array([(xx + 0.5 - 32) / 32 * t, -(yy + 0.5 - 32) / 32 * t, -1.0]); d /= np.linalg.norm(d)
             e = np.array([0, 0, 4.0]); b = e @ d; s = b * b - (e @ e - 1); h = e + (-b - math.sqrt(s)) * d
-            acc.append(ang(float(-(h @ d))))
+            acc.append(float(-(h @ d)))
     return np.array(acc)
 FDISC = disc_f()
 
-def dome_response(rho):
-    # No coat, specular weight zero, default roughness .3. Normal throughput
-    # cancels against the grey reference, but the incidence cap remains.
-    mu = (np.arange(4096) + .5) / 4096
-    x = 1 - mu
-    a = .3**2
-    b = .017 + .044*x + .122*x*x + 1.16*x**5/(1+(.74*a+7.7*a*a)/(mu+.087))
-    cap = np.clip(1 - np.maximum(2-64*mu, b), 0, 1) / .983
-    # At these near-normal views To exceeds every target. Average the
-    # symmetric clipped lobe over incidence with the cosine measure.
-    factors, counts = np.unique(FDISC, return_counts=True)
-    return sum(n * (np.minimum(rho[:,None]*f*ang(mu), cap) @ (2*mu/len(mu)))
-               for f,n in zip(factors, counts)) / len(FDISC)
+def dome_response(q):
+    # Both the reference grey and skin use two-sided transmission limits.
+    tau, v, _, share, rho = sr.inputs(c.NM, q[0], cal["eumelanin_share"], q[1]*1e-4, q[2], q[3])
+    r = np.full_like(tau, .3)
+    weights = sr.profile(np.array(response['angular']), tau, v, share, r)
+    grid = (np.arange(1024) + .5)/1024
+    color, grey = 0., 0.
+    for mu, n in zip(*np.unique(FDISC, return_counts=True)):
+        color += n * sr.integrate(rho, r, weights, mu, spec=0, count=len(grid))
+        grey += n * np.mean(2*grid*np.minimum(sr.through(mu,.3,0), sr.through(grid,.3,0)))
+    return color / grey
 
 def predicted(rho, light, white_rgb):
     ob = c.Obs(cmf, ill[light]); xyzw = ob.white
     s = white_rgb[1] / (0.5 * (M @ xyzw)[1])   # grey (spectrum8 0.5) sphere
-    return s * (M @ ob.xyz(dome_response(rho)))
+    return s * (M @ ob.xyz(rho))
 
 with tempfile.TemporaryDirectory() as tmp:
     sphere(pathlib.Path(tmp) / "ball.obj")
@@ -104,11 +102,12 @@ with tempfile.TemporaryDirectory() as tmp:
            "| preset | light | rendered (spectral) | expected | max abs diff | RGB-path dE00 vs spectral |", "|---|---|---|---|---|---|"]
     for name, q in PRESETS.items():
         rho = m.rho(x, c.NM, q[0], cal["eumelanin_share"], q[1] * 1e-4, q[2], q[3], cal["kb"], cal["ad"], cal.get("vd", 0.0))
+        dome = dome_response(q)
         d65 = c.Obs(cmf, ill["D65"]); rgb65 = M @ d65.xyz(rho)
         for light in ("D65", "A", "F11"):
             w = render(tmp, f"white_{light}", white_doc(), light)
             r = render(tmp, f"skin_{name}_{light}", skin_doc(q), light, png=OUT / f"presets_{name}_{light}.png")
-            e = predicted(rho, light, w)
+            e = predicted(dome, light, w)
             ob = c.Obs(cmf, ill[light]); wr = (M @ ob.white) / (M @ d65.white)
             rgbp = rgb65 * wr
             de = c.de2000(ob.lab(ob.xyz(rho)), ob.lab(np.linalg.solve(M, rgbp)))

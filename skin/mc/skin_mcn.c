@@ -37,19 +37,53 @@ static double hg_cos(double u, double g) {
 }
 typedef struct { int L; double mua[MAXL], mus[MAXL], g[MAXL], n[MAXL], z0[MAXL + 1]; } Stack;
 
-static double packet(const Stack *t, double ci0, Rng *r, double *rad) {
+#ifdef SKIN_STUDY
+#include "lightbsdf.h"
+/* GGX Smith microsurface at the air boundary only. Propagation in the tissue
+ * uses +z inward. Transform into the starting side's frame for each walk. */
+typedef struct { double rough, exit_cos; int capped; } Boundary;
+static int boundary(Boundary *b, Rng *r, double eta, int entry, double *x, double *y, double *z) {
+    uint32_t seed = (uint32_t)rnext(r);
+    LbWalk w;
+    LbV v = lb_normalize(lb_v(-*x, -*y, fabs(*z)));
+    if (!lb_walk(lb_alpha(b->rough), eta, v, &seed, &w)) { ++b->capped; return 0; }
+    *x = w.wi.x; *y = w.wi.y; *z = entry ? -w.wi.z : w.wi.z;
+    return 1;
+}
+#define BOUNDARY_ARG , Boundary *b
+#else
+#define BOUNDARY_ARG
+#endif
+static double packet(const Stack *t, double ci0, Rng *r, double *rad BOUNDARY_ARG) {
     double ct, w = 1.0 - fresnel(1.0, t->n[0], ci0, &ct);
     double x = 0, y = 0, z = 0, sint = sqrt(fmax(0.0, 1.0 - ci0 * ci0)) / t->n[0];
     double ux = sint, uy = 0, uz = ct; int l = 0; *rad = 0;
+#ifdef SKIN_STUDY
+    if (b->rough > 0) {
+        ux = sqrt(fmax(0., 1-ci0*ci0)); uz = ci0; w = 1;
+        if (!boundary(b, r, 1/t->n[0], 1, &ux, &uy, &uz) || uz <= 0) return 0;
+    }
+#endif
     for (int it = 0; it < 400000; ++it) {
         double mut = t->mua[l] + t->mus[l], s = -log(rnd(r)) / mut;
         double zb = uz > 0 ? t->z0[l + 1] : t->z0[l];
         if (uz != 0 && isfinite(zb) && (zb - z) / uz < s) {
             double sb = (zb - z) / uz; x += ux * sb; y += uy * sb; z = zb;
             int nl = uz > 0 ? l + 1 : l - 1;
+#ifdef SKIN_STUDY
+            if (nl < 0 && b->rough > 0) {
+                if (!boundary(b, r, t->n[0], 0, &ux, &uy, &uz)) return 0;
+                if (uz < 0) { *rad = hypot(x,y); b->exit_cos = -uz; return w; }
+                continue;
+            }
+#endif
             double n2 = nl < 0 ? 1.0 : t->n[nl], c2, R = fresnel(t->n[l], n2, fabs(uz), &c2);
             if (rnd(r) < R) uz = -uz;
-            else if (nl < 0) { *rad = sqrt(x * x + y * y); return w; }
+            else if (nl < 0) {
+#ifdef SKIN_STUDY
+                b->exit_cos = c2;
+#endif
+                *rad = sqrt(x * x + y * y); return w; }
             else { double k = t->n[l] / n2; ux *= k; uy *= k; uz = uz > 0 ? c2 : -c2; l = nl; }
             continue;
         }
@@ -68,6 +102,7 @@ static double packet(const Stack *t, double ci0, Rng *r, double *rad) {
     }
     return 0.0;
 }
+#ifndef SKIN_STUDY
 int main(int argc, char **argv) {
     long n = argc > 1 ? atol(argv[1]) : 100000;
     uint64_t seed = argc > 2 ? strtoull(argv[2], 0, 10) : 1;
@@ -99,3 +134,5 @@ int main(int argc, char **argv) {
     }
     return 0;
 }
+
+#endif

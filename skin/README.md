@@ -42,7 +42,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | ranking against arXiv:2201.10695 by direct MC fits (no closed form) | `.venv/bin/python scripts/rank_models_mc.py 8 4000` | `reports/rank_models_mc_decadic.md` |
 | skin structure (3 and 4 layers) and blood packaging, direct MC fits | `cc -O2 -fopenmp mc/skin_mcn.c -o mc/skin_mcn -lm && .venv/bin/python scripts/structure_probe.py 6 4000 [2L,2P packaging_probe.md]` | `reports/structure_probe.md`, `reports/packaging_probe.md` |
 | presets rendered by `mtlxrender --spectral` | `.venv/bin/python scripts/render_presets.py <lightrt>/examples/mtlxrender 1024` (needs OpenEXR in the venv) | `reports/render_presets.md` |
-| exit radius fitted to the MC (`skin.h` `lbs_skin_radius_mm`) | `.venv/bin/python scripts/fit_radius.py` | `model/skin_radius.json`, `reports/fit_radius.md` |
+| historical exit radius fit | `.venv/bin/python scripts/fit_radius.py` | `model/skin_radius.json`, `reports/fit_radius.md` |
 | skin diffusion across a shadow edge (`mtlxrender --spectral --sss-walk`) | `.venv/bin/python scripts/render_diffusion.py <lightrt>/examples/mtlxrender 256` | `reports/render_diffusion.md` |
 | angular response with vessel packaging | `.venv/bin/python -I scripts/angular_v3.py` | `reports/angular_v3.md` |
 
@@ -98,3 +98,34 @@ and run `/tmp/skin_direction`. This isolates skin in lbs_eval, removes the incid
 and checks the two orientations against the shared layer weight and skin factor.
 The historical angular_probe.md used homogeneous blood. Its original script writes
 only the MC rows, so keep the historical interpretation separate.
+
+## Current angular and spatial response
+
+Run from this directory with the skin virtual environment installed. Keep the
+photon archives in a work directory. Only the training archive enters the fit.
+The boundary sampler comes from LightRT. The volume simulation is independent
+of the analytic response. The model keeps the v3 optical calibration fixed.
+
+```sh
+work=$(mktemp -d)
+rt=../../lightrt
+export OPENBLAS_NUM_THREADS=1
+cc -O3 -fopenmp -ffp-contract=off -I"$rt/examples/mtlxrender" mc/skin_study.c -lm -o "$work/study"
+OMP_NUM_THREADS=12 .venv/bin/python -I scripts/measure_response.py "$work"
+.venv/bin/python -I scripts/fit_response.py "$work"
+python3 -I scripts/gen_response.py "$rt"
+cc -O2 -ffp-contract=off -I"$rt/examples/mtlxrender" tests/response_dump.c -lm -o "$work/response_dump"
+.venv/bin/python -I scripts/validate_response.py "$work"
+```
+
+The fit writes `model/skin_response.json`. Generation updates LightRT's
+`skin_profile.inc` and `skin_profile.glsl`. Rebuild the renderer and regenerate
+the spectral Vulkan replay header after changing coefficients. See
+`reports/validate_response.md` for the held-out comparison, including native
+and resampled haemoglobin grids. To check the render with the rebuilt binary
+in `$exe`, run the following commands.
+
+```sh
+.venv/bin/python -I scripts/render_presets.py "$rt/examples/mtlxrender" 1024 "$exe"
+.venv/bin/python -I scripts/render_diffusion.py "$exe" 256
+```

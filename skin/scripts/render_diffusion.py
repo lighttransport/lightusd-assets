@@ -35,7 +35,7 @@ def doc():
 
 def render(tmp, walk):
     p = pathlib.Path(tmp); exr = p / f"edge{walk}.exr"
-    cmd = [str(MR / "mtlxrender"), "--obj", str(p / "edge.obj"), "--mtlx", str(p / "edge.mtlx"), "--out", str(exr),
+    cmd = [str(MR / "mtlxrender" if MR.is_dir() else MR), "--obj", str(p / "edge.obj"), "--mtlx", str(p / "edge.mtlx"), "--out", str(exr),
            "--srgb", str(p / f"edge{walk}.png"), "--w", str(W), "--h", str(W), "--spp", str(SPP), "--threads", "8",
            "--cam-eye", f"0,0,{DIST}", "--cam-target", "0,0,0", "--cam-fov", str(FOV), "--bounces", "1",
            "--sun", "--sun-el", "0", "--sun-az", str(SUN_AZ), "--sun-intensity", "30", "--spectral", "--light-spectrum", "D65", "--hide-env"]
@@ -65,19 +65,21 @@ lit = x > 2; out = ["# Skin diffusion across a shadow edge (mtlxrender --spectra
 for c, n in enumerate("RGB"):
     l0, l1 = p0[lit, c].mean(), p1[lit, c].mean()
     out.append(f"| {n} | {l0:.4f} / {l1:.4f} | {l1 / l0:.4f} | {width(p0[:, c], x):.3f} / {width(p1[:, c], x):.3f} |")
-# predicted edge width of single wavelengths: the edge spread by the area profile e^(-r/s) / (2 pi s^2),
-# s = half the model radius (skin.h lbs_skin_radius_mm), plus the pixel footprint
+# predicted edge width of single wavelengths: the edge spread by the area profile e^(-r/s) / (2 pi r s),
+# s = the model radius (skin.h lbs_skin_radius_mm), plus the pixel footprint
 sys.path.insert(0, str(HERE / "scripts")); import json, skin_optics as o
-C = json.loads((HERE / "model" / "skin_coeffs.json").read_text())["values"]; Rc = json.loads((HERE / "model" / "skin_radius.json").read_text())["c"]
+import skin_response as sr
+Rc = json.loads((HERE / "model/skin_response.json").read_text())["radius"]
 def radius_mm(nm, fm=0.03, eu=0.9, de=60e-4, fb=0.02, sat=0.75):
-    me, se, md, sd = o.layers_cal(np.array([nm], float), fm, eu, fb, sat, 0.36, 64.0, 0.0015); msp = sd  # (reduced scattering) kb, ad, vd: skin.h LBS_SKIN_COEF[5..7]
-    tau = C[0] * de * me; te = 1 / (1 + tau + tau ** 2 / 2 + tau ** 3 / 6); v = np.sqrt(md / (md + msp)); t2 = te * te
-    derm = t2 * C[1] * (1 - v) / (1 + C[2] * v + C[3] * v * v); epi = C[4] * (1 - t2) * (1 - v) ** 2; D = derm / (derm + epi)
-    return float(10 * (D * (Rc[0] / v + Rc[1]) / (md + msp) + (1 - D) * Rc[2] * de)[0])
+    tau, v, ell, _, _ = sr.inputs(np.array([nm],float),fm,eu,de,fb,sat)
+    return float(10*sr.radius(Rc,tau,v,ell,de,.3)[0])
 def pred_width(rbar):
-    s = rbar / 2; xs = np.linspace(-6 * rbar - 1, 6 * rbar + 1, 4001); dx = xs[1] - xs[0]
-    yy = xs[:, None]; rr = np.hypot(xs[None, :], yy)
-    lsf = (np.exp(-rr / s) / (2 * np.pi * s * s)).sum(0) * dx        # line spread function along x
+    # Even midpoint grid avoids the integrable 1/r singularity at the origin.
+    s = rbar
+    dx = 24*s/4096
+    xs = (np.arange(4096)-2047.5)*dx
+    from scipy.special import k0
+    lsf = k0(np.abs(xs)/s)/(np.pi*s)
     edge = np.cumsum(lsf) * dx; edge /= edge[-1]
     px = 2 * HALF / W; k = max(1, int(px / dx))
     edge = np.convolve(np.pad(edge, k, mode="edge"), np.ones(k) / k, "same")[k:-k]

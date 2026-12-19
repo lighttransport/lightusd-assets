@@ -1,0 +1,118 @@
+"""Holdout validation. usage: python -I scripts/validate_response.py <sweep directory>"""
+from pathlib import Path
+import json
+import sys
+import subprocess
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import skin_response as s
+
+work = Path(sys.argv[1])
+model = json.loads((s.MODEL/'skin_response.json').read_text())
+train, test, bins, dark = [np.load(work/(tag+'.npz')) for tag in ('train','test','bins','dark')]
+assert not set(train['x'][:,2]).intersection(test['x'][:,2])
+assert all(np.all(z['y'][:,3]==0) for z in [train,test,bins,dark]), "truncated Smith walks"
+_, nm, fm, eu, de, fb, sat, rough, angle = test['x'].T
+y = test['y']
+tau,v,ell,D,rho = s.inputs(nm,fm,eu,de,fb,sat)
+w = s.profile(np.array(model['angular']),tau,v,D,rough)
+mu = np.cos(np.deg2rad(angle))
+pred = s.integrate(rho,rough,w,mu)
+old = s.integrate(rho,rough,None,mu)
+normal = angle == 0
+def at_zero(a):
+    return np.repeat(a[normal],len(np.unique(angle)))
+def rms(x):
+    return np.sqrt(np.mean(x*x))
+def stats(mask):
+    out = []
+    for p in (old,pred):
+        shape = p/at_zero(p)*at_zero(y[:,0])
+        out.append(f"{rms(p[mask]-y[mask,0]):.5f} / {rms(shape[mask]-y[mask,0]):.5f}")
+    return " | ".join(out)
+lines = ["# Independent spectral response check", "",
+    "Train on 64 Sobol skin settings (seed 173). Test on 32 disjoint settings (seed 991),",
+    "four wavelengths per setting including 380 and 780 nm, 11 incident angles from 0 to 89°,",
+    "five roughnesses including the unseen 0.55. 7,040 held-out cases, 8,000 photons each.",
+    "The 3D HG volume walk uses v3 packaging. Rough air boundaries use the LightRT Smith GGX",
+    "walk with Fresnel refraction in both directions. Zero denotes a smooth Fresnel reference.",
+    "No Smith walk exhausted its bounce budget. This reference shares the boundary sampler",
+    "with LightRT, and uses a separate volume estimator from the closed form.", "",
+    "Compare the fixed sixth-power profile to the optical profile. Each cell is RMS absolute",
+    "reflectance error / RMS after matching each normal return to MC to isolate angular shape.",
+    "The kernel is integrated over exits including both caps (256 cosine midpoint samples),",
+    "IOR 1.4, specular weight one, no coat. Surface reflection excluded on both sides.",
+    "MC sampling noise is present in both errors.", "",
+    "| Cases | Fixed | Optical |","|---|---|---|",f"| All | {stats(angle>=0)} |"]
+for r in np.unique(rough):
+    lines.append(f"| Roughness {r:g} | {stats(rough==r)} |")
+for a in np.unique(angle):
+    lines.append(f"| {a:g}° | {stats(angle==a)} |")
+
+# Bin-averaged BRDF reciprocity: mass in an exit bin divided by its projected area.
+lines += ["","## Bidirectional bins","",
+    "Preset III, 550 nm. Draw incidence cosine-weighted within each of eight equal cosine bins,",
+    "150,000 photons per bin. Divide exit weight by bin projected solid angle to recover",
+    "the azimuth-averaged BRDF. Report RMS asymmetry relative to RMS magnitude.",
+    "The model uses 32 midpoint samples on each axis within each bin.","",
+    "| Roughness | MC asymmetry | Model asymmetry | BRDF RMS error (sr⁻¹) |","|---|---:|---:|---:|"]
+for r in np.unique(bins['x'][:,7]):
+    B = bins['y'][bins['x'][:,7]==r,18:] / (np.pi*(2*np.arange(8)+1)/64)
+    t,u,_,d,A = s.inputs(np.array([550.]),.1,.9,.006,.02,.75)
+    f = s.profile(np.array(model['angular']),t,u,d,r)
+    m = (np.arange(256)+.5)/256
+    T = s.through(m,r)
+    F = s.angular(f,m)
+    K = np.minimum(s.through(1.,r)*A*np.outer(F,F),np.minimum.outer(T,T))/np.pi
+    q = m.reshape(8,32)
+    q = q/q.sum(1)[:,None]
+    P = np.einsum("ijkl,ij,kl->ik",K.reshape(8,32,8,32),q,q)
+    lines.append(f"| {r:g} | {rms(B-B.T)/rms(B):.4f} | {rms(P-P.T)/rms(P):.2g} | {rms(P-B):.5f} |")
+
+A = dark['y'][:,0].reshape(-1,3)
+lines += ["","## Dark blue repeat","",
+    "Preset V at 450 nm, smooth boundary. Four seeds with 500,000 packets per direction.",
+    f"Normal return {A[:,0].mean():.6f}. Ratios of mean return at 70° and 85° to normal",
+    f"are {A[:,1].mean()/A[:,0].mean():.4f} and {A[:,2].mean()/A[:,0].mean():.4f}.",
+    "This weak signal has higher relative noise than most wavelengths.", "",
+    "## Spatial diffusion", "",
+    "Normal incidence, MC return above 0.004. Median and 90th percentile absolute relative",
+    "mean-radius error. CDF error is mean absolute error over 14 log-spaced radii from",
+    "0.0025 to 20.48 mm. Returned-weight mean weights each case by its MC albedo.", "",
+    "| Profile | Median | p90 | CDF error | Returned-weight mean CDF error |",
+    "|---|---:|---:|---:|---:|"]
+mask = normal & (y[:,0]>.004)
+rad = s.radius(model['radius'],tau,v,ell,de,rough)
+orig = D*ell*(.241871/v+1.43322)+(1-D)*.372709*de
+for title,R,gamma in [('Previous',orig,True),('Radius only',rad,True),('Radius and exponential distance',rad,False)]:
+    err = abs(R[mask]/y[mask,2]-1)
+    h = np.ldexp(.00025,np.arange(14))[None,:]/R[mask,None]
+    cdf = 1-(1+2*h)*np.exp(-2*h) if gamma else 1-np.exp(-h)
+    diff = np.mean(abs(cdf-y[mask,4:18]),axis=1)
+    lines.append(f"| {title} | {np.median(err):.4f} | {np.percentile(err,90):.4f} | {diff.mean():.4f} | {np.average(diff,weights=y[mask,0]):.4f} |")
+lines.append(f"\n{mask.sum()} spatial cases above threshold out of {normal.sum()} normal cases.")
+# Compare with compiled LightRT, independently of the Python implementation.
+payload = ''.join(' '.join(map(str,row[1:]))+'\n' for row in test['x'])
+raw = subprocess.check_output([work/'response_dump'], input=payload,text=True)
+host = np.loadtxt(raw.splitlines())
+assert host.shape == (len(pred),3)
+raw_r = np.max(abs(host[:,2]/(10*rad)-1))
+raw_a = np.max(abs(host[:,0]-pred))
+tt, vv, ll, dd, rr = s.inputs(nm,fm,eu,de,fb,sat,table=True)
+table_pred = s.integrate(rr,rough,s.profile(np.array(model['angular']),tt,vv,dd,rough),mu)
+table_rad = s.radius(model['radius'],tt,vv,ll,de,rough)
+dr = np.max(abs(host[:,2]/(10*table_rad)-1))
+da = np.max(abs(host[:,0]-table_pred))
+ds = np.max(abs(host[:,0]-host[:,1]))
+print("kernel differences",da,ds,dr)
+if not (da<1e-5 and ds<1e-5 and dr<1e-5):
+    raise ValueError("compiled kernel differs from reference")
+lines.extend(["", "## Kernel validation", "",
+    f"Across all {len(pred)} cases, using the production 5 nm Hb grid, the host integral differs from Python by at most {da:.3g}.",
+    f"Reversing both directions changes the integral by at most {ds:.3g}.",
+    f"Maximum relative radius difference {dr:.3g}.",
+    f"Against the native Hb grid the corresponding maxima are {raw_a:.5f} and {raw_r:.5f}.",
+    f"Compiled reflectance RMS against MC is {rms(host[:,0]-y[:,0]):.5f}."])
+report = '\n'.join(lines)+'\n'
+print(report)
+(s.MODEL.parent/'reports/validate_response.md').write_text(report)
