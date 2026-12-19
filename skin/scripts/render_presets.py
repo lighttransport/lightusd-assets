@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Render the skin presets with LightRT's spectral path tracer (mtlxrender --spectral) and check the rendered
 colour against the model. A sphere with only the subsurface lobe (skin_weight 1, specular off) in a uniform dome
-of light L renders, for a Lambert lobe on a convex object, exactly albedo x L per wavelength; the expected linear
-sRGB is the CIE integral of L rho, scaled by the render of a white sphere under the same light (so the renderer's
+of light L renders, for the skin lobe on a convex object, albedo x f(mu_o) x L per wavelength (f: LightRT's skin
+angular factor, cosine-weighted mean 1, averaged over the measured disc); the expected linear sRGB is the CIE
+integral of L rho times that mean, scaled by the render of a grey sphere under the same light (so the renderer's
 light normalisation cancels). Also renders the RGB path (same colour as RGB albedo under D65, lightbsdf_surface)
 to show the metamerism under A and F11.
 usage: render_presets.py <mtlxrender dir> [spp]   Writes reports/render_presets.md and out/presets_*.png (gitignored)."""
@@ -58,16 +59,31 @@ def centre(exr):
     yy, xx = np.mgrid[0:64, 0:64]; d = (yy - 31.5) ** 2 + (xx - 31.5) ** 2 < 8 ** 2
     return a[d].mean(0)
 
+ANG_A = 0.671  # skin.h LBS_SKIN_ANG_A
+def ang(mu): return (1 - ANG_A * (1 - mu) ** 10) / (1 - ANG_A / 66)
+
+def disc_mean_f():
+    """Mean of f(mu_o) over the centre-disc pixels: pinhole at (0,0,4) looking at the unit sphere, fov 30, 64 px."""
+    t = math.tan(math.radians(15)); acc = []
+    for yy in range(64):
+        for xx in range(64):
+            if (yy - 31.5) ** 2 + (xx - 31.5) ** 2 >= 64: continue
+            d = np.array([(xx + 0.5 - 32) / 32 * t, -(yy + 0.5 - 32) / 32 * t, -1.0]); d /= np.linalg.norm(d)
+            e = np.array([0, 0, 4.0]); b = e @ d; s = b * b - (e @ e - 1); h = e + (-b - math.sqrt(s)) * d
+            acc.append(ang(float(-(h @ d))))
+    return float(np.mean(acc))
+FDISC = disc_mean_f()
+
 def predicted(rho, light, white_rgb):
     ob = c.Obs(cmf, ill[light]); xyzw = ob.white
     s = white_rgb[1] / (0.5 * (M @ xyzw)[1])   # grey (spectrum8 0.5) sphere
-    return s * (M @ ob.xyz(rho))
+    return s * FDISC * (M @ ob.xyz(rho))
 
 with tempfile.TemporaryDirectory() as tmp:
     sphere(pathlib.Path(tmp) / "ball.obj")
     out = ["# Skin presets rendered with mtlxrender --spectral\n",
            f"Sphere, subsurface lobe only (skin_weight 1), uniform dome, {SPP} spp, mean over the centre disc of the linear "
-           "EXR output. Expected: CIE integral of light x model albedo, "
+           f"EXR output. Expected: CIE integral of light x model albedo x the mean angular factor over the disc ({FDISC:.4f}), "
            "scaled by the render of a grey (0.5) sphere under the same light. RGB path: lightbsdf_surface with the preset's D65 linear sRGB "
            "albedo under the white RGB dome, relit by the light's white (RGB product); dE00 against the spectral reference.\n",
            "| preset | light | rendered (spectral) | expected | max abs diff | RGB-path dE00 vs spectral |", "|---|---|---|---|---|---|"]

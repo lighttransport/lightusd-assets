@@ -1,15 +1,15 @@
 # Skin presets rendered with mtlxrender --spectral
 
-Sphere, subsurface lobe only (skin_weight 1), uniform dome, 1024 spp, mean over the centre disc of the linear EXR output. Expected: CIE integral of light x model albedo, scaled by the render of a grey (0.5) sphere under the same light. RGB path: lightbsdf_surface with the preset's D65 linear sRGB albedo under the white RGB dome, relit by the light's white (RGB product); dE00 against the spectral reference.
+Sphere, subsurface lobe only (skin_weight 1), uniform dome, 1024 spp, mean over the centre disc of the linear EXR output. Expected: CIE integral of light x model albedo x the mean angular factor over the disc (1.0103), scaled by the render of a grey (0.5) sphere under the same light. RGB path: lightbsdf_surface with the preset's D65 linear sRGB albedo under the white RGB dome, relit by the light's white (RGB product); dE00 against the spectral reference.
 
 | preset | light | rendered (spectral) | expected | max abs diff | RGB-path dE00 vs spectral |
 |---|---|---|---|---|---|
-| I | D65 | [0.4762, 0.2981, 0.225] | [0.4768, 0.2981, 0.2256] | 0.0006 | 0.00 |
-| I | A | [0.8671, 0.2315, 0.0473] | [0.8681, 0.2314, 0.0473] | 0.0010 | 1.35 |
-| I | F11 | [0.6697, 0.2596, 0.1034] | [0.6733, 0.2587, 0.104] | 0.0036 | 1.97 |
-| III | D65 | [0.2519, 0.1039, 0.0448] | [0.2522, 0.1039, 0.0449] | 0.0003 | 0.00 |
-| III | A | [0.4398, 0.0792, 0.0036] | [0.4403, 0.0792, 0.0037] | 0.0005 | 3.87 |
-| III | F11 | [0.3297, 0.0941, 0.0155] | [0.3315, 0.0937, 0.0156] | 0.0017 | 3.42 |
-| V | D65 | [0.0589, 0.0329, 0.0276] | [0.059, 0.033, 0.0277] | 0.0001 | 0.00 |
-| V | A | [0.1068, 0.0254, 0.0058] | [0.107, 0.0254, 0.0059] | 0.0002 | 0.80 |
-| V | F11 | [0.0795, 0.0289, 0.013] | [0.0801, 0.0289, 0.0131] | 0.0005 | 0.86 |
+| I | D65 | [0.4812, 0.3013, 0.2274] | [0.4817, 0.3012, 0.2279] | 0.0005 | 0.00 |
+| I | A | [0.8763, 0.2339, 0.0478] | [0.877, 0.2338, 0.0478] | 0.0008 | 1.35 |
+| I | F11 | [0.6768, 0.2624, 0.1045] | [0.6802, 0.2614, 0.105] | 0.0035 | 1.97 |
+| III | D65 | [0.2546, 0.105, 0.0453] | [0.2548, 0.105, 0.0453] | 0.0002 | 0.00 |
+| III | A | [0.4444, 0.0801, 0.0037] | [0.4448, 0.08, 0.0037] | 0.0004 | 3.87 |
+| III | F11 | [0.3332, 0.0951, 0.0156] | [0.3349, 0.0947, 0.0157] | 0.0017 | 3.42 |
+| V | D65 | [0.0595, 0.0333, 0.0279] | [0.0596, 0.0333, 0.028] | 0.0001 | 0.00 |
+| V | A | [0.108, 0.0256, 0.0059] | [0.1081, 0.0256, 0.0059] | 0.0002 | 0.80 |
+| V | F11 | [0.0804, 0.0292, 0.0132] | [0.0809, 0.0291, 0.0132] | 0.0005 | 0.86 |

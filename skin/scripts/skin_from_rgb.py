@@ -8,7 +8,8 @@ INPUT: diffuse skin albedo (specular removed, e.g. cross-polarised), white-balan
   *.npy  float H x W x 3, linear;   *.png / *.jpg  sRGB-encoded (decoded to linear).
 Colour space: linear Rec.709 primaries seen by the CIE 1931 observer under the illuminant (default), or raw camera
 RGB with --camera (spectral sensitivities from PhysLight). Pixels outside --mask (or with any channel <= 0) are skipped.
-OUTDIR gets params.npz (melanin, epidermis_um, blood, oxygenation, rgb_residual), one 8-bit preview PNG per map,
+OUTDIR gets params.npz (melanin_column_um = melanin x epidermis_um, the identifiable epidermal quantity; melanin and
+epidermis_um, which individually follow the prior, see reports/identifiability.md; blood, oxygenation, rgb_residual), one 8-bit preview PNG per map,
 spectrum.f32 ([wavelength][y][x], 81 bands 380-780 nm) and, with --stack2exr, spectrum.exr (reflective, T.<nm>nm).
 The spectrum reproduces the input RGB exactly (skin model plus the smoothest residual correction; skin_invert.py)."""
 import argparse, json, pathlib, subprocess, sys, time
@@ -56,6 +57,7 @@ def main():
         m = np.full((H, W), np.nan); m[ok] = Q[:, k]; maps[name] = m
         lo, hi = si.LO[k], si.HI[k]
         Image.fromarray((np.nan_to_num((m - lo) / (hi - lo)) * 255).clip(0, 255).astype(np.uint8)).save(out / f"{name}.png")
+    maps["melanin_column_um"] = maps["melanin"] * maps["epidermis_um"]
     r = np.full((H, W), np.nan); r[ok] = RES; maps["rgb_residual"] = r
     np.savez_compressed(out / "params.npz", **maps)
     cube = np.zeros((len(si.NM), H, W), np.float32); cube[:, ok] = SP.T.astype(np.float32)

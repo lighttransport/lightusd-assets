@@ -3,6 +3,8 @@
 usage: check_lean_skin.py <lightrt>/examples/mtlxrender <conformance>/verif/lean [n]
 (a) closed form: skin.h's float albedo vs the exact Lean `albedo fittedCoef tau v` at skin.h's own tau, v
 (b) whole pipeline: skin.h (float, powf, sqrtf, table interpolation) vs the same formulas in double
+(c) the errors of skin.h's tau (relative) and v (absolute) against the double reference: the e and dv that Lean
+    `skin_input_error` turns into an albedo bound
 Prints the largest absolute differences; exits non-zero above 1e-5 (a) or 1e-4 (b)."""
 import pathlib, re, subprocess, sys, tempfile
 from fractions import Fraction as F
@@ -34,7 +36,11 @@ def ref(fm, eu, de, fb, s, nm):
     mua_d = fb * blood + (1 - fb) * C[5] * base; musp = C[6] * (nm / 500) ** -1.3
     tau = C[0] * de * 1e-4 * mua_e; v = (mua_d / (mua_d + musp)) ** 0.5
     te = 1 / (1 + tau + tau * tau / 2 + tau ** 3 / 6); t2 = te * te
-    return min(max(t2 * C[1] * (1 - v) / (1 + C[2] * v + C[3] * v * v) + C[4] * (1 - t2) * (1 - v) ** 2, 0), 1)
-eb = max(abs(ref(*r[:6]) - r[8]) for r in rows)
+    return min(max(t2 * C[1] * (1 - v) / (1 + C[2] * v + C[3] * v * v) + C[4] * (1 - t2) * (1 - v) ** 2, 0), 1), tau, v
+R = [ref(*r[:6]) for r in rows]
+eb = max(abs(q[0] - r[8]) for q, r in zip(R, rows))
+# (c) the inputs of the closed form: relative error of tau, absolute error of v (Lean skin_input_error's e and dv)
+et = max(abs(r[6] / q[1] - 1) for q, r in zip(R, rows) if q[1] > 0); ev = max(abs(r[7] - q[2]) for q, r in zip(R, rows))
+print(f"inputs: tau relative error max {et:.2e}, v absolute error max {ev:.2e}")
 print(f"{len(rows)} samples: closed form float vs Lean exact max |d| {ea:.2e}; whole pipeline float vs double max |d| {eb:.2e}")
 sys.exit(0 if ea < 1e-5 and eb < 1e-4 else 1)
