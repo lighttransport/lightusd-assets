@@ -4,9 +4,9 @@ Flat skin plane (melanin 0.03, other parameters default), sun 18.4 degrees above
 
 | channel | lit level without / with diffusion | ratio | 10-90% edge width without / with [mm] |
 |---|---|---|---|
-| R | 1.3407 / 1.3378 | 0.9978 | 0.051 / 1.515 |
-| G | 0.7482 / 0.7486 | 1.0004 | 0.051 / 0.778 |
-| B | 0.4217 / 0.4220 | 1.0006 | 0.051 / 0.537 |
+| R | 1.3407 / 1.3393 | 0.9989 | 0.051 / 1.485 |
+| G | 0.7482 / 0.7482 | 1.0000 | 0.051 / 0.771 |
+| B | 0.4217 / 0.4217 | 1.0000 | 0.051 / 0.529 |
 
 | wavelength | model radius [mm] | predicted 10-90% width [mm] |
 |---|---|---|
