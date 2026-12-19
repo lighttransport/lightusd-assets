@@ -5,3 +5,5 @@ __pycache__/
 /build_ninja/
 /artifacts/
 /spectral/.cache/
+hair/.venv/
+hair/mc/fiber_mc
