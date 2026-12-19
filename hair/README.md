@@ -12,6 +12,7 @@ counterpart of `../skin`. Lengths are in fiber radii, as Chiang's `sigma_a`.
 | fit | `.venv/bin/python scripts/fit_model.py` | `model/hair_coeffs.json`, `reports/fit.md` |
 | measured hair (CAVE) | `sh scripts/fetch_cave.sh && .venv/bin/python scripts/validate_cave.py` (needs pillow) | `reports/validate_cave.md`, `model/cave_fit.json` |
 | tress render (LightRT mtlxrender) | `.venv/bin/python scripts/render_tress.py <mtlxrender> <work dir>` (scene: `scripts/make_tress.py`) | `reports/render_tress.md` |
+| cuticle tilt (MC facets vs Chiang's shifts) | `.venv/bin/python scripts/check_cuticle.py` (fiber_mc's 4th argument: tilt in degrees) | `reports/cuticle_tilt.md` |
 | LightRT table | `.venv/bin/python scripts/gen_hair_header.py <lightrt>` (colorimetry from `../skin/scripts/skin_colour.py`) | `<lightrt>/common/light_hair_tables.inc` |
 
 Model: pigments `sigma_a(nm) = c_eu E(nm) + c_ph P(nm) + dye(nm)` (E, P power laws normalised to d'Eon et

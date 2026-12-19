@@ -9,7 +9,10 @@
  *         mus_c  cortex scattering (air voids of grey hair, 0 for pigmented hair)
  *         g      Henyey-Greenstein anisotropy of both scatterers
  *         theta_i_deg  inclination of the incident light from the normal plane
- * argv  : photons per case [seed] [threads]
+ * argv  : photons per case [seed] [threads] [cuticle tilt alpha in degrees]
+ *         With a tilt, the surface normal is the radial normal rotated by alpha toward +z (the cuticle scales'
+ *         facets) at every surface event, and each line ends with 4 more numbers: the energy-weighted mean of
+ *         theta_o + theta_i in degrees for R, TT, TRT, TRRT (the longitudinal shift of each lobe's cone).
  * stdout: per case  E_R E_TT E_TRT E_TRRT E_S  vS  hS[0..35]
  *         E_*: energy fraction leaving by lobe order without a volume scattering event (R: reflected at entry,
  *         TT: out at the first internal hit, TRT: after one internal reflection, TRRT: after two or more)
@@ -73,26 +76,29 @@ int main(int argc, char **argv) {
     long N = argc > 1 ? atol(argv[1]) : 100000;
     uint64_t seed = argc > 2 ? strtoull(argv[2], 0, 10) : 1;
     int thr = argc > 3 ? atoi(argv[3]) : omp_get_max_threads() / 2;
+    const int tilted = argc > 4;
+    const double al = tilted ? atof(argv[4]) * M_PI / 180 : 0.0, ca = cos(al), sa = sin(al);
     omp_set_num_threads(thr > 0 ? thr : 1);
     double sac, sam, musm, m, musc, g, thd;
     long cs = 0;
     while (scanf("%lf %lf %lf %lf %lf %lf %lf", &sac, &sam, &musm, &m, &musc, &g, &thd) == 7) {
         double th = thd * M_PI / 180, sti = sin(th), cti = cos(th);
-        double E[5] = {0}, vS = 0, hS[NB] = {0};
+        double E[5] = {0}, vS = 0, hS[NB] = {0}, Sh[4] = {0};
         ++cs;
         #pragma omp parallel
         {
-            double El[5] = {0}, vl = 0, hl[NB] = {0};
+            double El[5] = {0}, vl = 0, hl[NB] = {0}, Shl[4] = {0};
             uint64_t s = seed * 0x9E3779B97F4A7C15ULL + (uint64_t)cs * 1000003ULL + (uint64_t)omp_get_thread_num() * 7919ULL;
             #pragma omp for
             for (long k = 0; k < N; ++k) {
                 double h = 2 * rnd(&s) - 1;
                 double p[3] = {sqrt(1 - h * h), h, 0}, d[3] = {-cti, 0, sti};   /* light travels -x, phi_i = 0 */
-                double n[3] = {p[0], p[1], 0};
-                double ci = -(d[0] * n[0] + d[1] * n[1]);
+                double n[3] = {ca * p[0], ca * p[1], sa};   /* outward, tilted by the cuticle */
+                double ci = -(d[0] * n[0] + d[1] * n[1] + d[2] * n[2]);
+                if (ci <= 0) continue;   /* the tilted facet faces away from the light: not counted */
                 int lobe;
                 if (rnd(&s) < fresnel(ci, ETA)) {                      /* R */
-                    double dn = d[0] * n[0] + d[1] * n[1];
+                    double dn = d[0] * n[0] + d[1] * n[1] + d[2] * n[2];
                     for (int i = 0; i < 3; ++i) d[i] -= 2 * dn * n[i];
                     lobe = 0;
                 } else {
@@ -114,10 +120,11 @@ int main(int argc, char **argv) {
                             for (int i = 0; i < 3; ++i) p[i] += tb * d[i];
                             double rr = sqrt(p[0] * p[0] + p[1] * p[1]);
                             if (fabs(rr - 1) < 1e-9) {                    /* outer surface, from inside */
-                                double nn[3] = {-p[0] / rr, -p[1] / rr, 0};   /* toward the inside */
-                                double c = -(d[0] * nn[0] + d[1] * nn[1]);
+                                double nn[3] = {-ca * p[0] / rr, -ca * p[1] / rr, -sa};   /* toward the inside */
+                                double c = -(d[0] * nn[0] + d[1] * nn[1] + d[2] * nn[2]);
+                                if (c <= 0) { nn[0] = -p[0] / rr; nn[1] = -p[1] / rr; nn[2] = 0; c = -(d[0] * nn[0] + d[1] * nn[1]); }
                                 if (rnd(&s) < fresnel(c, 1 / ETA)) {
-                                    double dn = d[0] * nn[0] + d[1] * nn[1];
+                                    double dn = d[0] * nn[0] + d[1] * nn[1] + d[2] * nn[2];
                                     for (int i = 0; i < 3; ++i) d[i] -= 2 * dn * nn[i];
                                     ++refl;
                                 } else { refract(d, nn, 1 / ETA); alive = 0; }
@@ -136,6 +143,7 @@ int main(int argc, char **argv) {
                     lobe = scat ? 4 : (refl == 0 ? 1 : refl == 1 ? 2 : 3);
                 }
                 El[lobe] += 1;
+                if (lobe < 4) Shl[lobe] += (asin(fmax(-1.0, fmin(1.0, d[2]))) + th) * 180 / M_PI;
                 if (lobe == 4) {
                     double so = d[2], dl = so + sti;   /* specular cone: sin theta_o = -sin theta_i */
                     vl += dl * dl;
@@ -145,10 +153,11 @@ int main(int argc, char **argv) {
                 }
             }
             #pragma omp critical
-            { for (int i = 0; i < 5; ++i) E[i] += El[i]; vS += vl; for (int b = 0; b < NB; ++b) hS[b] += hl[b]; }
+            { for (int i = 0; i < 5; ++i) E[i] += El[i]; for (int i = 0; i < 4; ++i) Sh[i] += Shl[i]; vS += vl; for (int b = 0; b < NB; ++b) hS[b] += hl[b]; }
         }
         printf("%.6f %.6f %.6f %.6f %.6f %.6f", E[0] / N, E[1] / N, E[2] / N, E[3] / N, E[4] / N, E[4] > 0 ? vS / E[4] : 0.0);
         for (int b = 0; b < NB; ++b) printf(" %.6f", hS[b] / N);
+        if (tilted) for (int i = 0; i < 4; ++i) printf(" %.4f", E[i] > 0 ? Sh[i] / E[i] : 0.0);
         printf("\n");
         fflush(stdout);
     }
