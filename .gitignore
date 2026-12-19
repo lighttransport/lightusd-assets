@@ -7,3 +7,4 @@ __pycache__/
 /spectral/.cache/
 hair/.venv/
 hair/mc/fiber_mc
+hair/data/cave/

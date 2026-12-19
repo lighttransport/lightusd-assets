@@ -10,6 +10,7 @@ counterpart of `../skin`. Lengths are in fiber radii, as Chiang's `sigma_a`.
 | MC against Chiang (no scatterers) | `.venv/bin/python scripts/check_mc_chiang.py` | `reports/mc_vs_chiang.md` |
 | sweep | `.venv/bin/python scripts/sweep.py` (768 cases x 2e5 photons, a few minutes on 16 threads) | `data/mc_sweep.npz` |
 | fit | `.venv/bin/python scripts/fit_model.py` | `model/hair_coeffs.json`, `reports/fit.md` |
+| measured hair (CAVE) | `sh scripts/fetch_cave.sh && .venv/bin/python scripts/validate_cave.py` (needs pillow) | `reports/validate_cave.md`, `model/cave_fit.json` |
 | LightRT table | `.venv/bin/python scripts/gen_hair_header.py <lightrt>` (colorimetry from `../skin/scripts/skin_colour.py`) | `<lightrt>/common/light_hair_tables.inc` |
 
 Model: pigments `sigma_a(nm) = c_eu E(nm) + c_ph P(nm) + dye(nm)` (E, P power laws normalised to d'Eon et
@@ -20,6 +21,8 @@ exact chord extinction of a medulla, and a scattered lobe for the light the medu
 Data and provenance:
 - Pigment constants: d'Eon, Francois, Hill, Letteri, Aubry, "An Energy-Conserving Hair Reflectance Model",
   EGSR 2011, as used by Chiang et al. 2016 and MaterialX `deon_hair_absorption_from_melanin`.
-- Measured hair spectra: not yet used. The CAVE multispectral "skin and hair" data (Columbia) is the
-  candidate; its page returned HTTP 500 and the repository page is JavaScript-only, so its licence and
-  download were not resolved. No public measured hair BCSDF data set was found.
+- Measured hair spectra: the CAVE multispectral database, "skin and hair", `hairs_ms` (Columbia University;
+  F. Yasuma, T. Mitsunaga, D. Iso, S. K. Nayar, "Generalized Assorted Pixel Camera", IEEE TIP 2010). The
+  site states it is "available to the research community" and gives no other licence, so
+  `scripts/fetch_cave.sh` downloads it at run time (`data/cave/`, gitignored) and only derived numbers are
+  committed. No public measured hair BCSDF data set was found.
