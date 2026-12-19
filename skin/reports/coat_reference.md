@@ -6,29 +6,29 @@ Coat factor F = skin return under a full clear coat / skin return without a coat
 
 | view cosine | mean F, MC physical | mean F, LightBSDF | LightBSDF - physical: RMS / mean | bare-weighted RMS / mean | LightBSDF - matched ior: RMS / mean |
 |---|---|---|---|---|---|
-| 1 | 0.910 | 0.918 | 0.071 / +0.008 (MC se 0.005) | 0.038 / +0.008 | 0.530 / +0.518 (MC se 0.003) |
+| 1 | 0.910 | 0.918 | 0.071 / +0.008 (MC se 0.005) | 0.038 / +0.008 | 0.530 / +0.517 (MC se 0.003) |
 | 0.5 | 0.903 | 0.918 | 0.131 / +0.015 (MC se 0.005) | 0.073 / +0.026 | 0.546 / +0.533 (MC se 0.003) |
-| 0.2 | 0.890 | 0.878 | 0.276 / -0.012 (MC se 0.005) | 0.203 / -0.019 | 0.537 / +0.500 (MC se 0.003) |
-| 0.08 | 0.917 | 0.675 | 0.532 / -0.242 (MC se 0.006) | 0.451 / -0.244 | 0.460 / +0.285 (MC se 0.004) |
-| 0.03125 | 0.916 | 0.578 | 0.620 / -0.337 (MC se 0.007) | 0.515 / -0.282 | 0.422 / +0.188 (MC se 0.004) |
-| 0.0208333 | 0.913 | 0.579 | 0.622 / -0.334 (MC se 0.007) | 0.518 / -0.278 | 0.425 / +0.190 (MC se 0.003) |
-| 0.015625 | 0.917 | 0.508 | 0.663 / -0.409 (MC se 0.007) | 0.572 / -0.381 | 0.400 / +0.118 (MC se 0.004) |
-| 0.00390625 | 0.917 | 0.510 | 0.652 / -0.407 (MC se 0.007) | 0.574 / -0.385 | 0.401 / +0.119 (MC se 0.004) |
-| 0.000244141 | 0.922 | 0.511 | 0.643 / -0.411 (MC se 0.007) | 0.578 / -0.393 | 0.399 / +0.118 (MC se 0.004) |
-| 6.10352e-05 | 0.920 | 0.511 | 0.639 / -0.410 (MC se 0.007) | 0.580 / -0.397 | 0.399 / +0.118 (MC se 0.004) |
-| **on the strip [1/16384, 1/32]** | 0.917 | 0.533 | 0.640 / -0.385 (MC se 0.007) | 0.556 / -0.352 | 0.408 / +0.142 (MC se 0.004) |
-| **above the strip** | 0.905 | 0.847 | 0.309 / -0.058 (MC se 0.006) | 0.231 / -0.045 | 0.519 / +0.459 (MC se 0.003) |
+| 0.2 | 0.890 | 0.877 | 0.277 / -0.013 (MC se 0.005) | 0.206 / -0.021 | 0.537 / +0.498 (MC se 0.003) |
+| 0.08 | 0.917 | 0.673 | 0.533 / -0.244 (MC se 0.006) | 0.452 / -0.245 | 0.459 / +0.284 (MC se 0.004) |
+| 0.03125 | 0.916 | 0.577 | 0.621 / -0.338 (MC se 0.007) | 0.516 / -0.283 | 0.422 / +0.186 (MC se 0.004) |
+| 0.0208333 | 0.913 | 0.578 | 0.624 / -0.335 (MC se 0.007) | 0.519 / -0.278 | 0.425 / +0.189 (MC se 0.003) |
+| 0.015625 | 0.917 | 0.506 | 0.666 / -0.410 (MC se 0.007) | 0.573 / -0.382 | 0.400 / +0.117 (MC se 0.004) |
+| 0.00390625 | 0.917 | 0.508 | 0.655 / -0.409 (MC se 0.007) | 0.576 / -0.386 | 0.400 / +0.118 (MC se 0.004) |
+| 0.000244141 | 0.922 | 0.509 | 0.645 / -0.413 (MC se 0.007) | 0.579 / -0.394 | 0.399 / +0.116 (MC se 0.004) |
+| 6.10352e-05 | 0.920 | 0.509 | 0.641 / -0.412 (MC se 0.007) | 0.581 / -0.398 | 0.398 / +0.116 (MC se 0.004) |
+| **on the strip [1/16384, 1/32]** | 0.917 | 0.531 | 0.642 / -0.386 (MC se 0.007) | 0.558 / -0.353 | 0.408 / +0.140 (MC se 0.004) |
+| **above the strip** | 0.905 | 0.847 | 0.310 / -0.059 (MC se 0.006) | 0.232 / -0.046 | 0.519 / +0.458 (MC se 0.003) |
 
 By coat roughness and ior (all view cosines):
 
 | coat roughness | coat ior | LightBSDF - physical: RMS / mean | bare-weighted RMS / mean | LightBSDF - matched: RMS / mean |
 |---|---|---|---|---|
-| 0.05 | 1.5 | 0.320 / -0.126 (MC se 0.005) | 0.276 / -0.168 | 0.370 / +0.153 (MC se 0.003) |
-| 0.05 | 2.0 | 0.287 / -0.092 (MC se 0.004) | 0.247 / -0.129 | 0.398 / +0.239 (MC se 0.002) |
-| 0.3 | 1.5 | 0.568 / -0.290 (MC se 0.008) | 0.508 / -0.275 | 0.483 / +0.219 (MC se 0.005) |
-| 0.3 | 2.0 | 0.483 / -0.204 (MC se 0.007) | 0.430 / -0.190 | 0.511 / +0.374 (MC se 0.003) |
-| 0.7 | 1.5 | 0.830 / -0.554 (MC se 0.009) | 0.620 / -0.354 | 0.443 / +0.201 (MC se 0.006) |
-| 0.7 | 2.0 | 0.523 / -0.259 (MC se 0.008) | 0.412 / -0.128 | 0.509 / +0.424 (MC se 0.004) |
+| 0.05 | 1.5 | 0.321 / -0.126 (MC se 0.005) | 0.276 / -0.169 | 0.370 / +0.153 (MC se 0.003) |
+| 0.05 | 2.0 | 0.288 / -0.092 (MC se 0.004) | 0.247 / -0.129 | 0.398 / +0.238 (MC se 0.002) |
+| 0.3 | 1.5 | 0.569 / -0.291 (MC se 0.008) | 0.509 / -0.276 | 0.484 / +0.218 (MC se 0.005) |
+| 0.3 | 2.0 | 0.484 / -0.204 (MC se 0.007) | 0.431 / -0.191 | 0.511 / +0.374 (MC se 0.003) |
+| 0.7 | 1.5 | 0.833 / -0.556 (MC se 0.009) | 0.621 / -0.355 | 0.443 / +0.199 (MC se 0.006) |
+| 0.7 | 2.0 | 0.526 / -0.261 (MC se 0.008) | 0.414 / -0.129 | 0.508 / +0.423 (MC se 0.004) |
 
 Findings (written by hand after the run; rerunning the script rewrites the table above only):
 
@@ -37,14 +37,14 @@ Findings (written by hand after the run; rerunning the script rewrites the table
 
   | region | before | after |
   |---|---|---|
-  | μ ≤ 1/64 | 1.089 (mean factor 0) | 0.649 (mean factor 0.51; bare-weighted 0.576) |
-  | strip [1/16384, 1/32] | 0.971 | 0.640 (bare-weighted 0.556) |
-  | above the strip | 0.311 | 0.309 (bare-weighted 0.231) |
+  | μ ≤ 1/64 | 1.089 (mean factor 0) | 0.652 (mean factor 0.508; bare-weighted 0.577) |
+  | strip [1/16384, 1/32] | 0.971 | 0.642 (bare-weighted 0.558) |
+  | above the strip | 0.311 | 0.310 (bare-weighted 0.232) |
 - **Smooth-coat extension.** The certified extension above 1/32 lifts the μ = 1/32 row mean factor
-  from 0.498 to 0.578 and lowers its RMS from 0.645 to 0.620.
+  to 0.577 and lowers its RMS to 0.621.
 - **Bare-return weighting.** The bare-weighted column weights every case by its uncoated return, so
-  very dark (noisy) cases do not dominate the aggregate. It lowers the strip error from 0.640 to
-  0.556 RMS because the worst cases are nearly black absorbers; the systematic sign stays negative.
+  very dark (noisy) cases do not dominate the aggregate. It lowers the strip error from 0.642 to
+  0.558 RMS because the worst cases are nearly black absorbers; the systematic sign stays negative.
 - **What remains is structural, not noise** (median MC standard error about 0.006, 90th percentile
   0.020):
   - At normal incidence the physical factor follows the coat IOR, 0.982 at 1.5 and 0.837 at 2.0;
