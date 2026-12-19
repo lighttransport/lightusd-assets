@@ -41,6 +41,8 @@ dermis, hair, subcutis, lateral heterogeneity.
 | ranking against arXiv:2201.10695 by direct MC fits (no closed form) | `.venv/bin/python scripts/rank_models_mc.py 8 4000` | `reports/rank_models_mc.md` |
 | skin structure (3 and 4 layers) and blood packaging, direct MC fits | `cc -O2 -fopenmp mc/skin_mcn.c -o mc/skin_mcn -lm && .venv/bin/python scripts/structure_probe.py 6 4000 [2L,2P packaging_probe.md]` | `reports/structure_probe.md`, `reports/packaging_probe.md` |
 | presets rendered by `mtlxrender --spectral` | `.venv/bin/python scripts/render_presets.py <lightrt>/examples/mtlxrender 1024` (needs OpenEXR in the venv) | `reports/render_presets.md` |
+| exit radius fitted to the MC (`skin.h` `lbs_skin_radius_mm`) | `.venv/bin/python scripts/fit_radius.py` | `model/skin_radius.json`, `reports/fit_radius.md` |
+| skin diffusion across a shadow edge (`mtlxrender --spectral --sss-walk`) | `.venv/bin/python scripts/render_diffusion.py <lightrt>/examples/mtlxrender 256` | `reports/render_diffusion.md` |
 | incidence-angle dependence (MC) against the shipped lobe | `.venv/bin/python scripts/angular_probe.py` | `reports/angular_probe.md` |
 
 Version 1 (u form, uncalibrated optics, `data/mc_sweep.npz`) failed against the NIST set: median per-subject
