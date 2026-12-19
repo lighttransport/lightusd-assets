@@ -2,7 +2,7 @@
 """How far is skin's subsurface reflectance from a Lambert lobe? MC (skin_mcn, two layers, calibrated optics) of the
 diffuse reflectance R(theta_i) for the presets at 450/550/650 nm, relative to the cosine-weighted (Lambert) average
 that the albedo model is fitted to. A Lambert lobe has R(theta_i) / R_lambert = 1 for every angle.
-Writes reports/angular_probe.md."""
+Writes reports/angular_probe_homogeneous.md."""
 import json, math, pathlib, subprocess, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -26,4 +26,4 @@ k = 0
 for name in PRE:
     for w in WL:
         out.append(f"| {name} | {int(w)} | " + " | ".join(f"{R[a][k, 0] / R[a][k, 1]:.3f}" for a in ANG) + " |"); k += 1
-(o.HERE / "reports" / "angular_probe.md").write_text("\n".join(out) + "\n"); print("\n".join(out))
+(o.HERE / "reports" / "angular_probe_homogeneous.md").write_text("\n".join(out) + "\n"); print("\n".join(out))

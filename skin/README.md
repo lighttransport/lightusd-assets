@@ -44,7 +44,7 @@ dermis, hair, subcutis, lateral heterogeneity.
 | presets rendered by `mtlxrender --spectral` | `.venv/bin/python scripts/render_presets.py <lightrt>/examples/mtlxrender 1024` (needs OpenEXR in the venv) | `reports/render_presets.md` |
 | exit radius fitted to the MC (`skin.h` `lbs_skin_radius_mm`) | `.venv/bin/python scripts/fit_radius.py` | `model/skin_radius.json`, `reports/fit_radius.md` |
 | skin diffusion across a shadow edge (`mtlxrender --spectral --sss-walk`) | `.venv/bin/python scripts/render_diffusion.py <lightrt>/examples/mtlxrender 256` | `reports/render_diffusion.md` |
-| incidence-angle dependence (MC) against the shipped lobe | `.venv/bin/python scripts/angular_probe.py` | `reports/angular_probe.md` |
+| angular response with vessel packaging | `.venv/bin/python -I scripts/angular_v3.py` | `reports/angular_v3.md` |
 
 Version 1 (u form, uncalibrated optics, `data/mc_sweep.npz`) failed against the NIST set: median per-subject
 RMS 0.055, 0.07-0.09 too dark at 680-780 nm (`reports/validate_nist.md`; `validate_paper.md` also refers to
@@ -91,3 +91,10 @@ can use `--out` and validation can use `--report` to avoid replacing default res
 
 Run `validate_issa.py 12 --compare-pheo` with both datasets installed to regenerate
 `reports/compare_pheo.md`. Only the pheomelanin law changes between paired fits.
+
+For the view versus illumination comparison, compile
+`cc -O2 -I../../lightrt/examples/mtlxrender tests/skin_direction.c -lm -o /tmp/skin_direction`
+and run `/tmp/skin_direction`. This isolates skin in lbs_eval, removes the incident cosine,
+and checks the two orientations against the shared layer weight and skin factor.
+The historical angular_probe.md used homogeneous blood. Its original script writes
+only the MC rows, so keep the historical interpretation separate.
