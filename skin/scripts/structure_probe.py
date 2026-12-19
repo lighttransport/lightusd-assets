@@ -6,6 +6,8 @@
   4L  3L with subcutaneous fat below 1.5 mm      (same parameters; fat: base absorption, mu_s'(500) 12 cm^-1, b 0.7)
   2P  2L with blood in vessels of diameter D      (fm, de, fb, D, S): blood absorption times the packaging factor
       (1 - exp(-mu_bl D)) / (mu_bl D) (Verkruysse et al. 1997, cylinders approximated as slabs)
+  2V, 3V, 4V  2L, 3L, 4L with the shipped packaging (vessel diameter vd of model/skin_calibration.json):
+      does a finer structure still help once blood is packaged?
 usage: structure_probe.py [subjects] [photons] [kinds, comma separated, default 2L,3L,4L] [report name]."""
 import csv, json, pathlib, subprocess, sys, time
 import numpy as np
@@ -28,14 +30,16 @@ def stack(kind, q):
     bl = o.blood_mua(WL, s)
     if kind == "2P":   # fbd holds the vessel diameter [cm]
         x = bl * fbd; bl = bl * (1 - np.exp(-x)) / x
+    if kind.endswith("V"):   # shipped packaging
+        x = bl * cal["vd"]; bl = bl * (1 - np.exp(-x)) / x
     mu = fbu * bl + (1 - fbu) * mb; md = fbd * bl + (1 - fbd) * mb
     out = []
     for i in range(len(WL)):
         L = [(me[i], se[i], 0.8, 1.40, de)]
-        if kind in ("2L", "2P"): L.append((mu[i], sd[i], 0.8, 1.38, 0))
+        if kind in ("2L", "2P", "2V"): L.append((mu[i], sd[i], 0.8, 1.38, 0))
         else:
             L += [(mu[i], sd[i], 0.8, 1.38, DU), (md[i], sd[i], 0.8, 1.38, DD - DU)]
-            if kind == "4L": L.append((0.3 * o.base_mua(WL)[i], 12.0 * (WL[i] / 500.0) ** -0.7, 0.8, 1.44, 0))
+            if kind in ("4L", "4V"): L.append((0.3 * o.base_mua(WL)[i], 12.0 * (WL[i] / 500.0) ** -0.7, 0.8, 1.44, 0))
         out.append(f"{len(L)} " + " ".join(f"{a:.6g} {b:.6g} {g} {n} {d:.6g}" for a, b, g, n, d in L))
     return out
 
@@ -50,7 +54,7 @@ def fit(kind, y):
     LO_, HI_ = (LOP, HIP) if kind == "2P" else (LO, HI)
     def res(z):
         q = LO_ + (HI_ - LO_) / (1 + np.exp(-z)); q = q.copy()
-        if kind == "2L": q[3] = q[2]
+        if kind in ("2L", "2V"): q[3] = q[2]
         return cal["F0"] + cal["C"] * mc(stack(kind, q)) - y
     best = None
     for z0 in ([-3, 0, -2, -2, 0],):
