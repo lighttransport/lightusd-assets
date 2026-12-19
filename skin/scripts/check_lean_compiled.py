@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""LightRT's compiled skin anchoring, strip pass, coat pass and interface F0 against the Lean binary32
-evaluators and exact models of MtlxSpec.Extension.LightBsdfSkinCompiled.
+"""LightRT's compiled skin profile (regression and anchoring), anchoring, strip pass, coat pass and interface F0 against the Lean binary32
+evaluators and exact models of MtlxSpec.Extension.LightBsdfSkinCompiled and LightBsdfSkinCompiledProfile.
 usage: check_lean_compiled.py <lightrt>/examples/mtlxrender <conformance>/verif/lean [n] [seed]
-Builds tests/skin_compiled_dump.c (ISO float, -ffp-contract=off), replays every row through `anchored32`,
+Builds tests/skin_compiled_dump.c (ISO float, -ffp-contract=off), replays every row through `profile32`, `anchored32`,
 `stripPass32`, `coat32` and `skinF032`, and requires bit-identical results; then reports the largest
-difference from the exact models (`anchored`, `stripC` with `prevQ`, `coatC`, `skinF0`) against the bounds
+difference from the exact models (`profileQ`, `anchored`, `stripC` with `prevQ`, `coatC`, `skinF0`) against the bounds
 proved there. Exits non-zero on any mismatch or bound violation."""
 import pathlib, subprocess, sys, tempfile
 from fractions import Fraction as F
@@ -21,8 +21,9 @@ for r in rows:
     if k == "A": calls.append(f"pr (anchored32 {' '.join(v)}) (anchored {' '.join(v)})")
     if k == "S": calls.append(f"pr (stripPass32 {' '.join(v)}) (stripC {' '.join(v)} (prevQ {' '.join(v[:3])}))")
     if k == "C": calls.append(f"pr (coat32 {' '.join(v)}) (coatC {' '.join(v)})")
+    if k == "P": calls.append(f"pr (profile32 {' '.join(v)}) (profileQ {' '.join(v)})")
     if k == "F": calls.append(f"pr (skinF032 {' '.join(v)}) (skinF0 {' '.join(v)})")
-src = ["import MtlxSpec.Extension.LightBsdfSkinCompiled", "set_option maxRecDepth 100000",
+src = ["import MtlxSpec.Extension.LightBsdfSkinCompiledProfile", "set_option maxRecDepth 100000",
        "open MtlxSpec.LightBsdfSkinCompiled MtlxSpec.LightBsdfSkinResponse",
        'def pr (x y : ℚ) : IO Unit := IO.println s!"{x.num} {x.den} {y.num} {y.den}"']
 for i in range(0, len(calls), 16):   # small do blocks keep the elaborator within its recursion depth
@@ -34,11 +35,11 @@ with tempfile.NamedTemporaryFile("w", suffix=".lean") as f:
 out = [l.split() for l in out if l]
 if len(out) != len(rows):
     raise ValueError("C and Lean must return one result per input")
-# proved in LightBsdfSkinCompiled: anchored32_error, stripPass32_error, coat32_error, skinF032_error
-bound = {"A": F(4986223, 17179869184), "S": F(4511, 16777216), "C": F(19538051, 68719476736), "F": F(225297, 68719476736)}
-name = {"A": "anchoring", "S": "strip pass", "C": "coat pass", "F": "interface F0"}
+# proved in LightBsdfSkinCompiled{,Profile}: profile32_error, anchored32_error, stripPass32_error, coat32_error, skinF032_error
+bound = {"P": F(14209, 16777216), "A": F(4986223, 17179869184), "S": F(4511, 16777216), "C": F(19538051, 68719476736), "F": F(225297, 68719476736)}
+name = {"P": "whole profile", "A": "anchoring", "S": "strip pass", "C": "coat pass", "F": "interface F0"}
 ok = True
-for k in "ASCF":
+for k in "PASCF":
     sel = [(r, o) for r, o in zip(rows, out) if r[0] == k]
     same = sum(F(float.fromhex(r[-1])) == F(int(o[0]), int(o[1])) for r, o in sel)
     err = max(abs(F(float.fromhex(r[-1])) - F(int(o[2]), int(o[3]))) for r, o in sel)
