@@ -55,7 +55,7 @@ out += ["\n## Scattered lobe\n",
         f"(MC range 0-{ES.max():.3f}); fitted on 3/4 and tested on the rest: test RMS "
         f"{np.sqrt(((S2 - ES)[test] ** 2).mean()):.4f}, max {np.abs(S2 - ES)[test].max():.4f}.\n",
         f"Total energy (all lobes): RMS {np.sqrt((tot ** 2).mean()):.4f}, max {np.abs(tot).max():.4f}.\n",
-        f"Shape: azimuth (1 + k cos phi) / 2 pi with k = {kfit:.4f} (phi from the incident azimuth; k > 0 forward); "
+        f"Shape: azimuth (1 + k cos phi) / 2 pi with k = {kfit:.4f} (phi = phi_i - phi_o as in chiang_hair_bsdf; k > 0: more light back toward the light); "
         f"longitudinal mean square deviation from the specular cone {vmean:.4f} (sin units)."]
 json.dump({"rho": {"a1": x[0], "a2": x[1], "a3": x[2], "b1": x[3], "b2": x[4]}, "azimuth_k": kfit, "long_msd": vmean,
            "pigments": {"eu_550": 0.697, "eu_exp": -3.33, "ph_550": 0.400, "ph_exp": -4.70}},

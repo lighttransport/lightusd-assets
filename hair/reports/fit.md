@@ -19,4 +19,4 @@ Energy of the scattered lobe: RMS 0.0169, max 0.0907 (MC range 0-0.919); fitted 
 
 Total energy (all lobes): RMS 0.0170, max 0.0904.
 
-Shape: azimuth (1 + k cos phi) / 2 pi with k = 0.3486 (phi from the incident azimuth; k > 0 forward); longitudinal mean square deviation from the specular cone 0.6605 (sin units).
+Shape: azimuth (1 + k cos phi) / 2 pi with k = 0.3486 (phi = phi_i - phi_o as in chiang_hair_bsdf; k > 0: more light back toward the light); longitudinal mean square deviation from the specular cone 0.6605 (sin units).
