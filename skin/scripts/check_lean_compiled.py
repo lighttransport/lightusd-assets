@@ -36,9 +36,9 @@ with tempfile.NamedTemporaryFile("w", suffix=".lean") as f:
 out = [l.split() for l in out if l]
 if len(out) != len(rows):
     raise ValueError("C and Lean must return one result per input")
-# proved in LightBsdfSkinCompiled{,Profile,Tight}: profile32_error, anchored32_error, stripPass32_error_tight,
+# proved in LightBsdfSkinCompiled{,Profile,Tight}: profile32_error_tight, anchored32_error, stripPass32_error_tight,
 # coat32_error_tight, skinF032_error
-bound = {"P": F(14209, 16777216), "A": F(4986223, 17179869184), "S": F(47107, 17179869184), "C": F(122891, 34359738368), "F": F(225297, 68719476736)}
+bound = {"P": F(9625, 16777216), "A": F(4986223, 17179869184), "S": F(47107, 17179869184), "C": F(122891, 34359738368), "F": F(225297, 68719476736)}
 name = {"P": "whole profile", "A": "anchoring", "S": "strip pass", "C": "coat pass", "F": "interface F0"}
 ok = True
 for k in "PASCF":
